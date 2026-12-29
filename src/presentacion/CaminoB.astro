@@ -57,23 +57,42 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
   <Logo ruta="b/logo" version="negativo" ancho={1005} class="abs" style={`left:${u(218)};top:${u(339)}`} />
 </Lamina>
 
-<Lamina camino="b" fondo="#fff" sangre>
-  <div class="abs" style={`left:${u(72)};top:${u(150)};width:${u(620)}`}>
-    <p class="titulo-l">Tres especialidades,<br />un mismo foco</p>
-    <p class="texto-l" style={`margin-top:${u(28)}`}>Lo que une a la Neurología, la Psiquiatría y la Neurocirugía es el cerebro.</p>
-    <p class="texto-l suave" style={`margin-top:${u(18)}`}>Por eso la Y toma la forma de una dendrita: una pieza del cerebro que conecta.</p>
-  </div>
-  <div class="abs centro" style={`left:${u(760)};top:0;width:${u(680)};height:100%;background:var(--b-indigo)`}>
-    <div class="foco">
-      {especialidades.map((esp, i) => (
-        <span class:list={['foco-punto', `f${i + 1}`]}>
-          <i style={`background:var(--b-${esp.id})`} />
-          <span class="nota">{esp.nombre}</span>
-        </span>
-      ))}
-      <Logo ruta="b/isotipo" alto={230} />
+<Lamina camino="b" fondo="#fff" sangre id="isotipo-b">
+  <div class="abs" style={`left:${u(72)};top:${u(72)};width:${u(610)}`}>
+    <p class="etiqueta suave">El isotipo</p>
+    <p class="titulo-l" style={`margin-top:${u(10)}`}>Una neurona<br />en la Y</p>
+    <div class="punto-iso" style={`margin-top:${u(44)}`}>
+      <span class="num-iso">1</span>
+      <div>
+        <p class="subtitulo">Una dendrita</p>
+        <p class="texto suave" style={`margin-top:${u(8)}`}>
+          Las dendritas son las ramificaciones de la neurona: reciben señales y la conectan con otras. La neurona es la
+          unidad básica del sistema nervioso, el centro común de las tres especialidades.
+        </p>
+      </div>
+    </div>
+    <div class="punto-iso" style={`margin-top:${u(30)}`}>
+      <span class="num-iso">2</span>
+      <div>
+        <p class="subtitulo">Tres brazos</p>
+        <p class="texto suave" style={`margin-top:${u(8)}`}>Uno por especialidad: Neurología, Psiquiatría y Neurocirugía, unidas en un mismo centro.</p>
+      </div>
     </div>
   </div>
+  <div class="abs" style={`left:${u(760)};top:0;width:${u(680)};height:100%;background:var(--b-indigo)`}></div>
+  <Logo ruta="b/isotipo" alto={300} class="abs" style={`left:${u(936)};top:${u(255)}`} />
+  {
+    [
+      { esp: especialidades[0], x: 985, y: 196 },
+      { esp: especialidades[1], x: 1215, y: 196 },
+      { esp: especialidades[2], x: 1100, y: 590 },
+    ].map(({ esp, x, y }) => (
+      <span class="rotulo-iso texto abs" style={`left:${u(x)};top:${u(y)}`}>
+        <i style={`background:var(--b-${esp.id})`} />
+        {esp.nombre}
+      </span>
+    ))
+  }
 </Lamina>
 
 <Lamina camino="b" fondo={fondo} sangre id="de-tres-a-uno">
@@ -253,6 +272,30 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
     height: calc(var(--u) * 86);
     display: flex;
     align-items: center;
+  }
+  .punto-iso {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 52) 1fr;
+    align-items: start;
+  }
+  .num-iso {
+    font-size: calc(var(--u) * 40);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--b-amarillo);
+  }
+  .rotulo-iso {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * 8);
+    transform: translateX(-50%);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .rotulo-iso i {
+    width: calc(var(--u) * 14);
+    height: calc(var(--u) * 14);
+    border-radius: 50%;
   }
   .foco {
     position: relative;
