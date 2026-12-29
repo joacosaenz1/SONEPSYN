@@ -19,22 +19,22 @@ const usos = [
 
 const hallazgos = [
   {
-    titulo: 'El logo solo existe en PNG',
-    texto: 'La versión más grande mide 360 × 72 px y es siempre negativa, con texto blanco. Para imprimir o usarlo sobre fondos claros hay que redibujarlo.',
+    titulo: 'Llevar el logo a vector',
+    texto: 'Hoy el logo vive en PNG. En vector podrá usarse en cualquier tamaño, impreso y también sobre fondos claros.',
   },
   {
-    titulo: 'El nombre se escribe de tres formas',
-    texto: '«Sociedad de Neurología, Psiquiatría y Neurocirugía», «… de Chile» y «Sociedad Chilena de …». La sigla aparece como Sonepsyn y como SONEPSYN.',
+    titulo: 'Un solo nombre',
+    texto: 'La Sociedad aparece como «Sociedad de Neurología, Psiquiatría y Neurocirugía», «… de Chile» y «Sociedad Chilena de …». Una sola forma la hará aún más reconocible.',
   },
   {
-    titulo: 'Hay combinaciones que no se leen',
-    texto: 'El amarillo sobre blanco tiene un contraste de 1,3 : 1 y el blanco sobre gris azulado, de 2,6 : 1. Un texto normal necesita al menos 4,5 : 1.',
+    titulo: 'Colores que se lean siempre',
+    texto: 'Con un contraste de al menos 4,5 : 1 entre texto y fondo, todas las piezas se leerán con claridad, también el amarillo.',
   },
   {
-    titulo: 'Cada pieza resuelve sola',
-    texto: 'Revista, academia, congreso y grupos usan versiones distintas del logo y colores propios. No hay reglas que las unan.',
+    titulo: 'Una familia de piezas',
+    texto: 'Revista, academia, congreso y grupos ya tienen identidad propia. Un sistema común puede unirlas y potenciar a cada una.',
   },
-];
+]
 ---
 
 <Lamina camino="actual" fondo={claro} tinta={tinta} id="inicio">
@@ -119,7 +119,7 @@ const hallazgos = [
   </div>
 </Lamina>
 
-<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Lo que encontramos">
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Oportunidades que encontramos">
   <div class="grilla" style={`grid-template-columns:1fr 1fr;gap:${u(28)}`}>
     {
       hallazgos.map((h, i) => (
