@@ -4,6 +4,8 @@ import Foto from '../componentes/Foto.astro';
 import Navegador from '../componentes/Navegador.astro';
 import Paleta from '../componentes/Paleta.astro';
 import { u } from './u';
+import Logo from '../componentes/Logo.astro';
+import { estiloPaleta } from '../marca/marca';
 
 const claro = 'var(--actual-fondo)';
 const tinta = 'var(--actual-tinta)';
@@ -17,22 +19,18 @@ const usos = [
 
 const hallazgos = [
   {
-    titulo: 'Llevar el logo a vector',
-    texto: 'Hoy el logo vive en PNG. En vector podrá usarse en cualquier tamaño, impreso y también sobre fondos claros.',
+    titulo: 'Una paleta como sistema',
+    texto: 'Elegir una paleta acotada, con un rol claro para cada color, que ordene todas las piezas y permita distinguir a cada especialidad.',
   },
   {
-    titulo: 'Un solo nombre',
-    texto: 'La Sociedad aparece como «Sociedad de Neurología, Psiquiatría y Neurocirugía», «… de Chile» y «Sociedad Chilena de …». Una sola forma la hará aún más reconocible.',
+    titulo: 'Un logo más versátil',
+    texto: 'Afinar su geometría para que funcione en cualquier tamaño, impreso o en pantalla, y sobre fondos claros y oscuros.',
   },
   {
-    titulo: 'Colores que se lean siempre',
-    texto: 'Con un contraste de al menos 4,5 : 1 entre texto y fondo, todas las piezas se leerán con claridad, también el amarillo.',
+    titulo: 'El nombre como logo',
+    texto: 'Darle más peso a SONEPSYN hasta que el nombre se convierta en el logo: es lo que mejor representa a la Sociedad.',
   },
-  {
-    titulo: 'Una familia de piezas',
-    texto: 'Revista, academia, congreso y grupos ya tienen identidad propia. Un sistema común puede unirlas y potenciar a cada una.',
-  },
-]
+];
 ---
 
 <Lamina camino="actual" fondo={claro} tinta={tinta} id="inicio">
@@ -118,7 +116,7 @@ const hallazgos = [
 </Lamina>
 
 <Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Oportunidades que encontramos">
-  <div class="grilla" style={`grid-template-columns:1fr 1fr;gap:${u(28)}`}>
+  <div class="grilla" style={`grid-template-columns:repeat(3,1fr);gap:${u(28)};margin-top:${u(30)}`}>
     {
       hallazgos.map((h, i) => (
         <div class="hallazgo">
@@ -131,40 +129,24 @@ const hallazgos = [
   </div>
 </Lamina>
 
-<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="La oportunidad">
-  <div class="filas">
-    {
-      [
-        ['Un logo más fácil de usar', 'Que funcione igual en grande, en chico y a una tinta.'],
-        ['Colores con un rol', 'Para que todas las piezas se sientan de la misma familia.'],
-        ['Un lugar para cada especialidad', 'Tres identidades visibles, una sola sociedad.'],
-      ].map(([t, d]) => (
-        <div class="fila-oportunidad">
-          <p class="titulo">{t}</p>
-          <p class="texto suave">{d}</p>
-        </div>
-      ))
-    }
-  </div>
-</Lamina>
-
-<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Dos caminos">
-  <div class="grilla" style={`grid-template-columns:1fr 1fr;gap:${u(24)};width:${u(870)}`}>
-    {
-      [
-        ['A', 'Evolucionar el logo actual', 'Se conserva lo que ya se reconoce.', '#camino-a'],
-        ['B', 'Hacer protagonista al nombre', 'Se parte de la palabra que todos usan.', '#camino-b'],
-      ].map(([letra, t, d, href]) => (
-        <a class="camino" href={href}>
-          <span class="titulo-xl">{letra}</span>
-          <div class="columna">
-            <p class="titulo">{t}</p>
-            <p class="texto suave">{d}</p>
-          </div>
-        </a>
-      ))
-    }
-  </div>
+<Lamina camino="actual" fondo={claro} tinta={tinta} sangre>
+  <a class="mitad mitad-a" href="#camino-a">
+    <span class="letra" style="color:var(--a-celeste)">A</span>
+    <div class="logo-camino"><Logo ruta="a/principal" ancho={250} style={estiloPaleta('celeste')} /></div>
+    <div>
+      <p class="titulo">Evolucionar el logo actual</p>
+      <p class="texto suave" style={`margin-top:${u(10)}`}>Se conserva lo que ya se reconoce.</p>
+    </div>
+  </a>
+  <a class="mitad mitad-b" href="#camino-b">
+    <span class="letra" style="color:var(--b-amarillo)">B</span>
+    <div class="logo-camino"><Logo ruta="b/logo" version="negativo" ancho={420} /></div>
+    <div>
+      <p class="titulo">Hacer protagonista al nombre</p>
+      <p class="texto suave" style={`margin-top:${u(10)}`}>Se parte de la palabra que todos usan.</p>
+    </div>
+  </a>
+  <span class="etiqueta-caminos etiqueta">Dos caminos</span>
 </Lamina>
 
 <style>
@@ -204,16 +186,22 @@ const hallazgos = [
   }
   .hallazgo {
     background: #fff;
-    padding: calc(var(--u) * 28);
+    min-height: calc(var(--u) * 440);
+    padding: calc(var(--u) * 40) calc(var(--u) * 36);
     border-radius: calc(var(--u) * 6);
     display: flex;
     flex-direction: column;
     gap: calc(var(--u) * 10);
   }
   .numero {
-    font-size: calc(var(--u) * 15);
+    font-size: calc(var(--u) * 72);
     font-weight: 600;
-    color: var(--actual-encabezado);
+    line-height: 1;
+    color: var(--actual-botones);
+    margin-bottom: calc(var(--u) * 40);
+  }
+  .hallazgo .subtitulo {
+    font-size: calc(var(--u) * 32);
   }
   .fila-oportunidad {
     display: grid;
@@ -223,14 +211,61 @@ const hallazgos = [
     padding: calc(var(--u) * 36) 0;
     width: calc(var(--u) * 870);
   }
-  .camino {
-    background: #fff;
-    height: calc(var(--u) * 400);
-    padding: calc(var(--u) * 32);
+  .mitad {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    padding: calc(var(--u) * 110) calc(var(--u) * 72) calc(var(--u) * 72);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     color: inherit;
     text-decoration: none;
+    overflow: hidden;
+  }
+  .mitad-a {
+    left: 0;
+    background: #fff;
+  }
+  .mitad-b {
+    left: 50%;
+    background: var(--b-indigo);
+    color: #fff;
+  }
+  .letra {
+    position: absolute;
+    right: calc(var(--u) * 40);
+    top: calc(var(--u) * -60);
+    font-size: calc(var(--u) * 380);
+    font-weight: 600;
+    line-height: 1;
+    opacity: 0.9;
+  }
+  .logo-camino {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+  .mitad .titulo {
+    font-size: calc(var(--u) * 40);
+    max-width: calc(var(--u) * 440);
+  }
+  .mitad :global(.logo) {
+    transition: transform 0.4s ease;
+  }
+  .mitad:hover :global(.logo) {
+    transform: scale(1.04);
+  }
+  .etiqueta-caminos {
+    position: absolute;
+    left: calc(var(--u) * 72);
+    top: calc(var(--u) * 64);
+    padding: calc(var(--u) * 6) calc(var(--u) * 16);
+    border-radius: 999px;
+    background: var(--actual-tinta);
+    color: #fff;
+    font-size: calc(var(--u) * 15);
   }
 </style>
