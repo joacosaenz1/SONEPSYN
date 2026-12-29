@@ -1,7 +1,6 @@
 ---
-// Pieza vertical por especialidad: el nombre en arco alrededor de media foto.
+// Pieza vertical por especialidad: el nombre de la especialidad y media foto en un círculo.
 import Logo from '../Logo.astro';
-import TextoCircular from '../TextoCircular.astro';
 import Foto from '../Foto.astro';
 import { u } from '../../presentacion/u';
 
@@ -12,23 +11,21 @@ interface Props {
   detalle: string;
   foto: string;
   posicion?: string;
-  /** Lado donde va el texto en arco; la foto ocupa la mitad opuesta del círculo. */
+  /** Lado vacío del círculo; la foto ocupa la mitad opuesta. */
   texto: 'izquierda' | 'arriba' | 'derecha';
   tinta?: string;
   class?: string;
   style?: string;
 }
 const { especialidad, nombre, titulo, detalle, foto, posicion = 'center', texto, tinta = 'var(--b-indigo)', class: clase, style = '' } = Astro.props;
-const arcos = { izquierda: [90, 270], arriba: [180, 360], derecha: [-90, 90] } as const;
-const [desde, hasta] = arcos[texto];
 ---
 <article class:list={['post', clase]} style={`background:var(--b-${especialidad});color:${tinta};${style}`}>
   <Logo ruta="b/logo" version="una-tinta" alto={24} />
+  <p class="nombre-esp">{nombre}</p>
   <div class="circulo">
     <div class:list={['media', texto]}>
       <Foto ruta={foto} posicion={posicion} class="cubrir" ancho={700} />
     </div>
-    <TextoCircular texto={nombre} radio={180} desde={desde} hasta={hasta} tamano={42} class="arco" />
   </div>
   <div class="pie">
     <p class="subtitulo" style={`font-size:${u(30)}`}>{titulo}</p>
@@ -43,11 +40,17 @@ const [desde, hasta] = arcos[texto];
     display: flex;
     flex-direction: column;
   }
+  .nombre-esp {
+    margin-top: calc(var(--u) * 48);
+    font-size: calc(var(--u) * 44);
+    font-weight: 600;
+    line-height: 1;
+  }
   .circulo {
     position: relative;
     width: calc(var(--u) * 307);
     height: calc(var(--u) * 307);
-    margin: calc(var(--u) * 92) auto 0;
+    margin: calc(var(--u) * 28) auto 0;
   }
   .media {
     position: absolute;
@@ -73,13 +76,6 @@ const [desde, hasta] = arcos[texto];
     width: 100%;
     height: 50%;
     border-radius: 0 0 999px 999px;
-  }
-  .circulo :global(.arco) {
-    position: absolute;
-    inset: -20%;
-    width: 140%;
-    height: 140%;
-    overflow: visible;
   }
   .pie {
     margin-top: auto;
