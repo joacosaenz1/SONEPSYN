@@ -8,7 +8,7 @@ npm run build
 TMP=$(mktemp -d)
 cp -R dist/. "$TMP"
 touch "$TMP/.nojekyll"   # sin esto GitHub ignora la carpeta _astro
-REMOTO=$(git remote get-url origin)
+REMOTO=${REMOTO:-$(git remote get-url origin)}
 cd "$TMP"
 git init -q -b gh-pages
 git add -A
