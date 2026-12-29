@@ -29,11 +29,29 @@ const actividades: { tipo: string; titulo: string; esp: Esp[] }[] = [
   { tipo: 'Curso', titulo: 'Actualización en urgencias psiquiátricas', esp: ['psiquiatria'] },
 ];
 
-const grupos = [
-  'Adicciones', 'Cefalea y dolor orofacial', 'Demencia', 'Desmielinizante', 'Epilepsia', 'Esquizofrenia',
-  'Estados mentales de riesgo', 'Ética', 'Medicina del sueño', 'Medicina psicosomática', 'Monitoreo intraoperatorio',
-  'Neurociencias del deporte', 'Neurodivergencias', 'Neuro-oncología', 'Neurología hospitalaria', 'Salud mental de la mujer',
+// Clasificación tentativa por especialidad: hay que validarla con la Sociedad.
+// Los grupos que cruzan especialidades van en amarillo, el color de la unión.
+const grupos: { nombre: string; esp: Esp[] }[] = [
+  { nombre: 'Cefalea y dolor orofacial', esp: ['neurologia'] },
+  { nombre: 'Desmielinizante', esp: ['neurologia'] },
+  { nombre: 'Epilepsia', esp: ['neurologia'] },
+  { nombre: 'Neurología hospitalaria', esp: ['neurologia'] },
+  { nombre: 'Adicciones', esp: ['psiquiatria'] },
+  { nombre: 'Esquizofrenia', esp: ['psiquiatria'] },
+  { nombre: 'Estados mentales de riesgo', esp: ['psiquiatria'] },
+  { nombre: 'Medicina psicosomática', esp: ['psiquiatria'] },
+  { nombre: 'Salud mental de la mujer', esp: ['psiquiatria'] },
+  { nombre: 'Monitoreo intraoperatorio', esp: ['neurocirugia'] },
+  { nombre: 'Demencia', esp: ['neurologia', 'psiquiatria'] },
+  { nombre: 'Medicina del sueño', esp: ['neurologia', 'psiquiatria'] },
+  { nombre: 'Neurodivergencias', esp: ['psiquiatria', 'neurologia'] },
+  { nombre: 'Neuro-oncología', esp: ['neurocirugia', 'neurologia'] },
+  { nombre: 'Neurociencias del deporte', esp: ['neurologia', 'psiquiatria', 'neurocirugia'] },
+  { nombre: 'Ética', esp: ['neurologia', 'psiquiatria', 'neurocirugia'] },
 ];
+const colorGrupo = (esp: Esp[]) => (esp.length === 1 ? `var(--b-${esp[0]})` : 'var(--b-amarillo)');
+// Sobre el violeta de Neurología la Y va en blanco; sobre los demás, en índigo.
+const tintaGrupo = (esp: Esp[]) => (esp.length === 1 && esp[0] === 'neurologia' ? '#fff' : 'var(--b-indigo)');
 
 const noticias: { fecha: string; titulo: string; color: string; giro: number }[] = [
   { fecha: '29 de diciembre de 2026', titulo: 'GDT de Salud Mental de la Mujer celebra reconocimiento como mejor Grupo de Trabajo 2026', color: 'var(--b-psiquiatria)', giro: -20 },
@@ -170,18 +188,32 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
           </p>
           <a href="#" class="boton boton-indigo">Conoce los grupos</a>
         </div>
-        <ul class="chips">
-          {
-            grupos.map((g) => (
+        <div>
+          <ul class="leyenda-grupos">
+            {especialidades.map((e) => (
               <li>
-                <a href="#">
-                  <Logo ruta="b/isotipo" alto={14} />
-                  {g}
+                <span class="circulo-gdt" style={`background:var(--b-${e.id})`} />
+                {e.nombre}
+              </li>
+            ))}
+            <li>
+              <span class="circulo-gdt" style="background:var(--b-amarillo)" />
+              Más de una especialidad
+            </li>
+          </ul>
+          <ul class="chips">
+            {grupos.map((g) => (
+              <li>
+                <a href="#" title={g.esp.map(nombre).join(', ')}>
+                  <span class="circulo-gdt" style={`background:${colorGrupo(g.esp)}`}>
+                    <Logo ruta="b/isotipo" alto={12} style={`--logo-acento:${tintaGrupo(g.esp)}`} />
+                  </span>
+                  {g.nombre}
                 </a>
               </li>
-            ))
-          }
-        </ul>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <!-- Hazte socio -->
@@ -566,11 +598,38 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     flex-wrap: wrap;
     gap: 12px;
   }
+  .leyenda-grupos {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .leyenda-grupos li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .leyenda-grupos .circulo-gdt {
+    width: 14px;
+    height: 14px;
+  }
+  .circulo-gdt {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    flex: none;
+  }
   .chips a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
+    gap: 10px;
+    padding: 8px 18px 8px 8px;
     border-radius: 999px;
     background: var(--b-fondo);
     color: var(--b-indigo);
