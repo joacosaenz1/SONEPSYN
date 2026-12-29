@@ -19,6 +19,10 @@ Con eso quedan dos páginas:
 
 Para exportarla a PDF, ejecuta `npm run capturas` con el servidor corriendo. Deja el PDF y un PNG por lámina en `.context/capturas`. También se puede usar Imprimir → Guardar como PDF en Chrome.
 
+## Publicar
+
+La presentación está publicada en **https://joacosaenz1.github.io/SONEPSYN/**. Para actualizarla, ejecuta `npm run publicar`. El comando compila el sitio y lo sube a la rama `gh-pages`. En local, el servidor de desarrollo queda en http://localhost:4321/SONEPSYN/.
+
 ## Estructura
 
 ```

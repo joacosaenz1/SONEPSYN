@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "extraer": "python3 tools/extraer.py && python3 tools/opciones_a.py",
-    "capturas": "sh tools/capturas.sh"
+    "capturas": "sh tools/capturas.sh",
+    "publicar": "bash tools/publicar.sh"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^6.0.1",
