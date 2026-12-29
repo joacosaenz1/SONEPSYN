@@ -305,8 +305,20 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     </main>
 
     <Pie />
+    <p class="aviso-esc">Esc para volver a la presentación</p>
   </div>
 </Base>
+
+<script>
+  // Esc vuelve a la presentación, a la lámina de la web.
+  const presentacion = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const vieneDeLaPresentacion = document.referrer && new URL(document.referrer).pathname === presentacion;
+    if (vieneDeLaPresentacion && history.length > 1) history.back();
+    else location.href = `${presentacion}#web`;
+  });
+</script>
 
 <style is:global>
   body:has(.sitio) {
@@ -317,6 +329,26 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     color: var(--b-indigo);
     font-size: 17px;
     line-height: 1.5;
+  }
+  .aviso-esc {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 20;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--b-indigo);
+    color: #fff;
+    font-size: 13px;
+    opacity: 0;
+    animation: aviso-esc 5s ease 1s both;
+    pointer-events: none;
+  }
+  @keyframes aviso-esc {
+    0% { opacity: 0; transform: translateY(8px); }
+    10%, 80% { opacity: 0.9; transform: none; }
+    100% { opacity: 0; }
   }
   .contenedor {
     max-width: 1240px;

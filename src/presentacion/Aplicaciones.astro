@@ -151,11 +151,11 @@ const tarjetas = [
 </Lamina>
 
 <Lamina camino="b" fondo={fondo} id="web">
-  <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/web/`} target="_blank" class="enlace-web" title="Abrir el prototipo de la página">
+  <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/web/`} class="enlace-web" title="Abrir el prototipo de la página (Esc para volver)">
     <MockupWeb camino="b" class="abs" style={`left:${u(72)};top:${u(40)};width:${u(1296)};height:${u(730)}`}>
       <Logo slot="figura" ruta="b/isotipo" alto={560} class="abs" style={`left:${u(820)};top:${u(80)};transform:rotate(-15deg)`} />
     </MockupWeb>
-    <span class="ver-web etiqueta abs" style={`right:${u(96)};bottom:${u(64)}`}>Ver la página completa ↗</span>
+    <span class="ver-web etiqueta abs" style={`right:${u(96)};bottom:${u(64)}`}>Ver la página completa →</span>
   </a>
 </Lamina>
 
