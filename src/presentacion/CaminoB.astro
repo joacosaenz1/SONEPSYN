@@ -53,20 +53,6 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
   </div>
 </Lamina>
 
-<Lamina camino="b" fondo={indigo} tinta="#fff" titulo="Una tipografía más moderna, una Y que juega">
-  <div class="abs" style={`left:${u(120)};top:${u(210)};width:${u(1200)}`}>
-    <p class="etiqueta suave">Antes</p>
-    <Logo ruta="actual/sigla" version="negativo" ancho={720} style={`margin-top:${u(24)}`} />
-  </div>
-  <div class="abs" style={`left:${u(120)};top:${u(470)}`}>
-    <p class="etiqueta suave">Ahora</p>
-    <Logo ruta="b/logo" version="negativo" ancho={720} style={`margin-top:${u(24)}`} />
-  </div>
-  <p class="texto abs suave" style={`left:${u(930)};top:${u(500)};width:${u(380)}`}>
-    Una sans redonda y abierta reemplaza a la grotesca pesada. La Y deja de ser solo una letra amarilla y pasa a ser el isotipo.
-  </p>
-</Lamina>
-
 <Lamina camino="b" fondo={indigo} tinta="#fff">
   <Logo ruta="b/logo" version="negativo" ancho={1005} class="abs" style={`left:${u(218)};top:${u(339)}`} />
 </Lamina>
@@ -92,6 +78,20 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
 
 <Lamina camino="b" fondo={fondo} sangre id="de-tres-a-uno">
   <DeTresAUno />
+</Lamina>
+
+<Lamina camino="b" fondo={indigo} tinta="#fff" titulo="Una tipografía más moderna, una Y que juega">
+  <div class="abs" style={`left:${u(120)};top:${u(210)};width:${u(1200)}`}>
+    <p class="etiqueta suave">Antes</p>
+    <Logo ruta="actual/sigla" version="negativo" ancho={720} style={`margin-top:${u(24)}`} />
+  </div>
+  <div class="abs" style={`left:${u(120)};top:${u(470)}`}>
+    <p class="etiqueta suave">Ahora</p>
+    <Logo ruta="b/logo" version="negativo" ancho={720} style={`margin-top:${u(24)}`} />
+  </div>
+  <p class="texto abs suave" style={`left:${u(930)};top:${u(500)};width:${u(380)}`}>
+    Una sans redonda y abierta reemplaza a la grotesca pesada. La Y deja de ser solo una letra amarilla y pasa a ser el isotipo.
+  </p>
 </Lamina>
 
 <Lamina camino="b" fondo={fondo} titulo="Construcción del isotipo">
