@@ -1,0 +1,75 @@
+---
+// Encabezado del sitio: logo, navegación y accesos a socios.
+import Logo from '../Logo.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const enlaces = [
+  { texto: 'La Sociedad', href: '#sociedad' },
+  { texto: 'Especialidades', href: '#especialidades' },
+  { texto: 'Actividades', href: '#actividades' },
+  { texto: 'Revista', href: '#revista' },
+  { texto: 'Grupos de trabajo', href: '#grupos' },
+  { texto: 'Noticias', href: '#noticias' },
+];
+---
+<header class="encabezado">
+  <div class="contenedor fila-encabezado">
+    <a href={`${base}/web/`} class="marca" aria-label="SONEPSYN, inicio"><Logo ruta="b/logo" ancho={168} /></a>
+    <nav aria-label="Principal">
+      {enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+    </nav>
+    <div class="acciones">
+      <a href="#ingresar" class="ingresar">Ingresar</a>
+      <a href="#socios" class="boton boton-amarillo">Hazte socio</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(30, 36, 96, 0.08);
+  }
+  .fila-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 76px;
+  }
+  .marca {
+    line-height: 0;
+  }
+  nav {
+    display: flex;
+    gap: 26px;
+    margin-left: auto;
+    font-size: 16px;
+  }
+  nav a,
+  .ingresar {
+    color: var(--b-indigo);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav a:hover,
+  .ingresar:hover {
+    color: var(--b-neurologia);
+  }
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  @media (max-width: 1100px) {
+    nav {
+      display: none;
+    }
+    .acciones {
+      margin-left: auto;
+    }
+  }
+</style>

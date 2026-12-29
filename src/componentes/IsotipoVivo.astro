@@ -1,0 +1,142 @@
+---
+// Isotipo animado para la web: las tres especialidades se acercan, se vuelven gotas y
+// forman la Y, que se queda girando sin parar. Es la primera parte de «De tres a uno»,
+// sin el disco ni el nombre. Es cuadrado y escala con su ancho.
+//
+//   <IsotipoVivo style="width: 520px" />
+import Logo from './Logo.astro';
+import { especialidades } from '../marca/marca';
+import { gotas, keyframesRecorrido, type Punto } from '../marca/movimiento';
+
+interface Props {
+  class?: string;
+  style?: string;
+  /** Segundos que tarda la Y en dar una vuelta completa. */
+  vuelta?: number;
+}
+const { class: clase, style = '', vuelta = 24 } = Astro.props;
+
+// Posiciones en una caja de 100 × 100. Al final, cada punto queda en el extremo de un
+// brazo de la Y (alto 60, centrada).
+const recorridos: { id: keyof typeof gotas; pasos: Punto[] }[] = [
+  { id: 'neurologia', pasos: [[12, 50], [17, 37], [25, 30], [27.1, 29.9]] },
+  { id: 'psiquiatria', pasos: [[50, 50], [50, 53], [50, 64], [50, 70.1]] },
+  { id: 'neurocirugia', pasos: [[88, 50], [84, 59], [75, 36], [72.9, 29.9]] },
+];
+const css = recorridos.map((r) => keyframesRecorrido(`iso-${r.id}`, r.pasos, { inicio: 0, fin: 55, unidad: '--k' })).join('\n');
+---
+<Fragment set:html={`<style>${css}</style>`} />
+<div class:list={['isotipo-vivo', clase]} style={`--vuelta:${vuelta}s;${style}`} aria-label="Isotipo de SONEPSYN" role="img">
+  <div class="caja">
+    {
+      recorridos.map((r) => {
+        const esp = especialidades.find((e) => e.id === r.id)!;
+        const [x0, y0] = r.pasos[0];
+        return (
+          <div
+            class="bola"
+            title={esp.nombre}
+            style={`--x0:${x0};--y0:${y0};animation-name:recorrido-iso-${r.id};--gota:${gotas[r.id].radio};--giro:${gotas[r.id].giro};--color:var(--b-${r.id})`}
+          >
+            <i />
+          </div>
+        );
+      })
+    }
+    <div class="y">
+      <div class="y-giro"><Logo ruta="b/isotipo" style="height:calc(var(--k) * 60)" /></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ?t=2.5 congela la animación en ese segundo, para revisarla.
+  const t = new URLSearchParams(location.search).get('t');
+  if (t !== null) {
+    for (const el of document.querySelectorAll<HTMLElement>('.isotipo-vivo .caja *')) {
+      for (const a of el.getAnimations()) {
+        a.pause();
+        a.currentTime = parseFloat(t) * 1000 - (Number((a.effect?.getTiming().delay as number) ?? 0));
+      }
+    }
+  }
+</script>
+
+<style>
+  .isotipo-vivo {
+    container-type: inline-size;
+    aspect-ratio: 1;
+    position: relative;
+  }
+  .caja {
+    --k: calc(100cqw / 100);
+    --t: 4s;
+    position: absolute;
+    inset: 0;
+  }
+  .caja * {
+    animation-duration: var(--t);
+    animation-fill-mode: both;
+  }
+  .bola {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--k) * 20);
+    height: calc(var(--k) * 20);
+    margin: calc(var(--k) * -10);
+    transform: translate(calc(var(--k) * var(--x0)), calc(var(--k) * var(--y0)));
+    animation-timing-function: linear;
+    will-change: transform;
+  }
+  .bola i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color);
+    animation-name: gota;
+  }
+  @keyframes gota {
+    0%, 52% { border-radius: 50%; transform: rotate(var(--giro)); background: var(--color); opacity: 1; animation-timing-function: ease-in-out; }
+    58% { border-radius: var(--gota); transform: rotate(var(--giro)) scale(0.94); background: var(--color); opacity: 1; animation-timing-function: ease-in-out; }
+    61% { border-radius: var(--gota); transform: rotate(var(--giro)) scale(0.92); background: var(--b-amarillo); opacity: 1; animation-timing-function: ease-in-out; }
+    66% { border-radius: 50%; transform: rotate(var(--giro)) scale(0.95); background: var(--b-amarillo); opacity: 1; animation-timing-function: ease-in; }
+    70%, 100% { border-radius: 50%; transform: rotate(var(--giro)) scale(0.95); background: var(--b-amarillo); opacity: 0; }
+  }
+  .y {
+    position: absolute;
+    left: calc(var(--k) * 17.31);
+    top: calc(var(--k) * 20);
+    line-height: 0;
+    opacity: 0;
+    transform-origin: center;
+    animation-name: aparecer;
+    will-change: transform, opacity;
+  }
+  @keyframes aparecer {
+    0%, 58.5% { opacity: 0; transform: scale(0.55); animation-timing-function: linear; }
+    60% { opacity: 1; transform: scale(0.6); animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1); }
+    70%, 100% { opacity: 1; transform: scale(1); }
+  }
+  /* Una vez formada, la Y gira a velocidad constante para siempre. */
+  .caja .y-giro {
+    line-height: 0;
+    transform-origin: center;
+    animation: girar var(--vuelta) linear calc(var(--t) * 0.68) infinite;
+  }
+  @keyframes girar {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bola {
+      display: none;
+    }
+    .caja * {
+      animation: none !important;
+    }
+    .y {
+      opacity: 1;
+    }
+  }
+</style>

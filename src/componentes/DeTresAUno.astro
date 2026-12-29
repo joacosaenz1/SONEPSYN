@@ -5,6 +5,7 @@
 // puede repetir con el botón. Al imprimir muestra el cuadro final.
 import Logo from './Logo.astro';
 import { especialidades } from '../marca/marca';
+import { gotas, keyframesRecorrido, type Punto } from '../marca/movimiento';
 
 // Posiciones en la grilla de la lámina (centros, en unidades de 1440 × 810).
 // Al final, cada punto queda en el extremo de un brazo de la Y.
@@ -13,55 +14,10 @@ const recorridos = [
   { id: 'psiquiatria', pasos: [[720, 351], [720, 360], [720, 500], [720, 530]] },
   { id: 'neurocirugia', pasos: [[1080, 351], [1008, 414], [886, 292], [877, 266]] },
 ];
-// Forma de gota, con la punta hacia el centro de la Y.
-const gotas = ['50% 50% 0 50%', '0 50% 50% 50%', '50% 50% 50% 0'];
-const giros = ['0deg', '45deg', '0deg'];
-
-// Cada punto recorre una curva suave (Catmull-Rom) que pasa por sus posiciones.
-// Arrancan a la deriva desde el primer cuadro, aceleran y frenan sin detenerse del
-// todo: la animación nunca queda quieta.
-const INICIO = 0; // % de la línea de tiempo en que empiezan a moverse
-const FIN = 45; // % en que llegan a su lugar
-const MUESTRAS = 40;
-
-type P = [number, number];
-const catmull = (a: P, b: P, c: P, d: P, t: number): P => {
-  const t2 = t * t;
-  const t3 = t2 * t;
-  const f = (i: 0 | 1) =>
-    0.5 * (2 * b[i] + (-a[i] + c[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t2 + (-a[i] + 3 * b[i] - 3 * c[i] + d[i]) * t3);
-  return [f(0), f(1)];
-};
-const suave = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-// Avance a lo largo del camino: deriva lenta al principio, luego acelera. La parte
-// lineal (12 %) asegura que la velocidad nunca llegue a cero.
-const avance = (g: number) => 0.12 * g + 0.88 * suave(g ** 1.6);
-const pos = ([x, y]: P) => `translate(calc(var(--u) * ${x.toFixed(1)}), calc(var(--u) * ${y.toFixed(1)}))`;
-
-function keyframesRecorrido(id: string, pasos: P[]) {
-  const ext = [pasos[0], ...pasos, pasos[pasos.length - 1]];
-  const denso: P[] = [];
-  for (let s = 0; s < pasos.length - 1; s++) {
-    for (let k = 0; k < 30; k++) denso.push(catmull(ext[s], ext[s + 1], ext[s + 2], ext[s + 3], k / 30));
-  }
-  denso.push(pasos[pasos.length - 1]);
-  const largo = [0];
-  for (let i = 1; i < denso.length; i++) largo.push(largo[i - 1] + Math.hypot(denso[i][0] - denso[i - 1][0], denso[i][1] - denso[i - 1][1]));
-  const total = largo[largo.length - 1];
-  const enDistancia = (d: number): P => {
-    const i = Math.max(1, largo.findIndex((l) => l >= d));
-    const f = (d - largo[i - 1]) / (largo[i] - largo[i - 1] || 1);
-    return [denso[i - 1][0] + (denso[i][0] - denso[i - 1][0]) * f, denso[i - 1][1] + (denso[i][1] - denso[i - 1][1]) * f];
-  };
-  const cuadros = [`0%, ${INICIO}% { transform: ${pos(pasos[0])}; }`];
-  for (let k = 1; k < MUESTRAS; k++) {
-    const g = k / MUESTRAS;
-    cuadros.push(`${(INICIO + (FIN - INICIO) * g).toFixed(2)}% { transform: ${pos(enDistancia(avance(g) * total))}; }`);
-  }
-  cuadros.push(`${FIN}%, 100% { transform: ${pos(pasos[pasos.length - 1])}; }`);
-  return `@keyframes recorrido-${id} { ${cuadros.join(' ')} }`;
-}
-const cssRecorridos = recorridos.map((r) => keyframesRecorrido(r.id, r.pasos as P[])).join('\n');
+const gotasLista = recorridos.map((r) => gotas[r.id as keyof typeof gotas]);
+const cssRecorridos = recorridos
+  .map((r) => keyframesRecorrido(r.id, r.pasos as Punto[], { inicio: 0, fin: 45, unidad: '--u' }))
+  .join('\n');
 
 const etapas = ['Tres especialidades', 'Se acercan', 'Se conectan', 'Se unen', 'Un solo color', 'Un solo nombre'];
 ---
@@ -77,7 +33,7 @@ const etapas = ['Tres especialidades', 'Se acercan', 'Se conectan', 'Se unen', '
       const [x0, y0] = r.pasos[0];
       const vars = [
         `--x0:${x0}`, `--y0:${y0}`, `animation-name:recorrido-${r.id}`,
-        `--gota:${gotas[i]}`, `--giro:${giros[i]}`, `--color:var(--b-${r.id})`,
+        `--gota:${gotasLista[i].radio}`, `--giro:${gotasLista[i].giro}`, `--color:var(--b-${r.id})`,
       ].join(';');
       return (
         <div class="bola" style={vars}>

@@ -15,6 +15,7 @@ Con eso quedan dos páginas:
 
 - **Presentación:** http://localhost:4321. Se avanza con ← y →, la tecla **F** la pone en pantalla completa y **Esc** sale.
 - **Elementos:** http://localhost:4321/elementos. Muestra todos los colores, logos, diagramas, formas y fotos con su ruta.
+- **Prototipo web:** http://localhost:4321/SONEPSYN/web/. Es sonepsyn.cl con la nueva identidad, armado con los mismos elementos de marca (`src/pages/web`, `src/componentes/web`, `IsotipoVivo`). Se abre desde la lámina de la web, en la presentación.
 - **Animación:** http://localhost:4321/animacion. Es «De tres a uno» sola y a pantalla completa, para grabarla en video. Con `?t=3.6` se congela en el segundo 3,6, y `bash tools/cuadros.sh 1 3.6 6` exporta esos cuadros a PNG.
 
 Para exportarla a PDF, ejecuta `npm run capturas` con el servidor corriendo. Deja el PDF y un PNG por lámina en `.context/capturas`. También se puede usar Imprimir → Guardar como PDF en Chrome.

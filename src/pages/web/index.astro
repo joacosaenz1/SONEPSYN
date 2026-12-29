@@ -1,0 +1,722 @@
+---
+// Prototipo de sonepsyn.cl con la nueva identidad (camino B). Usa los mismos
+// elementos de marca que la presentación: si cambia un color, un logo o una foto,
+// cambia también aquí. El contenido viene del sitio actual (diciembre de 2026).
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../componentes/web/Encabezado.astro';
+import Pie from '../../componentes/web/Pie.astro';
+import IsotipoVivo from '../../componentes/IsotipoVivo.astro';
+import Logo from '../../componentes/Logo.astro';
+import Foto from '../../componentes/Foto.astro';
+import FotoCorte from '../../componentes/FotoCorte.astro';
+import { especialidades, urlForma } from '../../marca/marca';
+
+type Esp = (typeof especialidades)[number]['id'];
+const nombre = (id: Esp) => especialidades.find((e) => e.id === id)!.nombre;
+
+const tarjetasEsp: { id: Esp; texto: string; foto: string; foco: { x: number; y: number }; zoom: number; tinta: string }[] = [
+  { id: 'neurologia', texto: 'Cefalea, epilepsia, sueño, demencias y enfermedades neuromusculares.', foto: 'fotos/equipo-medico', foco: { x: 0.24, y: 0.4 }, zoom: 1.7, tinta: '#fff' },
+  { id: 'psiquiatria', texto: 'Salud mental a lo largo de la vida, desde la infancia hasta la adultez mayor.', foto: 'fotos/manos', foco: { x: 0.74, y: 0.55 }, zoom: 1, tinta: 'var(--b-indigo)' },
+  { id: 'neurocirugia', texto: 'Neuro-oncología, monitoreo intraoperatorio y cirugía del sistema nervioso.', foto: 'fotos/equipo-medico', foco: { x: 0.86, y: 0.36 }, zoom: 1.8, tinta: 'var(--b-indigo)' },
+];
+
+const actividades: { tipo: string; titulo: string; esp: Esp[] }[] = [
+  { tipo: 'Webinar', titulo: 'Tratamiento de la depresión: actualización para la práctica clínica', esp: ['psiquiatria'] },
+  { tipo: 'Curso e-learning', titulo: 'Enfermedades neuromusculares «al desnudo»', esp: ['neurologia'] },
+  { tipo: 'Curso', titulo: 'Neuro-oncología para profesionales de la salud', esp: ['neurologia', 'neurocirugia'] },
+  { tipo: 'Jornadas', titulo: 'Jornadas de Cefalea y Sueño', esp: ['neurologia'] },
+  { tipo: 'Jornada', titulo: 'II Jornada de Autismo 2026', esp: ['psiquiatria', 'neurologia'] },
+  { tipo: 'Curso', titulo: 'Actualización en urgencias psiquiátricas', esp: ['psiquiatria'] },
+];
+
+const grupos = [
+  'Adicciones', 'Cefalea y dolor orofacial', 'Demencia', 'Desmielinizante', 'Epilepsia', 'Esquizofrenia',
+  'Estados mentales de riesgo', 'Ética', 'Medicina del sueño', 'Medicina psicosomática', 'Monitoreo intraoperatorio',
+  'Neurociencias del deporte', 'Neurodivergencias', 'Neuro-oncología', 'Neurología hospitalaria', 'Salud mental de la mujer',
+];
+
+const noticias: { fecha: string; titulo: string; color: string; giro: number }[] = [
+  { fecha: '29 de diciembre de 2026', titulo: 'GDT de Salud Mental de la Mujer celebra reconocimiento como mejor Grupo de Trabajo 2026', color: 'var(--b-psiquiatria)', giro: -20 },
+  { fecha: '22 de diciembre de 2026', titulo: 'SONEPSYN distingue a los ganadores del Concurso Fotográfico 2026', color: 'var(--b-amarillo)', giro: 25 },
+  { fecha: '9 de diciembre de 2026', titulo: 'SONEPSYN realizó su primer curso de Virus y Cerebro', color: 'var(--b-neurologia)', giro: -40 },
+  { fecha: '20 de noviembre de 2026', titulo: 'Seminario sobre neurociencias del deporte y su relación con la salud y el bienestar', color: 'var(--b-neurocirugia)', giro: 10 },
+];
+
+const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 'Transparencia', 'Ponte al día con tus cuotas'];
+---
+<Base titulo="SONEPSYN · Sociedad de Neurología, Psiquiatría y Neurocirugía de Chile">
+  <div class="sitio">
+    <Encabezado />
+
+    <main>
+      <!-- Portada -->
+      <section class="portada contenedor">
+        <div class="portada-texto">
+          <span class="caluga">Próximo evento</span>
+          <h1>LXXXII<br />Congreso</h1>
+          <p class="fecha">21 al 23 de octubre de 2027<br />Gran Hotel Pucón</p>
+          <div class="botones">
+            <a href="#" class="enlace-subrayado">Ver el congreso</a>
+            <a href="#" class="boton boton-indigo">Inscríbete</a>
+          </div>
+        </div>
+        <IsotipoVivo class="portada-isotipo" />
+        <ul class="leyenda">
+          {
+            especialidades.map((e) => (
+              <li>
+                <i style={`background:var(--b-${e.id})`} />
+                {e.nombre}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Especialidades -->
+      <section id="especialidades" class="seccion contenedor">
+        <p class="antetitulo">Una sociedad, tres especialidades</p>
+        <h2>Cada especialidad, su color</h2>
+        <div class="rejilla-3">
+          {
+            tarjetasEsp.map((t) => (
+              <a href="#" class="tarjeta-esp" style={`background:var(--b-${t.id});color:${t.tinta}`}>
+                <FotoCorte
+                  ruta={t.foto}
+                  foco={t.foco}
+                  zoom={t.zoom}
+                  corte={{ x: 9, y: 73, r: 20 }}
+                  relleno={`var(--b-${t.id})`}
+                  exterior="var(--b-indigo)"
+                  class="tarjeta-foto"
+                />
+                <h3>{nombre(t.id)}</h3>
+                <p>{t.texto}</p>
+                <span class="mini-enlaces">Cursos · Grupos de trabajo · Noticias</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Actividades -->
+      <section id="actividades" class="seccion fondo-suave">
+        <div class="contenedor">
+          <div class="titulo-con-enlace">
+            <div>
+              <p class="antetitulo">Formación continua</p>
+              <h2>Próximas actividades</h2>
+            </div>
+            <a href="#" class="enlace-subrayado">Ver todas</a>
+          </div>
+          <div class="rejilla-3">
+            {
+              actividades.map((a) => (
+                <a href="#" class="tarjeta-actividad">
+                  <span class="banda">
+                    {a.esp.map((id) => (
+                      <i style={`background:var(--b-${id})`} />
+                    ))}
+                  </span>
+                  <span class="tipo">{a.tipo}</span>
+                  <h3>{a.titulo}</h3>
+                  <span class="etiquetas-esp">{a.esp.map(nombre).join(' · ')}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Revista -->
+      <section id="revista" class="revista-seccion">
+        <div class="contenedor rejilla-revista">
+          <div class="portada-revista">
+            <Logo ruta="b/logo" version="una-tinta" ancho={130} />
+            <p class="titulo-revista">Revista Chilena de<br />Neuro-Psiquiatría</p>
+            <FotoCorte
+              ruta="fotos/equipo-medico"
+              foco={{ x: 0.56, y: 0.48 }}
+              zoom={1.15}
+              corte={{ x: 7, y: 42, r: 20 }}
+              relleno="var(--b-amarillo)"
+              exterior="var(--b-indigo)"
+              class="foto-revista"
+            />
+          </div>
+          <div>
+            <p class="antetitulo claro">Nuevo número</p>
+            <h2>Revista Chilena de Neuro-Psiquiatría</h2>
+            <p class="detalle-revista">Año 80 · Volumen 64 · N.º 3 · Julio a septiembre de 2026</p>
+            <p class="texto-revista">
+              La publicación científica de la Sociedad, con investigación original, revisiones y casos clínicos de las tres
+              especialidades.
+            </p>
+            <div class="botones">
+              <a href="#" class="boton boton-amarillo">Leer el nuevo número</a>
+              <a href="#" class="enlace-subrayado claro">Todas las ediciones</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grupos de trabajo -->
+      <section id="grupos" class="seccion contenedor rejilla-grupos">
+        <div>
+          <p class="antetitulo">Grupos de trabajo</p>
+          <h2>Súmate a un grupo</h2>
+          <p class="texto-grande">
+            Especialistas que se reúnen en torno a un tema para investigar, formar y compartir experiencia.
+          </p>
+          <a href="#" class="boton boton-indigo">Conoce los grupos</a>
+        </div>
+        <ul class="chips">
+          {
+            grupos.map((g) => (
+              <li>
+                <a href="#">
+                  <Logo ruta="b/isotipo" alto={14} />
+                  {g}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Hazte socio -->
+      <section id="socios" class="socios">
+        <div class="contenedor rejilla-socios">
+          <div>
+            <p class="antetitulo">Socios</p>
+            <h2>Hacerse socio</h2>
+            <p class="texto-grande">Una sociedad, tres especialidades. Accede a cursos con arancel preferente, a la revista y a los grupos de trabajo.</p>
+            <div class="botones">
+              <a href="#" class="boton boton-indigo">Hazte socio</a>
+              <a href="#" class="enlace-subrayado">Ponte al día con tus cuotas</a>
+            </div>
+          </div>
+          <div class="mosaico-socios">
+            <Foto
+              ruta="fotos/equipo-medico"
+              class="cubrir"
+              posicion="60% center"
+              style={`-webkit-mask:url(${urlForma('b/rejilla')}) center / 100% 100% no-repeat;mask:url(${urlForma('b/rejilla')}) center / 100% 100% no-repeat`}
+            />
+            {
+              [
+                { fila: 0, col: 3, color: 'var(--b-neurologia)' },
+                { fila: 2, col: 3, color: 'var(--b-neurocirugia)' },
+                { fila: 3, col: 0, color: 'var(--b-amarillo)' },
+                { fila: 3, col: 1, color: 'var(--b-psiquiatria)' },
+              ].map((c) => <span class="celda" style={`--fila:${c.fila};--col:${c.col};background:${c.color}`} />)
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Noticias -->
+      <section id="noticias" class="seccion contenedor">
+        <div class="titulo-con-enlace">
+          <div>
+            <p class="antetitulo">SONEPSYN en acción</p>
+            <h2>Noticias</h2>
+          </div>
+          <a href="#" class="enlace-subrayado">Ver todas</a>
+        </div>
+        <div class="rejilla-4">
+          {
+            noticias.map((n) => (
+              <a href="#" class="noticia">
+                <span class="noticia-visual" style={`background:${n.color}`}>
+                  <Logo ruta="b/isotipo" alto={150} style={`--logo-acento:var(--b-indigo);transform:rotate(${n.giro}deg)`} />
+                </span>
+                <span class="fecha-noticia">{n.fecha}</span>
+                <h3>{n.titulo}</h3>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- Accesos y boletín -->
+      <section id="sociedad" class="seccion fondo-suave">
+        <div class="contenedor rejilla-accesos">
+          <div>
+            <p class="antetitulo">Acceso rápido</p>
+            <ul class="accesos">
+              {
+                accesos.map((a) => (
+                  <li>
+                    <a href="#">
+                      <span class="punto-acceso" />
+                      {a}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <form class="boletin" onsubmit="return false">
+            <p class="antetitulo">Boletín</p>
+            <h2>Recibe nuestras novedades</h2>
+            <p>Suscríbete y recibe cada mes la información de nuestras actividades.</p>
+            <label class="campo">
+              Correo electrónico
+              <input type="email" placeholder="nombre@correo.cl" />
+            </label>
+            <label class="casilla"><input type="checkbox" /> Soy profesional de la salud</label>
+            <button type="submit" class="boton boton-amarillo">Suscribirme</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <Pie />
+  </div>
+</Base>
+
+<style is:global>
+  body:has(.sitio) {
+    background: #fff;
+  }
+  .sitio {
+    font-family: var(--fuente-b);
+    color: var(--b-indigo);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .contenedor {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .boton {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .boton:hover {
+    transform: translateY(-2px);
+  }
+  .boton-amarillo {
+    background: var(--b-amarillo);
+    color: var(--b-indigo);
+  }
+  .boton-indigo {
+    background: var(--b-indigo);
+    color: #fff;
+  }
+  .enlace-subrayado {
+    color: var(--b-indigo);
+    font-weight: 600;
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 3px solid var(--b-amarillo);
+  }
+  .enlace-subrayado.claro {
+    color: #fff;
+  }
+</style>
+
+<style>
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    line-height: 1.08;
+    font-weight: 600;
+  }
+  h2 {
+    font-size: clamp(34px, 4vw, 52px);
+  }
+  .antetitulo {
+    font-weight: 600;
+    color: var(--b-neurologia);
+    margin-bottom: 10px;
+  }
+  .antetitulo.claro {
+    color: var(--b-psiquiatria);
+  }
+  .texto-grande {
+    font-size: 21px;
+    margin: 18px 0 28px;
+    max-width: 30ch;
+  }
+  .seccion {
+    padding: 110px 0;
+  }
+  .seccion.contenedor {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .fondo-suave {
+    background: var(--b-fondo);
+  }
+  .botones {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 34px;
+  }
+
+  /* Portada */
+  .portada {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: min(calc(100vh - 76px), 880px);
+    padding-top: 40px;
+    padding-bottom: 110px;
+  }
+  .caluga {
+    display: inline-block;
+    background: var(--b-amarillo);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  h1 {
+    font-size: clamp(64px, 8vw, 120px);
+    margin-top: 24px;
+    line-height: 0.98;
+  }
+  .fecha {
+    font-size: 22px;
+    margin-top: 26px;
+  }
+  .portada :global(.portada-isotipo) {
+    width: min(100%, 600px);
+    justify-self: end;
+  }
+  .leyenda {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    display: flex;
+    gap: 34px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .leyenda i {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+  }
+
+  /* Especialidades */
+  .rejilla-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .tarjeta-esp {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border-radius: 24px;
+    text-decoration: none;
+    min-height: 520px;
+    transition: transform 0.3s ease;
+  }
+  .tarjeta-esp:hover {
+    transform: translateY(-6px);
+  }
+  .tarjeta-esp :global(.tarjeta-foto) {
+    width: 72%;
+    margin-left: auto;
+    overflow: visible;
+  }
+  .tarjeta-esp h3 {
+    font-size: 34px;
+    margin-top: auto;
+    padding-top: 26px;
+  }
+  .tarjeta-esp p {
+    margin: 10px 0 18px;
+  }
+  .mini-enlaces {
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  /* Actividades */
+  .titulo-con-enlace {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .tarjeta-actividad {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px 28px 26px;
+    min-height: 230px;
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  .tarjeta-actividad:hover {
+    box-shadow: 0 16px 40px rgba(30, 36, 96, 0.12);
+  }
+  .banda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    display: flex;
+  }
+  .banda i {
+    flex: 1;
+  }
+  .tipo {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--b-neurologia);
+  }
+  .tarjeta-actividad h3 {
+    font-size: 24px;
+  }
+  .etiquetas-esp {
+    margin-top: auto;
+    font-size: 15px;
+    opacity: 0.7;
+  }
+
+  /* Revista */
+  .revista-seccion {
+    background: var(--b-indigo);
+    color: #fff;
+    padding: 110px 0;
+  }
+  .rejilla-revista {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+  .portada-revista {
+    position: relative;
+    aspect-ratio: 0.73;
+    background: var(--b-amarillo);
+    color: var(--b-indigo);
+    padding: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    transform: rotate(-3deg);
+  }
+  .titulo-revista {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-top: 14px;
+  }
+  .portada-revista :global(.foto-revista) {
+    position: absolute;
+    left: 11%;
+    top: 27%;
+    width: 104%;
+  }
+  .detalle-revista {
+    font-size: 20px;
+    margin-top: 14px;
+    color: var(--b-amarillo);
+  }
+  .texto-revista {
+    font-size: 19px;
+    margin-top: 18px;
+    max-width: 46ch;
+    opacity: 0.85;
+  }
+
+  /* Grupos */
+  .rejilla-grupos {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 70px;
+    align-items: center;
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--b-fondo);
+    color: var(--b-indigo);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s ease;
+  }
+  .chips a:hover {
+    background: var(--b-lila);
+  }
+
+  /* Socios */
+  .socios {
+    background: var(--b-fondo);
+    padding: 100px 0;
+    overflow: hidden;
+  }
+  .rejilla-socios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .mosaico-socios {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .celda {
+    position: absolute;
+    left: calc(var(--col) * 25.5%);
+    top: calc(var(--fila) * 25.5%);
+    width: 23.6%;
+    height: 23.6%;
+    border-radius: 50%;
+  }
+
+  /* Noticias */
+  .rejilla-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .noticia {
+    color: inherit;
+    text-decoration: none;
+  }
+  .noticia-visual {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .noticia:hover .noticia-visual {
+    transform: scale(1.02);
+  }
+  .fecha-noticia {
+    display: block;
+    margin-top: 16px;
+    font-size: 15px;
+    opacity: 0.7;
+  }
+  .noticia h3 {
+    font-size: 21px;
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+
+  /* Accesos y boletín */
+  .rejilla-accesos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+  }
+  .accesos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .accesos a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(30, 36, 96, 0.12);
+    color: inherit;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .punto-acceso {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--b-amarillo);
+  }
+  .boletin {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .boletin h2 {
+    font-size: 36px;
+  }
+  .campo {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .campo input {
+    font: inherit;
+    padding: 12px 16px;
+    border: 1px solid rgba(30, 36, 96, 0.2);
+    border-radius: 12px;
+  }
+  .casilla {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 15px;
+  }
+  .boletin .boton {
+    justify-self: start;
+  }
+
+  @media (max-width: 900px) {
+    .portada,
+    .rejilla-3,
+    .rejilla-revista,
+    .rejilla-grupos,
+    .rejilla-socios,
+    .rejilla-accesos {
+      grid-template-columns: 1fr;
+    }
+    .rejilla-4 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .portada :global(.portada-isotipo) {
+      justify-self: center;
+      width: 80%;
+    }
+  }
+</style>

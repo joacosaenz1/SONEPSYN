@@ -1,0 +1,106 @@
+---
+// Pie del sitio: datos de contacto, enlaces y redes.
+import Logo from '../Logo.astro';
+
+const columnas = [
+  { titulo: 'La Sociedad', enlaces: ['Quiénes somos', 'Nuestras autoridades', 'Ex presidentes', 'Nuestros maestros', 'Premios SONEPSYN', 'Tribunal de honor'] },
+  { titulo: 'Publicaciones', enlaces: ['Revista Chilena de Neuro-Psiquiatría', 'Boletines', 'Publicaciones extranjeras', 'Academia SONEPSYN'] },
+  { titulo: 'Socios', enlaces: ['Hazte socio', 'Ponte al día con tus cuotas', 'Certificados', 'Reglamentos', 'Derechos y deberes'] },
+];
+---
+<footer class="pie">
+  <div class="contenedor rejilla-pie">
+    <div class="datos">
+      <Logo ruta="b/logo" version="negativo" ancho={190} />
+      <p>Sociedad de Neurología, Psiquiatría y Neurocirugía de Chile</p>
+      <p class="suave">
+        Carlos Silva Vildósola 1300, Depto. 22, Providencia<br />
+        Lunes a jueves de 8:30 a 17:00 h · Viernes de 8:30 a 15:00 h<br />
+        +56 2 2232 9347 · recepcion@sonepsyn.cl
+      </p>
+      <p class="redes">
+        <a href="https://www.instagram.com/sonepsyn/">Instagram</a>
+        <a href="https://www.facebook.com/SONEPSYN">Facebook</a>
+        <a href="https://twitter.com/SonepsynChile">X</a>
+      </p>
+    </div>
+    {
+      columnas.map((c) => (
+        <div>
+          <p class="titulo-columna">{c.titulo}</p>
+          <ul>
+            {c.enlaces.map((e) => (
+              <li>
+                <a href="#">{e}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="contenedor legal">
+    <span>© 2027 SONEPSYN · Fundada en 1932</span>
+    <span>Prototipo de la propuesta de identidad</span>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: var(--b-indigo);
+    color: #fff;
+    padding: 72px 0 28px;
+  }
+  .rejilla-pie {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .datos p {
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+  .suave {
+    opacity: 0.75;
+  }
+  .redes {
+    display: flex;
+    gap: 18px;
+  }
+  .redes a,
+  ul a {
+    color: #fff;
+    text-decoration: none;
+  }
+  .redes a:hover,
+  ul a:hover {
+    color: var(--b-amarillo);
+  }
+  .titulo-columna {
+    font-weight: 600;
+    color: var(--b-amarillo);
+    margin-bottom: 14px;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    opacity: 0.85;
+  }
+  .legal {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 14px;
+    opacity: 0.6;
+  }
+  @media (max-width: 900px) {
+    .rejilla-pie {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
