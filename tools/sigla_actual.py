@@ -6,7 +6,8 @@ El logo actual solo existe en PNG de baja resolución. Su sigla está compuesta 
 Arial Black (una grotesca muy gruesa), con la Y en amarillo. Este script la arma
 con los contornos de Arial Black y ajusta el espaciado entre letras para que la
 proporción ancho/alto calce con el original (8,4 : 1). Escribe
-src/marca/logos/actual/sigla.svg con los roles «texto» y «acento».
+src/marca/logos/actual/sigla.svg con los roles «texto» y «acento», y la Y sola en
+src/marca/logos/actual/y.svg.
 """
 import os
 
@@ -58,4 +59,14 @@ svg = (
     + "\n</svg>\n"
 )
 open(SALIDA, "w").write(svg)
+
+# La Y sola, para usarla como detalle.
+pen, limites = SVGPathPen(gs), BoundsPen(gs)
+gs[cmap[ord("Y")]].draw(TransformPen(pen, (1, 0, 0, -1, 0, 0)))
+gs[cmap[ord("Y")]].draw(TransformPen(limites, (1, 0, 0, -1, 0, 0)))
+a0, b0, a1, b1 = limites.bounds
+open(SALIDA.replace("sigla.svg", "y.svg"), "w").write(
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{a0:.0f} {b0:.0f} {a1 - a0:.0f} {b1 - b0:.0f}">\n'
+    f'  <path style="fill:var(--logo-acento, var(--actual-amarillo-logo, #fede00))" d="{pen.getCommands()}"/>\n</svg>\n'
+)
 print(f"logos/actual/sigla.svg  espaciado {medio:.0f}/{f['head'].unitsPerEm}  proporción {(x1 - x0) / (y1 - y0):.2f}")
