@@ -22,7 +22,7 @@ const nombreDesdeArchivo = (ruta: string) => {
 };
 
 const alternativas: { ruta: string; nombre: string; estilo?: string }[] = [
-  { ruta: 'a/principal-isotipo', nombre: 'La elegida', estilo: estiloPaleta('petroleo') },
+  { ruta: 'a/principal-isotipo', nombre: 'Resultado del proceso', estilo: estiloPaleta('petroleo') },
   { ruta: 'a/isotipo', nombre: 'Cerebro geometrizado' },
   ...opciones.map((op) => ({ ruta: `a/opciones/${op.id}`, nombre: op.nombre })),
   ...listaSVG('logos/a/alternativas/').map((r) => {
@@ -73,7 +73,7 @@ const mosaico = alternativas.slice(0, 9);
 
 <Lamina camino="a" fondo="#fff" tinta={tinta} id="a-elegida">
   <p class="etiqueta suave">Camino A</p>
-  <h2 class="titulo" style={`margin-top:${u(8)}`}>Nos inclinamos por esta</h2>
+  <h2 class="titulo" style={`margin-top:${u(8)}`}>A esto llegamos</h2>
   <div class="abs centro" style={`left:0;top:${u(150)};width:100%;height:${u(600)}`}>
     <Logo ruta="a/principal" ancho={620} style={estiloPaleta('petroleo')} />
   </div>
@@ -93,7 +93,7 @@ const mosaico = alternativas.slice(0, 9);
       ))
     }
   </div>
-  <p class="texto" style={`margin-top:${u(18)}`}>Nos inclinamos por la paleta «{paletasLogoA.find((p) => p.elegida)?.nombre}».</p>
+  <p class="texto" style={`margin-top:${u(18)}`}>La que mejor funcionó fue «{paletasLogoA.find((p) => p.elegida)?.nombre}».</p>
 </Lamina>
 
 <Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff">
