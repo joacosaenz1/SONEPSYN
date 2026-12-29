@@ -1,0 +1,138 @@
+---
+// Catálogo de todo lo que hay en src/marca, para buscar rutas y revisar cambios.
+import Base from '../layouts/Base.astro';
+import Logo from '../componentes/Logo.astro';
+import Svg from '../componentes/Svg.astro';
+import Paleta from '../componentes/Paleta.astro';
+import Foto from '../componentes/Foto.astro';
+import { caminos, listaSVG } from '../marca/marca';
+
+const logos = listaSVG('logos/').map((r) => r.replace('logos/', ''));
+const otros = [...listaSVG('diagramas/'), ...listaSVG('formas/')];
+const fotos = ['fotos/equipo-medico', 'fotos/manos'];
+const oscuro = (ruta: string) => (ruta.startsWith('a/') ? 'var(--a-petroleo)' : 'var(--b-indigo)');
+---
+<Base titulo="SONEPSYN · Elementos de marca">
+  <main class="elementos">
+    <header>
+      <h1>Elementos de marca</h1>
+      <p>
+        Todo vive en <code>src/marca</code>. Los colores salen de <code>tokens.json</code>; los logos, diagramas y formas, de
+        <code>tools/extraer.py</code> y <code>tools/opciones_a.py</code>. <a href={import.meta.env.BASE_URL}>Ver la presentación →</a>
+      </p>
+    </header>
+
+    <h2>Colores</h2>
+    {
+      (['actual', 'a', 'b'] as const).map((c) => (
+        <section>
+          <h3>{caminos[c].nombre} · {caminos[c].fuente}</h3>
+          <Paleta camino={c} alto={90} />
+          {c !== 'actual' && <Paleta camino={c} grupo="especialidad" alto={60} />}
+          <Paleta camino={c} grupo="apoyo" alto={70} />
+        </section>
+      ))
+    }
+
+    <h2>Logos</h2>
+    <div class="grilla-logos">
+      {
+        logos.map((ruta) => (
+          <figure>
+            <div class="muestra claro">
+              <Logo ruta={ruta} />
+            </div>
+            <div class="muestra" style={`background:${oscuro(ruta)}`}>
+              <Logo ruta={ruta} version="negativo" />
+            </div>
+            <figcaption>
+              <code>{ruta}</code>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <h2>Diagramas y formas</h2>
+    <div class="grilla-logos">
+      {
+        otros.map((ruta) => (
+          <figure>
+            <div class="muestra claro">
+              <Svg ruta={ruta} style="width:100%;height:100%" />
+            </div>
+            <figcaption>
+              <code>{ruta}</code>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <h2>Fotos</h2>
+    <div class="grilla-logos">
+      {
+        fotos.map((ruta) => (
+          <figure>
+            <Foto ruta={ruta} ancho={600} />
+            <figcaption>
+              <code>{ruta}</code>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </main>
+</Base>
+
+<style>
+  .elementos {
+    background: #fff;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px;
+    font-size: 16px;
+  }
+  h1 {
+    font-size: 40px;
+  }
+  h2 {
+    margin: 48px 0 16px;
+    font-size: 28px;
+  }
+  h3 {
+    margin: 24px 0 8px;
+    font-size: 18px;
+  }
+  section :global(.paleta) {
+    margin-bottom: 4px;
+  }
+  .grilla-logos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  figure {
+    margin: 0;
+  }
+  .muestra {
+    height: 150px;
+    padding: 24px;
+    display: flex;
+    overflow: hidden;
+  }
+  .muestra :global(.logo) {
+    width: 100%;
+    height: 100%;
+  }
+  .claro {
+    background: #f3f3f6;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  code {
+    font-size: 0.9em;
+  }
+</style>

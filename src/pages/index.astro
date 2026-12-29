@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Contexto from '../presentacion/Contexto.astro';
+import CaminoA from '../presentacion/CaminoA.astro';
+import CaminoB from '../presentacion/CaminoB.astro';
+import Aplicaciones from '../presentacion/Aplicaciones.astro';
+import Cierre from '../presentacion/Cierre.astro';
+import AnexoA from '../presentacion/AnexoA.astro';
+---
+<Base titulo="SONEPSYN · Propuesta de identidad">
+  <main class="presentacion">
+    <Contexto />
+    <CaminoA />
+    <CaminoB />
+    <Aplicaciones />
+    <Cierre />
+    <AnexoA />
+  </main>
+
+  <p class="ayuda">← → para avanzar · F para presentar · Esc para salir</p>
+</Base>
+
+<style is:global>
+  .presentacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+  }
+  .presentacion > .lamina {
+    max-width: 1440px;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+  }
+  .ayuda {
+    position: fixed;
+    right: 16px;
+    bottom: 12px;
+    font: 12px/1 system-ui, sans-serif;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Modo presentación: una lámina por pantalla. */
+  body.presentando {
+    background: #000;
+  }
+  body.presentando .presentacion {
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    padding: 0;
+    gap: 0;
+  }
+  body.presentando .presentacion > .lamina {
+    width: min(100vw, calc(100vh * 16 / 9));
+    max-width: none;
+    flex: none;
+    scroll-snap-align: center;
+    margin: calc((100vh - min(100vw, calc(100vh * 16 / 9)) * 9 / 16) / 2) 0;
+    box-shadow: none;
+  }
+  body.presentando .ayuda {
+    display: none;
+  }
+
+  @media print {
+    @page {
+      size: 1440px 810px;
+      margin: 0;
+    }
+    body {
+      background: none;
+    }
+    .presentacion {
+      padding: 0;
+      gap: 0;
+    }
+    .presentacion > .lamina {
+      width: 1440px;
+      max-width: none;
+      box-shadow: none;
+      break-after: page;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .ayuda {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const laminas = () => [...document.querySelectorAll<HTMLElement>('.presentacion > .lamina')];
+
+  function actual() {
+    const centro = window.innerHeight / 2;
+    let mejor = 0;
+    laminas().forEach((l, i) => {
+      const r = l.getBoundingClientRect();
+      if (r.top <= centro) mejor = i;
+    });
+    return mejor;
+  }
+
+  function ir(i: number) {
+    const lista = laminas();
+    const destino = lista[Math.max(0, Math.min(lista.length - 1, i))];
+    destino?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) {
+      e.preventDefault();
+      ir(actual() + 1);
+    } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+      e.preventDefault();
+      ir(actual() - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      const i = actual();
+      document.body.classList.add('presentando');
+      document.documentElement.requestFullscreen?.().catch(() => {});
+      requestAnimationFrame(() => laminas()[i]?.scrollIntoView({ block: 'center' }));
+    } else if (e.key === 'Escape') {
+      document.body.classList.remove('presentando');
+    }
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) document.body.classList.remove('presentando');
+  });
+</script>

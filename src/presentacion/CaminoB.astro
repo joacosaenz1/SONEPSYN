@@ -1,0 +1,303 @@
+---
+import Lamina from '../componentes/Lamina.astro';
+import Logo from '../componentes/Logo.astro';
+import Svg from '../componentes/Svg.astro';
+import Foto from '../componentes/Foto.astro';
+import FotoCorte from '../componentes/FotoCorte.astro';
+import PatronY from '../componentes/PatronY.astro';
+import DeTresAUno from '../componentes/DeTresAUno.astro';
+import { colores, especialidades, textoSobre } from '../marca/marca';
+import { u } from './u';
+
+const indigo = 'var(--b-indigo)';
+const fondo = 'var(--b-fondo)';
+const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
+---
+
+<Lamina camino="b" fondo={indigo} tinta="#fff" id="camino-b">
+  <div class="abs" style={`left:${u(72)};bottom:${u(72)}`}>
+    <p class="titulo-xl" style="color:var(--b-amarillo)">B</p>
+    <p class="titulo-l" style={`margin-top:${u(16)}`}>Hacer protagonista<br />al nombre</p>
+    <p class="texto-l suave" style={`margin-top:${u(20)}`}>Se parte de la palabra que todos usan. Nuestra recomendación.</p>
+  </div>
+  <Logo ruta="b/isotipo" alto={460} class="abs" style={`right:${u(90)};top:${u(150)};transform:rotate(-18deg)`} />
+</Lamina>
+
+<Lamina camino="b" fondo={indigo} tinta="#fff">
+  <p class="texto-l abs" style={`left:${u(120)};top:${u(150)};color:var(--b-psiquiatria)`}>Lo que en verdad hace característico a SONEPSYN</p>
+  <div class="abs grilla" style={`left:${u(120)};top:${u(290)};width:${u(1200)};grid-template-columns:1fr 1fr;gap:${u(80)}`}>
+    <div>
+      <p class="titulo-xl" style="color:var(--b-amarillo)">1</p>
+      <p class="titulo-l" style={`margin-top:${u(12)}`}>Su nombre</p>
+      <p class="texto-l suave" style={`margin-top:${u(14)}`}>Es lo que todos usan y nadie olvida.</p>
+    </div>
+    <div>
+      <p class="titulo-xl" style="color:var(--b-amarillo)">2</p>
+      <p class="titulo-l" style={`margin-top:${u(12)}`}>La Y</p>
+      <p class="texto-l suave" style={`margin-top:${u(14)}`}>Ya tenía mucho protagonismo: era la única letra amarilla.</p>
+    </div>
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo="var(--actual-tinta)" tinta="#fff" titulo="La Y ya era especial">
+  <Foto ruta="contexto/sigla-actual" alt="Sigla del logo actual" class="abs" style={`left:${u(120)};top:${u(321)};width:${u(1200)}`} />
+</Lamina>
+
+<Lamina camino="b" fondo={indigo} tinta="#fff" titulo="Una tipografía más moderna, una Y que juega">
+  <div class="abs" style={`left:${u(120)};top:${u(210)};width:${u(1200)}`}>
+    <p class="etiqueta suave">Antes</p>
+    <Foto ruta="contexto/sigla-actual" alt="Sigla actual" style={`width:${u(720)};margin-top:${u(14)}`} />
+  </div>
+  <div class="abs" style={`left:${u(120)};top:${u(470)}`}>
+    <p class="etiqueta suave">Ahora</p>
+    <Logo ruta="b/logo" version="negativo" ancho={720} style={`margin-top:${u(24)}`} />
+  </div>
+  <p class="texto abs suave" style={`left:${u(930)};top:${u(500)};width:${u(380)}`}>
+    Una sans redonda y abierta reemplaza a la grotesca pesada. La Y deja de ser solo una letra amarilla y pasa a ser el isotipo.
+  </p>
+</Lamina>
+
+<Lamina camino="b" fondo={indigo} tinta="#fff">
+  <Logo ruta="b/logo" version="negativo" ancho={1005} class="abs" style={`left:${u(218)};top:${u(339)}`} />
+</Lamina>
+
+<Lamina camino="b" fondo="#fff" sangre>
+  <div class="abs" style={`left:${u(72)};top:${u(150)};width:${u(620)}`}>
+    <p class="titulo-l">Tres especialidades,<br />un mismo foco</p>
+    <p class="texto-l" style={`margin-top:${u(28)}`}>Lo que une a la Neurología, la Psiquiatría y la Neurocirugía es el cerebro.</p>
+    <p class="texto-l suave" style={`margin-top:${u(18)}`}>Por eso la Y toma la forma de una dendrita: una pieza del cerebro que conecta.</p>
+  </div>
+  <div class="abs centro" style={`left:${u(760)};top:0;width:${u(680)};height:100%;background:var(--b-indigo)`}>
+    <div class="foco">
+      {especialidades.map((esp, i) => (
+        <span class:list={['foco-punto', `f${i + 1}`]}>
+          <i style={`background:var(--b-${esp.id})`} />
+          <span class="nota">{esp.nombre}</span>
+        </span>
+      ))}
+      <Logo ruta="b/isotipo" alto={230} />
+    </div>
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo={fondo} sangre id="de-tres-a-uno">
+  <DeTresAUno />
+</Lamina>
+
+<Lamina camino="b" fondo={fondo} titulo="Construcción del isotipo">
+  <div class="abs centro" style={`left:${u(72)};top:${u(142)};width:${u(735)};height:${u(616)};background:#fff`}>
+    <Svg ruta="diagramas/b/construccion-isotipo" style={`width:${u(530)}`} />
+  </div>
+  <ul class="leyenda texto abs" style={`left:${u(864)};top:${u(262)}`}>
+    <li><i style="border-color:var(--b-neurologia)"></i>Tres círculos iguales, uno por especialidad</li>
+    <li><i style="border-color:var(--guia)"></i>Seis círculos dan la curva de salida</li>
+    <li><i style="border-color:var(--guia-verde)"></i>Tres círculos dan la curva del centro</li>
+  </ul>
+</Lamina>
+
+<Lamina camino="b" fondo={fondo} titulo="Construcción del logo">
+  <div class="abs centro" style={`left:${u(72)};top:${u(165)};width:${u(1296)};height:${u(420)};background:#fff`}>
+    <Svg ruta="diagramas/b/construccion-logo" style={`width:${u(1205)}`} />
+  </div>
+  <div class="abs grilla" style={`left:${u(72)};top:${u(615)};width:${u(1296)};grid-template-columns:repeat(3,1fr);gap:${u(48)}`}>
+    {
+      [
+        ['Un grosor', 'El brazo mide lo mismo que el palo de la N y de la E.'],
+        ['Una altura', 'El isotipo ocupa el alto de las mayúsculas.'],
+        ['Una letra más', 'Reemplaza a la Y y se lee dentro del nombre.'],
+      ].map(([t, d]) => (
+        <div>
+          <p class="texto negrita">{t}</p>
+          <p class="nota">{d}</p>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo={fondo} sangre>
+  <div class="paleta-b">
+    {
+      [
+        [cIndigo, 'grid-area:indigo'],
+        [cAmarillo, 'grid-area:amarillo'],
+        [cLila, 'grid-area:lila'],
+        [cFondo, 'grid-area:fondo'],
+        ...colores('b', 'especialidad').map((c) => [c, `grid-area:${c.id}`] as const),
+      ].map(([c, area]) => (
+        <div class="bloque" style={`${area};background:var(--b-${c.id});color:${textoSobre(c.hex)}`}>
+          <span class="texto negrita">{c.nombre}</span>
+          <span class="nota">{c.hex.toUpperCase()}</span>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo={indigo} tinta="#fff" titulo="Tres recursos, un mismo círculo">
+  <div class="abs redondo" style={`left:${u(72)};top:${u(172)};width:${u(330)};height:${u(330)};background:var(--b-neurologia)`}></div>
+  <Logo ruta="b/isotipo" alto={300} class="abs" style={`left:${u(540)};top:${u(185)};transform:rotate(-30deg)`} />
+  <FotoCorte
+    ruta="fotos/equipo-medico"
+    posicion="xMaxYMid"
+    corte={{ x: 8, y: 66, r: 26 }}
+    class="abs"
+    style={`left:${u(1047)};top:${u(188)};width:${u(300)}`}
+  />
+  <div class="abs grilla" style={`left:${u(72)};top:${u(560)};width:${u(1296)};grid-template-columns:repeat(3,1fr);gap:${u(90)}`}>
+    {
+      [
+        ['Color', 'Un círculo de color marca la especialidad.'],
+        ['Isotipo', 'Girado, grande y en un solo color.'],
+        ['Foto', 'En un círculo, con otro que la corta.'],
+      ].map(([t, d]) => (
+        <div>
+          <p class="subtitulo">{t}</p>
+          <p class="texto suave" style={`margin-top:${u(8)}`}>{d}</p>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo="#fff" sangre>
+  <div class="cuadrantes">
+    <div class="centro" style="background:var(--b-indigo)">
+      <Logo ruta="b/logo" version="negativo" ancho={480} />
+      <span class="nota rotulo" style="color:#fff">Principal</span>
+    </div>
+    <div class="centro" style="background:#fff;color:var(--b-indigo)">
+      <Logo ruta="b/logo" version="una-tinta" ancho={480} />
+      <span class="nota rotulo">Sobre blanco, un color</span>
+    </div>
+    <div class="centro" style="background:var(--b-amarillo);color:var(--b-indigo)">
+      <Logo ruta="b/logo" version="una-tinta" ancho={480} />
+      <span class="nota rotulo">Sobre amarillo, un color</span>
+    </div>
+    <div class="centro" style="background:var(--b-fondo);color:var(--b-indigo)">
+      <div>
+        <Logo ruta="b/logo" version="una-tinta" ancho={480} />
+        <p class="texto" style={`margin-top:${u(14)};line-height:1.2`}>Sociedad de Neurología,<br />Psiquiatría y Neurocirugía de Chile</p>
+      </div>
+      <span class="nota rotulo">Con nombre completo</span>
+    </div>
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo="#fff" titulo="Tipografía">
+  <div class="abs" style={`left:${u(72)};top:${u(170)}`}>
+    <p style={`font-size:${u(170)};font-weight:500;line-height:1`}>Baloo 2</p>
+    <p class="texto-l" style={`margin-top:${u(30)};line-height:1.5`}>
+      ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br />abcdefghijklmnñopqrstuvwxyz<br />0123456789
+    </p>
+  </div>
+  <div class="abs columna" style={`left:${u(930)};top:${u(240)};width:${u(330)};gap:${u(16)}`}>
+    <p class="titulo">Títulos</p>
+    <p class="subtitulo" style="font-weight:500">Subtítulos</p>
+    <p class="texto">Textos en regular. Redonda como el isotipo y fácil de leer en pantalla.</p>
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo="#fafaf8" sangre>
+  <div class="abs" style={`left:0;top:0;width:${u(720)};height:100%;background:var(--b-indigo);padding:${u(46)} ${u(44)}`}>
+    <PatronY columnas={5} filas={6} tamano={64} paso={127} />
+  </div>
+  <div class="abs" style={`left:${u(720)};top:0;width:${u(720)};height:${u(405)};background:var(--b-amarillo)`}>
+    <Logo ruta="b/isotipo" alto={250} class="abs" style={`left:${u(244)};top:${u(50)};--logo-acento:var(--b-indigo);transform:rotate(20deg)`} />
+  </div>
+  <div class="abs centro" style={`left:${u(720)};top:${u(405)};width:${u(360)};height:${u(405)};background:var(--b-fondo)`}>
+    <div class="centro redondo" style={`width:${u(188)};height:${u(188)};background:var(--b-indigo)`}>
+      <Logo ruta="b/isotipo" alto={96} />
+    </div>
+    <span class="nota rotulo">Perfil</span>
+  </div>
+  <div class="abs centro" style={`left:${u(1080)};top:${u(405)};width:${u(360)};height:${u(405)};background:#fff`}>
+    <div class="fila" style={`align-items:center;gap:${u(20)}`}>
+      {
+        [120, 54, 28].map((t) => (
+          <div class="centro" style={`width:${u(t)};height:${u(t)};border-radius:${u(t * 0.22)};background:var(--b-indigo)`}>
+            <Logo ruta="b/isotipo" alto={t * 0.55} />
+          </div>
+        ))
+      }
+    </div>
+    <span class="nota rotulo">App y pestaña</span>
+  </div>
+</Lamina>
+
+<style>
+  .foco {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(var(--u) * 460);
+    height: calc(var(--u) * 460);
+  }
+  .foco-punto {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 8);
+    color: #fff;
+  }
+  .foco-punto i {
+    width: calc(var(--u) * 46);
+    height: calc(var(--u) * 46);
+    border-radius: 50%;
+  }
+  .f1 { left: 0; top: 0; }
+  .f2 { right: 0; top: 0; }
+  .f3 { bottom: 0; left: calc(50% - var(--u) * 40); }
+  .leyenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 44);
+  }
+  .leyenda li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 16);
+  }
+  .leyenda i {
+    width: calc(var(--u) * 28);
+    height: calc(var(--u) * 28);
+    border-radius: 50%;
+    border: calc(var(--u) * 3.5) solid;
+    flex: none;
+  }
+  .paleta-b {
+    display: grid;
+    height: 100%;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    grid-template-areas:
+      'indigo indigo indigo indigo indigo indigo amarillo amarillo amarillo lila lila lila'
+      'indigo indigo indigo indigo indigo indigo amarillo amarillo amarillo fondo fondo fondo'
+      'neurologia neurologia neurologia neurologia psiquiatria psiquiatria psiquiatria psiquiatria neurocirugia neurocirugia neurocirugia neurocirugia'
+      'neurologia neurologia neurologia neurologia psiquiatria psiquiatria psiquiatria psiquiatria neurocirugia neurocirugia neurocirugia neurocirugia';
+  }
+  .bloque {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--u) * 20);
+  }
+  .cuadrantes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+  }
+  .cuadrantes > div {
+    position: relative;
+  }
+  .rotulo {
+    position: absolute;
+    left: calc(var(--u) * 24);
+    bottom: calc(var(--u) * 18);
+  }
+</style>

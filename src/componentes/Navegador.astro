@@ -1,0 +1,40 @@
+---
+// Marco de ventana de navegador para mostrar páginas web.
+interface Props {
+  class?: string;
+  style?: string;
+  fondo?: string;
+}
+const { class: clase, style = '', fondo = '#fff' } = Astro.props;
+---
+<div class:list={['navegador', clase]} style={style}>
+  <div class="barra"><i></i><i></i><i></i></div>
+  <div class="pagina" style={`background:${fondo}`}><slot /></div>
+</div>
+
+<style>
+  .navegador {
+    display: flex;
+    flex-direction: column;
+    border-radius: calc(var(--u) * 10);
+    overflow: hidden;
+    background: #e4e4e8;
+    box-shadow: 0 calc(var(--u) * 12) calc(var(--u) * 40) rgba(20, 20, 50, 0.12);
+  }
+  .barra {
+    display: flex;
+    gap: calc(var(--u) * 7);
+    padding: calc(var(--u) * 8) calc(var(--u) * 13);
+  }
+  .barra i {
+    width: calc(var(--u) * 9);
+    height: calc(var(--u) * 9);
+    border-radius: 50%;
+    background: #b9b9c2;
+  }
+  .pagina {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+</style>

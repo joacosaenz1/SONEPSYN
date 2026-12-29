@@ -1,0 +1,25 @@
+---
+// La animación «De tres a uno» sola, a pantalla completa (útil para grabarla en video).
+import Base from '../layouts/Base.astro';
+import Lamina from '../componentes/Lamina.astro';
+import DeTresAUno from '../componentes/DeTresAUno.astro';
+---
+<Base titulo="SONEPSYN · De tres a uno">
+  <main class="sola">
+    <Lamina camino="b" sangre>
+      <DeTresAUno />
+    </Lamina>
+  </main>
+</Base>
+
+<style>
+  .sola {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: var(--b-indigo);
+  }
+  .sola :global(.lamina) {
+    width: min(100vw, calc(100vh * 16 / 9));
+  }
+</style>

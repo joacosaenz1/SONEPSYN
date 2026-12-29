@@ -1,0 +1,42 @@
+[
+  {
+    "id": "a1-contorno",
+    "nombre": "Contorno",
+    "idea": "Las tres piezas en un solo trazo. Liviano, técnico y fácil de bordar o grabar."
+  },
+  {
+    "id": "a2-medio-cerebro",
+    "nombre": "Medio cerebro, media flecha",
+    "idea": "La mitad izquierda es cerebro y la derecha es dirección. Se lee de izquierda a derecha, como el nombre."
+  },
+  {
+    "id": "a3-flecha-recortada",
+    "nombre": "Flecha recortada",
+    "idea": "El triángulo deja de ser una pieza aparte y se vuelve un vacío dentro del cerebro. Funciona a una tinta sin perder nada."
+  },
+  {
+    "id": "a4-cerebro-en-triangulo",
+    "nombre": "Cerebro dentro de la flecha",
+    "idea": "El triángulo pasa a ser el contenedor. El amarillo domina y la forma es más compacta para íconos y avatares."
+  },
+  {
+    "id": "a5-mirada",
+    "nombre": "Mirada",
+    "idea": "Sin el cerebro: solo el triángulo y el círculo. Es la versión más reducida y se reconoce incluso en 16 px."
+  },
+  {
+    "id": "a6-tres-capas",
+    "nombre": "Tres especialidades",
+    "idea": "Tres cerebros superpuestos, uno por especialidad, que avanzan juntos en la misma dirección."
+  },
+  {
+    "id": "a7-sello",
+    "nombre": "Sello",
+    "idea": "El isotipo dentro de un círculo, con el cerebro en blanco. Pensado para perfiles, credenciales y certificados."
+  },
+  {
+    "id": "a8-neuroimagen",
+    "nombre": "Neuroimagen",
+    "idea": "El cerebro dibujado con líneas, como un corte de resonancia. Habla de ciencia y tecnología."
+  }
+]

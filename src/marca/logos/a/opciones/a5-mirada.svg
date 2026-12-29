@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="468 282 224 194">
+  <polygon points="525.3,290.1 679.0,378.9 525.3,467.6" style="fill:var(--logo-triangulo, var(--a-amarillo, #ffc800));stroke:var(--logo-triangulo, var(--a-amarillo, #ffc800));stroke-width:10;stroke-linejoin:round"/>
+  <circle cx="525.3" cy="378.9" r="50.7" style="fill:var(--logo-cerebro, var(--a-azul, #22738f))"/>
+  <circle cx="525.3" cy="378.9" r="20.3" style="fill:var(--logo-cruce, var(--a-petroleo, #17455a))"/>
+</svg>

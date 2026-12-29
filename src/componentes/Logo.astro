@@ -1,0 +1,65 @@
+---
+// Inserta un logo de src/marca/logos como SVG en línea, para que tome los colores
+// de las variables CSS. La versión cambia los colores de cada pieza del logo.
+//
+//   <Logo ruta="b/logo" version="negativo" ancho={320} />
+//   <Logo ruta="a/opciones/a5-mirada" alto={120} />
+import { svg } from '../marca/marca';
+import { u } from '../presentacion/u';
+
+interface Props {
+  ruta: string;
+  version?: 'color' | 'negativo' | 'una-tinta';
+  ancho?: number;
+  alto?: number;
+  titulo?: string;
+  class?: string;
+  style?: string;
+}
+
+const { ruta, version = 'color', ancho, alto, titulo = 'SONEPSYN', class: clase, style = '' } = Astro.props;
+const camino = ruta.split('/')[0];
+
+// Los id internos (máscaras, recortes) se renombran para que no choquen si el
+// mismo logo aparece varias veces en la página.
+const sufijo = Math.random().toString(36).slice(2, 8);
+const contenido = svg(`logos/${ruta}`)
+  .replace(/id="([^"]+)"/g, `id="$1-${sufijo}"`)
+  .replace(/url\(#([^)]+)\)/g, `url(#$1-${sufijo})`)
+  .replace('<svg ', `<svg role="img" aria-label="${titulo}" `);
+
+const medidas = [ancho && `width:${u(ancho)}`, alto && `height:${u(alto)}`].filter(Boolean).join(';');
+---
+<span class:list={['logo', clase]} data-camino={camino} data-version={version} style={`${medidas};${style}`} set:html={contenido} />
+
+<style>
+  .logo {
+    display: inline-block;
+    line-height: 0;
+    vertical-align: middle;
+  }
+  .logo :global(svg) {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  /* Un SVG puede definir sus propios colores en negativo con --neg-<rol> en su raíz. */
+  .logo[data-camino='a'][data-version='negativo'] :global(svg) {
+    --logo-texto: #fff;
+    --logo-descriptor: #fff;
+    --logo-cerebro: var(--neg-cerebro, var(--a-celeste));
+    --logo-cruce: var(--neg-cruce, var(--a-azul));
+    --logo-filete: var(--neg-filete, var(--a-petroleo));
+  }
+  .logo[data-camino='b'][data-version='negativo'] {
+    --logo-texto: #fff;
+  }
+  .logo[data-version='una-tinta'] {
+    --logo-texto: currentColor;
+    --logo-descriptor: currentColor;
+    --logo-acento: currentColor;
+    --logo-cerebro: currentColor;
+    --logo-cruce: currentColor;
+    --logo-triangulo: currentColor;
+  }
+</style>

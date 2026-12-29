@@ -1,0 +1,57 @@
+---
+// Foto dentro de un círculo, cortada por otro círculo de color.
+// Donde los círculos se cruzan se ve el color «relleno»; la parte del segundo
+// círculo que queda fuera de la foto se pinta con «exterior».
+//
+//   <FotoCorte ruta="fotos/manos" relleno="var(--b-psiquiatria)" exterior="var(--b-indigo)" />
+import { getImage } from 'astro:assets';
+import { imagen } from '../marca/marca';
+
+interface Props {
+  ruta: string;
+  posicion?: string;
+  /** Centro y radio del círculo que corta, en % del diámetro de la foto. */
+  corte?: { x: number; y: number; r: number };
+  relleno?: string;
+  exterior?: string;
+  class?: string;
+  style?: string;
+}
+
+const {
+  ruta,
+  posicion = 'xMidYMid',
+  corte = { x: 12, y: 74, r: 22 },
+  relleno = 'var(--b-neurologia)',
+  exterior = 'none',
+  class: clase,
+  style,
+} = Astro.props;
+
+const foto = await getImage({ src: imagen(ruta), width: 900 });
+const id = Math.random().toString(36).slice(2, 8);
+---
+<svg class={clase} style={style} viewBox="0 0 100 100" overflow="visible" aria-hidden="true">
+  <defs>
+    <mask id={`foto-${id}`} maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200">
+      <circle cx="50" cy="50" r="50" fill="#fff" />
+      <circle cx={corte.x} cy={corte.y} r={corte.r} fill="#000" />
+    </mask>
+    <mask id={`fuera-${id}`} maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200">
+      <circle cx={corte.x} cy={corte.y} r={corte.r} fill="#fff" />
+      <circle cx="50" cy="50" r="50" fill="#000" />
+    </mask>
+    <clipPath id={`dentro-${id}`}><circle cx="50" cy="50" r="50" /></clipPath>
+  </defs>
+  <image href={foto.src} width="100" height="100" preserveAspectRatio={`${posicion} slice`} mask={`url(#foto-${id})`} />
+  {
+    relleno === exterior ? (
+      <circle cx={corte.x} cy={corte.y} r={corte.r} style={`fill:${relleno}`} />
+    ) : (
+      <>
+        <circle cx={corte.x} cy={corte.y} r={corte.r} style={`fill:${relleno}`} clip-path={`url(#dentro-${id})`} />
+        <circle cx={corte.x} cy={corte.y} r={corte.r} style={`fill:${exterior}`} mask={`url(#fuera-${id})`} />
+      </>
+    )
+  }
+</svg>

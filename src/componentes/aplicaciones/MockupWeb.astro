@@ -1,0 +1,102 @@
+---
+// Portada web de ejemplo, con el logo, la navegación y el congreso destacado.
+// La figura de la derecha llega por el slot «figura».
+import Logo from '../Logo.astro';
+import Navegador from '../Navegador.astro';
+import { especialidades, type Camino } from '../../marca/marca';
+import { u } from '../../presentacion/u';
+
+interface Props {
+  camino: Exclude<Camino, 'actual'>;
+  class?: string;
+  style?: string;
+}
+const { camino, class: clase, style = '' } = Astro.props;
+const tinta = camino === 'a' ? 'var(--a-petroleo)' : 'var(--b-indigo)';
+---
+<Navegador class={clase} style={style}>
+  <div class="web" data-camino={camino} style={`color:${tinta}`}>
+    <header>
+      <Logo ruta={camino === 'a' ? 'a/sigla' : 'b/logo'} version={camino === 'a' ? 'una-tinta' : 'color'} alto={20} />
+      <nav class="nota"><span>Especialidades</span><span>Cursos</span><span>Revista</span><span>Ingresar</span></nav>
+    </header>
+    <div class="portada">
+      <p class="titulo-l">LXXXII<br />Congreso</p>
+      <p class="texto" style={`margin-top:${u(20)}`}>21 al 23 de octubre de 2027<br />Pucón</p>
+      <a class="nota negrita enlace">Ver el congreso</a>
+    </div>
+    <div class="figura"><slot name="figura" /></div>
+    <ul class="especialidades nota">
+      {
+        especialidades.map((e) => (
+          <li>
+            <i style={`background:var(--${camino}-${e.id})`} />
+            {e.nombre}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Navegador>
+
+<style>
+  .web {
+    position: absolute;
+    inset: 0;
+    padding: calc(var(--u) * 32) calc(var(--u) * 48);
+  }
+  .web[data-camino='a'] {
+    font-family: var(--fuente-a);
+  }
+  .web[data-camino='b'] {
+    font-family: var(--fuente-b);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  nav {
+    display: flex;
+    gap: calc(var(--u) * 28);
+  }
+  .portada {
+    margin-top: calc(var(--u) * 110);
+    position: relative;
+    z-index: 1;
+  }
+  .enlace {
+    display: inline-block;
+    margin-top: calc(var(--u) * 36);
+    padding-bottom: calc(var(--u) * 4);
+    border-bottom: calc(var(--u) * 3) solid var(--a-amarillo);
+  }
+  .web[data-camino='b'] .enlace {
+    border-color: var(--b-amarillo);
+  }
+  .figura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .especialidades {
+    position: absolute;
+    left: calc(var(--u) * 48);
+    bottom: calc(var(--u) * 36);
+    display: flex;
+    gap: calc(var(--u) * 36);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .especialidades li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 8);
+  }
+  .especialidades i {
+    width: calc(var(--u) * 14);
+    height: calc(var(--u) * 14);
+    border-radius: 50%;
+  }
+</style>

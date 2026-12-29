@@ -1,0 +1,18 @@
+---
+// Foto de src/marca/fotos o src/marca/contexto, optimizada por Astro.
+//   <Foto ruta="fotos/equipo-medico" posicion="30% 40%" class="cubrir" />
+import { Image } from 'astro:assets';
+import { imagen } from '../marca/marca';
+
+interface Props {
+  ruta: string;
+  alt?: string;
+  posicion?: string;
+  class?: string;
+  style?: string;
+  ancho?: number;
+}
+const { ruta, alt = '', posicion = 'center', class: clase, style = '', ancho = 1600 } = Astro.props;
+const img = imagen(ruta);
+---
+<Image src={img} alt={alt} width={Math.min(ancho, img.width)} class={clase} style={`object-position:${posicion};${style}`} />

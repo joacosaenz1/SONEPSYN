@@ -1,0 +1,26 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/baloo-2';
+import '@fontsource/titillium-web/400.css';
+import '@fontsource/titillium-web/700.css';
+import '../estilos/global.css';
+import { variablesCSS } from '../marca/marca';
+
+interface Props {
+  titulo: string;
+}
+const { titulo } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
+    <title>{titulo}</title>
+    <Fragment set:html={`<style>${variablesCSS()}</style>`} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

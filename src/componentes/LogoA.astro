@@ -1,0 +1,33 @@
+---
+// Logo del camino A armado con cualquier isotipo (el del PDF o una de las opciones)
+// y la sigla SONEPSYN en Figtree. Mantiene las proporciones del logo horizontal:
+// la sigla mide el 31 % del alto del isotipo y se separa un 12 % de ese alto.
+//
+//   <LogoA isotipo="a/opciones/a5-mirada" alto={180} version="negativo" />
+import Logo from './Logo.astro';
+
+interface Props {
+  isotipo?: string;
+  alto: number;
+  version?: 'color' | 'negativo' | 'una-tinta';
+  vertical?: boolean;
+  style?: string;
+}
+const { isotipo = 'a/isotipo', alto, version = 'color', vertical = false, style = '' } = Astro.props;
+---
+<span class:list={['logo-a', { vertical }]} style={`--alto:${alto};${style}`}>
+  <Logo ruta={isotipo} version={version} alto={alto} />
+  <Logo ruta="a/sigla" version={version} alto={Math.round(alto * (vertical ? 0.22 : 0.31))} />
+</span>
+
+<style>
+  .logo-a {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--u) * var(--alto) * 0.12);
+  }
+  .logo-a.vertical {
+    flex-direction: column;
+    gap: calc(var(--u) * var(--alto) * 0.08);
+  }
+</style>
