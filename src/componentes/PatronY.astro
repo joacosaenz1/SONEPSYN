@@ -1,5 +1,6 @@
 ---
 // Patrón de isotipos Y en los colores del camino B, alternando giros.
+// Con «animado», cada Y se balancea a su propio ritmo, sin simetría.
 import Logo from './Logo.astro';
 import { u } from '../presentacion/u';
 
@@ -9,6 +10,7 @@ interface Props {
   tamano: number;
   paso: number;
   colores?: string[];
+  animado?: boolean;
   class?: string;
   style?: string;
 }
@@ -18,16 +20,32 @@ const {
   tamano,
   paso,
   colores = ['var(--b-amarillo)', 'var(--b-psiquiatria)', 'var(--b-neurologia)', 'var(--b-neurocirugia)'],
+  animado = false,
   class: clase,
   style = '',
 } = Astro.props;
 const giros = [0, 30, -20, 60, 15];
+// Valores pseudoaleatorios pero fijos, para que el patrón no cambie entre visitas.
+const azar = (i: number, semilla: number) => {
+  const x = Math.sin(i * 12.9898 + semilla * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const balanceo = (i: number) =>
+  [
+    `--ida:${(4 + azar(i, 1) * 10).toFixed(1)}deg`,
+    `--vuelta:${(-3 - azar(i, 2) * 14).toFixed(1)}deg`,
+    `--alza:${(azar(i, 3) * 6).toFixed(1)}`,
+    `--dur:${(2.6 + azar(i, 4) * 2.8).toFixed(2)}s`,
+    `--retraso:${(-azar(i, 5) * 4).toFixed(2)}s`,
+  ].join(';');
 ---
-<div class:list={['patron', clase]} style={`grid-template-columns:repeat(${columnas}, ${u(paso)});grid-auto-rows:${u(paso)};${style}`}>
+<div class:list={['patron', clase, { animado }]} style={`grid-template-columns:repeat(${columnas}, ${u(paso)});grid-auto-rows:${u(paso)};${style}`}>
   {
     Array.from({ length: columnas * filas }, (_, i) => (
       <span class="centro" style={`transform:rotate(${giros[(i * 3 + Math.floor(i / columnas)) % giros.length]}deg)`}>
-        <Logo ruta="b/isotipo" alto={tamano} style={`--logo-acento:${colores[(i + Math.floor(i / columnas)) % colores.length]}`} />
+        <span class="balanceo" style={animado ? balanceo(i) : ''}>
+          <Logo ruta="b/isotipo" alto={tamano} style={`--logo-acento:${colores[(i + Math.floor(i / columnas)) % colores.length]}`} />
+        </span>
       </span>
     ))
   }
@@ -36,5 +54,29 @@ const giros = [0, 30, -20, 60, 15];
 <style>
   .patron {
     display: grid;
+  }
+  .balanceo {
+    display: inline-block;
+    line-height: 0;
+  }
+  .animado .balanceo {
+    animation: balancear var(--dur) ease-in-out var(--retraso) infinite alternate;
+    will-change: transform;
+  }
+  @keyframes balancear {
+    0% {
+      transform: rotate(var(--vuelta)) translateY(0);
+    }
+    55% {
+      transform: rotate(calc(var(--ida) * 0.6)) translateY(calc(var(--u) * var(--alza) * -1));
+    }
+    100% {
+      transform: rotate(var(--ida)) translateY(calc(var(--u) * var(--alza) * -0.4));
+    }
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    .animado .balanceo {
+      animation: none;
+    }
   }
 </style>
