@@ -39,6 +39,21 @@ const tarjetas = [
   <PatronY columnas={4} filas={4} tamano={70} paso={130} class="abs" style={`right:${u(72)};top:${u(110)}`} />
 </Lamina>
 
+<Lamina camino="b" fondo={fondo} titulo="Cada especialidad, su color">
+  <div class="fila" style={`gap:${u(36)};justify-content:center;margin-top:${u(-10)}`}>
+    {
+      tarjetas.map((t) => (
+        <div class="movil-esp" style={`background:var(--b-${t.esp.id});color:${t.esp.id === 'neurologia' ? '#fff' : 'var(--b-indigo)'}`}>
+          <Logo ruta="b/logo" version="una-tinta" ancho={110} />
+          <p class="subtitulo" style={`margin-top:${u(22)};font-size:${u(32)}`}>{t.esp.nombre}</p>
+          <FotoCorte ruta={t.foto} foco={t.foco} zoom={t.zoom} corte={{ x: 9, y: 73, r: 20 }} relleno={`var(--b-${t.esp.id})`} exterior="var(--b-indigo)" style={`width:${u(250)};margin:${u(28)} 0 0 auto;display:block`} />
+          <p class="texto" style={`margin-top:auto;line-height:1.6`}>Cursos<br />Grupos de trabajo<br />Noticias</p>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
 <Lamina camino="b" fondo={indigo} tinta="#fff" sangre>
   <Foto ruta="fotos/equipo-medico" class="abs" style={`left:${u(315)};top:${u(-8)};width:${u(1230)};height:${u(824)};object-fit:cover`} />
   <Svg ruta="formas/b/ventana-grupos" class="abs" style="inset:0;width:100%;height:100%" />
@@ -157,21 +172,6 @@ const tarjetas = [
     </MockupWeb>
     <span class="ver-web etiqueta abs" style={`right:${u(96)};bottom:${u(64)}`}>Ver la página completa →</span>
   </a>
-</Lamina>
-
-<Lamina camino="b" fondo={fondo} titulo="Cada especialidad, su color">
-  <div class="fila" style={`gap:${u(36)};justify-content:center;margin-top:${u(-10)}`}>
-    {
-      tarjetas.map((t) => (
-        <div class="movil-esp" style={`background:var(--b-${t.esp.id});color:${t.esp.id === 'neurologia' ? '#fff' : 'var(--b-indigo)'}`}>
-          <Logo ruta="b/logo" version="una-tinta" ancho={110} />
-          <p class="subtitulo" style={`margin-top:${u(22)};font-size:${u(32)}`}>{t.esp.nombre}</p>
-          <FotoCorte ruta={t.foto} foco={t.foco} zoom={t.zoom} corte={{ x: 9, y: 73, r: 20 }} relleno={`var(--b-${t.esp.id})`} exterior="var(--b-indigo)" style={`width:${u(250)};margin:${u(28)} 0 0 auto;display:block`} />
-          <p class="texto" style={`margin-top:auto;line-height:1.6`}>Cursos<br />Grupos de trabajo<br />Noticias</p>
-        </div>
-      ))
-    }
-  </div>
 </Lamina>
 
 <Lamina camino="b" fondo="#fff" sangre>
