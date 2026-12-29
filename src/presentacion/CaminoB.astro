@@ -158,6 +158,30 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
   </div>
 </Lamina>
 
+<Lamina camino="b" fondo="#fff" sangre>
+  <div class="cuadrantes">
+    <div class="centro" style="background:var(--b-indigo)">
+      <Logo ruta="b/logo" version="negativo" ancho={480} />
+      <span class="nota rotulo" style="color:#fff">Principal</span>
+    </div>
+    <div class="centro" style="background:#fff;color:var(--b-indigo)">
+      <Logo ruta="b/logo" version="una-tinta" ancho={480} />
+      <span class="nota rotulo">Sobre blanco, un color</span>
+    </div>
+    <div class="centro" style="background:var(--b-amarillo);color:var(--b-indigo)">
+      <Logo ruta="b/logo" version="una-tinta" ancho={480} />
+      <span class="nota rotulo">Sobre amarillo, un color</span>
+    </div>
+    <div class="centro" style="background:var(--b-fondo);color:var(--b-indigo)">
+      <div>
+        <Logo ruta="b/logo" version="una-tinta" ancho={480} />
+        <p class="texto" style={`margin-top:${u(14)};line-height:1.2`}>Sociedad de Neurología,<br />Psiquiatría y Neurocirugía de Chile</p>
+      </div>
+      <span class="nota rotulo">Con nombre completo</span>
+    </div>
+  </div>
+</Lamina>
+
 <Lamina camino="b" fondo={fondo} sangre>
   <div class="paleta-b">
     {
@@ -200,30 +224,6 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
         </div>
       ))
     }
-  </div>
-</Lamina>
-
-<Lamina camino="b" fondo="#fff" sangre>
-  <div class="cuadrantes">
-    <div class="centro" style="background:var(--b-indigo)">
-      <Logo ruta="b/logo" version="negativo" ancho={480} />
-      <span class="nota rotulo" style="color:#fff">Principal</span>
-    </div>
-    <div class="centro" style="background:#fff;color:var(--b-indigo)">
-      <Logo ruta="b/logo" version="una-tinta" ancho={480} />
-      <span class="nota rotulo">Sobre blanco, un color</span>
-    </div>
-    <div class="centro" style="background:var(--b-amarillo);color:var(--b-indigo)">
-      <Logo ruta="b/logo" version="una-tinta" ancho={480} />
-      <span class="nota rotulo">Sobre amarillo, un color</span>
-    </div>
-    <div class="centro" style="background:var(--b-fondo);color:var(--b-indigo)">
-      <div>
-        <Logo ruta="b/logo" version="una-tinta" ancho={480} />
-        <p class="texto" style={`margin-top:${u(14)};line-height:1.2`}>Sociedad de Neurología,<br />Psiquiatría y Neurocirugía de Chile</p>
-      </div>
-      <span class="nota rotulo">Con nombre completo</span>
-    </div>
   </div>
 </Lamina>
 
