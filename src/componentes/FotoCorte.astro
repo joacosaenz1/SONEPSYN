@@ -10,6 +10,9 @@ import { imagen } from '../marca/marca';
 interface Props {
   ruta: string;
   posicion?: string;
+  /** Punto de la foto (0 a 1) que queda al centro del círculo, y acercamiento. */
+  foco?: { x: number; y: number };
+  zoom?: number;
   /** Centro y radio del círculo que corta, en % del diámetro de la foto. */
   corte?: { x: number; y: number; r: number };
   relleno?: string;
@@ -24,11 +27,24 @@ const {
   corte = { x: 12, y: 74, r: 22 },
   relleno = 'var(--b-neurologia)',
   exterior = 'none',
+  foco,
+  zoom = 1,
   class: clase,
   style,
 } = Astro.props;
 
-const foto = await getImage({ src: imagen(ruta), width: 900 });
+const original = imagen(ruta);
+const foto = await getImage({ src: original, width: 1200 });
+
+// Con «foco», la foto se ubica a mano: cubre el círculo y deja ese punto al centro.
+let encuadre = { x: 0, y: 0, w: 100, h: 100, ajuste: `${posicion} slice` };
+if (foco) {
+  const proporcion = original.width / original.height;
+  const w = 100 * zoom * Math.max(1, proporcion);
+  const h = 100 * zoom * Math.max(1, 1 / proporcion);
+  const limitar = (v: number, min: number) => Math.min(0, Math.max(min, v));
+  encuadre = { x: limitar(50 - w * foco.x, 100 - w), y: limitar(50 - h * foco.y, 100 - h), w, h, ajuste: 'none' };
+}
 const id = Math.random().toString(36).slice(2, 8);
 ---
 <svg class={clase} style={style} viewBox="0 0 100 100" overflow="visible" aria-hidden="true">
@@ -43,7 +59,7 @@ const id = Math.random().toString(36).slice(2, 8);
     </mask>
     <clipPath id={`dentro-${id}`}><circle cx="50" cy="50" r="50" /></clipPath>
   </defs>
-  <image href={foto.src} width="100" height="100" preserveAspectRatio={`${posicion} slice`} mask={`url(#foto-${id})`} />
+  <image href={foto.src} x={encuadre.x} y={encuadre.y} width={encuadre.w} height={encuadre.h} preserveAspectRatio={encuadre.ajuste} mask={`url(#foto-${id})`} />
   {
     relleno === exterior ? (
       <circle cx={corte.x} cy={corte.y} r={corte.r} style={`fill:${relleno}`} />

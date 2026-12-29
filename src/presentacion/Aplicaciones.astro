@@ -24,9 +24,9 @@ const circulosSocio = [
 ];
 
 const tarjetas = [
-  { esp: especialidades[0], foto: 'fotos/equipo-medico', pos: 'xMinYMid', corte: { x: 14, y: 78, r: 22 }, relleno: 'var(--b-indigo)' },
-  { esp: especialidades[1], foto: 'fotos/manos', pos: 'xMaxYMid', corte: { x: 14, y: 78, r: 22 }, relleno: 'var(--b-indigo)' },
-  { esp: especialidades[2], foto: 'fotos/equipo-medico', pos: 'xMaxYMid', corte: { x: 14, y: 78, r: 22 }, relleno: 'var(--b-indigo)' },
+  { esp: especialidades[0], foto: 'fotos/equipo-medico', foco: { x: 0.24, y: 0.4 }, zoom: 1.7 },
+  { esp: especialidades[1], foto: 'fotos/manos', foco: { x: 0.74, y: 0.55 }, zoom: 1 },
+  { esp: especialidades[2], foto: 'fotos/equipo-medico', foco: { x: 0.86, y: 0.36 }, zoom: 1.8 },
 ];
 ---
 
@@ -163,7 +163,7 @@ const tarjetas = [
         <div class="movil-esp" style={`background:var(--b-${t.esp.id});color:${t.esp.id === 'neurologia' ? '#fff' : 'var(--b-indigo)'}`}>
           <Logo ruta="b/logo" version="una-tinta" ancho={110} />
           <p class="subtitulo" style={`margin-top:${u(22)};font-size:${u(32)}`}>{t.esp.nombre}</p>
-          <FotoCorte ruta={t.foto} posicion={t.pos} corte={t.corte} relleno={t.relleno} exterior={t.relleno} style={`width:${u(230)};margin:${u(28)} auto 0;display:block`} />
+          <FotoCorte ruta={t.foto} foco={t.foco} zoom={t.zoom} corte={{ x: 9, y: 73, r: 20 }} relleno={`var(--b-${t.esp.id})`} exterior="var(--b-indigo)" style={`width:${u(250)};margin:${u(28)} 0 0 auto;display:block`} />
           <p class="texto" style={`margin-top:auto;line-height:1.6`}>Cursos<br />Grupos de trabajo<br />Noticias</p>
         </div>
       ))
@@ -202,20 +202,21 @@ const tarjetas = [
 <Lamina camino="b" fondo="#dedcf5" sangre>
   {
     [
-      { x: 263, fondo: 'var(--b-amarillo)', foto: 'fotos/equipo-medico', pos: 'xMidYMid', corte: { x: 12, y: 30, r: 34 }, relleno: 'var(--b-indigo)' },
-      { x: 773, fondo: 'var(--b-psiquiatria)', foto: 'fotos/manos', pos: 'xMidYMid', corte: { x: 10, y: 38, r: 30 }, relleno: 'var(--b-indigo)' },
+      { x: 263, fondo: 'var(--b-amarillo)', foto: 'fotos/equipo-medico', foco: { x: 0.56, y: 0.48 }, zoom: 1.15 },
+      { x: 773, fondo: 'var(--b-psiquiatria)', foto: 'fotos/manos', foco: { x: 0.74, y: 0.5 }, zoom: 1 },
     ].map((r) => (
-      <div class="abs revista" style={`left:${u(r.x)};top:${u(68)};background:${r.fondo}`}>
+      <div class="abs revista" style={`left:${u(r.x)};top:${u(128)};background:${r.fondo}`}>
         <Logo ruta="b/logo" version="una-tinta" ancho={120} />
         <p class="subtitulo" style={`margin-top:${u(14)}`}>Revista Chilena de<br />Neuro-Psiquiatría</p>
         <FotoCorte
           ruta={r.foto}
-          posicion={r.pos}
-          corte={r.corte}
-          relleno={r.relleno}
-          exterior={r.relleno}
+          foco={r.foco}
+          zoom={r.zoom}
+          corte={{ x: 7, y: 42, r: 20 }}
+          relleno={r.fondo}
+          exterior="var(--b-indigo)"
           class="abs"
-          style={`left:${u(50)};top:${u(230)};width:${u(330)}`}
+          style={`left:${u(46)};top:${u(151)};width:${u(421)}`}
         />
       </div>
     ))
@@ -273,7 +274,7 @@ const tarjetas = [
   }
   .revista {
     width: calc(var(--u) * 404);
-    height: calc(var(--u) * 674);
+    height: calc(var(--u) * 553);
     padding: calc(var(--u) * 26);
     overflow: hidden;
     box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 40) rgba(30, 36, 96, 0.2);
