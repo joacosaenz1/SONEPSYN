@@ -35,6 +35,22 @@ const columnas = alternativas.length <= 8 ? 4 : alternativas.length <= 15 ? 5 : 
 const filas = Math.ceil(alternativas.length / columnas);
 const altoCelda = Math.floor((560 - (filas - 1) * 14) / filas);
 const mosaico = alternativas.slice(0, 9);
+
+// La paleta actual, agrupada por familia de color.
+const familiasActuales = [
+  { nombre: 'Azules y verdes', ids: ['encabezado', 'grupos', 'revista', 'webinar'] },
+  { nombre: 'Amarillos', ids: ['botones', 'hazte-socio', 'cuotas'] },
+  { nombre: 'Oscuro', ids: ['pie'] },
+];
+
+// La paleta propuesta para el camino A, con un rol por color.
+const rolesA = [
+  { id: 'petroleo', nombre: 'Petróleo', hex: '#17455A', rol: 'Títulos y párrafos', contraste: '10,3 : 1 sobre blanco' },
+  { id: 'azul', nombre: 'Azul', hex: '#22738F', rol: 'Color principal', contraste: 'texto blanco 5,4 : 1' },
+  { id: 'celeste', nombre: 'Celeste', hex: '#4FA9CC', rol: 'Apoyo e ilustraciones', contraste: '' },
+  { id: 'amarillo', nombre: 'Amarillo', hex: '#FFC800', rol: 'Acento', contraste: '6,6 : 1 sobre petróleo' },
+  { id: 'fondo', nombre: 'Fondo', hex: '#E6F0F3', rol: 'Fondos claros', contraste: '' },
+];
 ---
 
 <Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff" id="camino-a">
@@ -79,32 +95,60 @@ const mosaico = alternativas.slice(0, 9);
   </div>
 </Lamina>
 
-<Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Probamos distintas paletas" id="a-paletas">
-  <div class="grilla" style={`grid-template-columns:repeat(${paletasLogoA.length > 6 ? 4 : 3},1fr);gap:${u(16)};margin-top:${u(-16)}`}>
-    {
-      paletasLogoA.map((p) => (
-        <div class:list={['paleta-logo', { elegida: p.elegida }]}>
-          <div class="centro" style={`height:${u(196)}`}>
-            <Logo ruta="a/principal" ancho={250} style={estiloPaleta(p.id)} />
-          </div>
-          <p class="etiqueta">{p.nombre}</p>
-          <p class="nota suave">{p.nota}</p>
-        </div>
-      ))
-    }
+<Lamina camino="a" fondo="#fff" tinta="var(--a-petroleo)" titulo="De muchos colores a un sistema" id="a-paletas">
+  <div class="sistema">
+    <div>
+      <p class="etiqueta suave">Hoy</p>
+      <div class="familias">
+        {
+          familiasActuales.map((f) => (
+            <div class="familia">
+              <div class="muestras">
+                {f.ids.map((id) => (
+                  <span style={`background:var(--actual-${id})`} />
+                ))}
+              </div>
+              <span class="nota">{f.nombre}</span>
+            </div>
+          ))
+        }
+      </div>
+      <p class="texto" style={`margin-top:${u(22)}`}>
+        Ocho colores, con varios tonos muy cercanos de azul, verde y amarillo, y sin un rol asignado.
+      </p>
+    </div>
+
+    <span class="flecha" aria-hidden="true">→</span>
+
+    <div>
+      <p class="etiqueta suave">Propuesta</p>
+      <div class="roles">
+        {
+          rolesA.map((r) => (
+            <div class="rol">
+              <span class="chip" style={`background:var(--a-${r.id})`} />
+              <div>
+                <p class="negrita">{r.rol}</p>
+                <p class="nota suave">
+                  {r.nombre} · {r.hex}
+                  {r.contraste && ` · ${r.contraste}`}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="muestra-uso">
+        <span class="punto-uso" />
+        <p class="subtitulo">Curso de actualización</p>
+        <p class="nota" style={`margin-top:${u(6)}`}>Los títulos y párrafos van en petróleo; el azul marca la acción y el amarillo, el acento.</p>
+        <span class="boton-uso">Inscríbete</span>
+      </div>
+    </div>
   </div>
-  <p class="texto" style={`margin-top:${u(18)}`}>La que mejor funcionó fue «{paletasLogoA.find((p) => p.elegida)?.nombre}».</p>
+  <p class="texto" style={`margin-top:${u(26)}`}>Un sistema definido e intencionado: cada color tiene un rol, y las combinaciones de texto y fondo se leen bien.</p>
 </Lamina>
 
-<Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff">
-  <div class="abs" style={`left:${u(120)};top:${u(300)}`}>
-    <p class="titulo-l">Algunas funcionaban.</p>
-    <p class="titulo-l" style="color:var(--a-logo-amarillo)">Pero ninguna nos convencía.</p>
-  </div>
-  <div class="fila abs" style={`left:${u(120)};bottom:${u(90)};gap:${u(40)};opacity:.35`}>
-    {alternativas.slice(0, 10).map((alt) => <Logo ruta={alt.ruta} version="negativo" alto={54} />)}
-  </div>
-</Lamina>
 
 <style>
   .mosaico {
@@ -112,6 +156,80 @@ const mosaico = alternativas.slice(0, 9);
     grid-template-columns: repeat(3, calc(var(--u) * 200));
     grid-auto-rows: calc(var(--u) * 190);
     gap: calc(var(--u) * 6);
+  }
+  .sistema {
+    display: grid;
+    grid-template-columns: 1fr calc(var(--u) * 80) 1.15fr;
+    align-items: start;
+    margin-top: calc(var(--u) * -10);
+  }
+  .flecha {
+    font-size: calc(var(--u) * 48);
+    text-align: center;
+    margin-top: calc(var(--u) * 150);
+    color: var(--a-amarillo);
+  }
+  .familias {
+    display: grid;
+    gap: calc(var(--u) * 18);
+    margin-top: calc(var(--u) * 14);
+  }
+  .muestras {
+    display: flex;
+    gap: calc(var(--u) * 6);
+  }
+  .muestras span {
+    width: calc(var(--u) * 78);
+    height: calc(var(--u) * 78);
+    border-radius: calc(var(--u) * 6);
+  }
+  .familia .nota {
+    display: block;
+    margin-top: calc(var(--u) * 6);
+  }
+  .roles {
+    display: grid;
+    gap: calc(var(--u) * 12);
+    margin-top: calc(var(--u) * 14);
+  }
+  .rol {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 16);
+  }
+  .chip {
+    width: calc(var(--u) * 54);
+    height: calc(var(--u) * 54);
+    border-radius: 50%;
+    flex: none;
+    box-shadow: inset 0 0 0 1px rgba(23, 69, 90, 0.12);
+  }
+  .muestra-uso {
+    position: relative;
+    margin-top: calc(var(--u) * 22);
+    padding: calc(var(--u) * 22) calc(var(--u) * 24);
+    background: var(--a-fondo);
+    border-radius: calc(var(--u) * 12);
+    border-left: calc(var(--u) * 6) solid var(--a-amarillo);
+  }
+  .punto-uso {
+    position: absolute;
+    right: calc(var(--u) * 24);
+    top: calc(var(--u) * 24);
+    width: calc(var(--u) * 18);
+    height: calc(var(--u) * 18);
+    border-radius: 50%;
+    background: var(--a-celeste);
+  }
+  .boton-uso {
+    display: inline-block;
+    margin-top: calc(var(--u) * 14);
+    padding: calc(var(--u) * 8) calc(var(--u) * 18);
+    border-radius: 999px;
+    background: var(--a-azul);
+    color: #fff;
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
   }
   .paleta-logo {
     background: #fff;
