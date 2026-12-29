@@ -6,10 +6,10 @@
 //   - logos/a/isotipo                 el cerebro geometrizado del PDF (ver AnexoA)
 //   - logos/a/opciones/*              generadas con tools/opciones_a.py
 //   - logos/a/alternativas/*          importadas desde Illustrator con tools/importar_svg.py
-// Para sumar una, basta con dejar el SVG en logos/a/alternativas.
+// Para sumar una, basta con dejar el SVG en logos/a/alternativas: aparece en la grilla
+// «Probamos muchas alternativas».
 import Lamina from '../componentes/Lamina.astro';
 import Logo from '../componentes/Logo.astro';
-import LogoA from '../componentes/LogoA.astro';
 import opciones from '../marca/logos/a/opciones/opciones.json';
 import { listaSVG } from '../marca/marca';
 import { u } from './u';
@@ -70,53 +70,22 @@ const mosaico = alternativas.slice(0, 9);
   </div>
 </Lamina>
 
-<Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Muchas alternativas" id="opciones-a">
+<Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Probamos muchas alternativas" id="opciones-a">
   <div class="grilla" style={`grid-template-columns:repeat(${columnas},1fr);gap:${u(14)};margin-top:${u(-16)}`}>
     {
       alternativas.map((alt, i) => (
-        <a class="opcion" href={alt.ruta.startsWith('a/opciones/') ? `#${alt.ruta.split('/').pop()}` : undefined}>
+        <div class="opcion">
           <div class="centro" style={`height:${u(altoCelda - 52)}`}>
             <Logo ruta={alt.ruta} alto={Math.min(110, altoCelda - 80)} />
           </div>
           <p class="etiqueta">
             {i + 1} · {alt.nombre}
           </p>
-        </a>
+        </div>
       ))
     }
   </div>
 </Lamina>
-
-{
-  opciones.map((op, i) => (
-    <Lamina camino="a" fondo="#fff" tinta={tinta} id={op.id}>
-      <p class="etiqueta suave">Camino A · Alternativa {i + 2}</p>
-      <h2 class="titulo" style={`margin-top:${u(8)}`}>{op.nombre}</h2>
-      <p class="texto" style={`margin-top:${u(14)};width:${u(560)}`}>{op.idea}</p>
-      <div class="abs centro" style={`left:${u(72)};top:${u(250)};width:${u(780)};height:${u(488)};background:var(--a-fondo)`}>
-        <LogoA isotipo={`a/opciones/${op.id}`} alto={190} />
-      </div>
-      <div class="abs centro" style={`left:${u(876)};top:${u(72)};width:${u(492)};height:${u(320)};background:var(--a-petroleo)`}>
-        <LogoA isotipo={`a/opciones/${op.id}`} alto={120} version="negativo" />
-      </div>
-      <div class="abs" style={`left:${u(876)};top:${u(418)};width:${u(492)};height:${u(320)};display:grid;grid-template-columns:1fr 1fr;gap:${u(18)}`}>
-        <div class="centro" style="background:var(--a-amarillo)">
-          <div class="centro perfil">
-            <Logo ruta={`a/opciones/${op.id}`} alto={72} />
-          </div>
-        </div>
-        <div class="centro" style="background:var(--a-fondo)">
-          <div class="fila" style={`align-items:center;gap:${u(22)}`}>
-            <Logo ruta={`a/opciones/${op.id}`} alto={64} />
-            <Logo ruta={`a/opciones/${op.id}`} alto={32} />
-            <Logo ruta={`a/opciones/${op.id}`} alto={16} />
-          </div>
-        </div>
-      </div>
-    </Lamina>
-  ))
-}
-
 
 <Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff">
   <div class="abs" style={`left:${u(120)};top:${u(300)}`}>
@@ -138,13 +107,5 @@ const mosaico = alternativas.slice(0, 9);
   .opcion {
     background: #fff;
     padding: calc(var(--u) * 14);
-    color: inherit;
-    text-decoration: none;
-  }
-  .perfil {
-    width: calc(var(--u) * 150);
-    height: calc(var(--u) * 150);
-    border-radius: 50%;
-    background: #fff;
   }
 </style>
