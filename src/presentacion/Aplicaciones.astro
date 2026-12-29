@@ -9,7 +9,6 @@ import PatronY from '../componentes/PatronY.astro';
 import Svg from '../componentes/Svg.astro';
 import MockupWeb from '../componentes/aplicaciones/MockupWeb.astro';
 import PostEspecialidad from '../componentes/aplicaciones/PostEspecialidad.astro';
-import Botella from '../componentes/aplicaciones/Botella.astro';
 import { especialidades, urlForma } from '../marca/marca';
 import { u } from './u';
 
@@ -268,40 +267,23 @@ const tarjetas = [
 
 <Lamina camino="b" fondo={fondo} titulo="Merchandising">
   <div class="merch">
-    <figure class="objeto">
-      <div class="escenario" style="background:var(--b-lila)">
-        <svg class="polera" viewBox="0 0 300 300" aria-hidden="true">
-          <path style="fill:var(--b-indigo)" d="M98 28 L58 44 L14 92 L48 128 L76 106 L76 284 Q76 290 82 290 L218 290 Q224 290 224 284 L224 106 L252 128 L286 92 L242 44 L202 28 Q188 58 150 58 Q112 58 98 28 Z" />
-          <path style="fill:none;stroke:rgba(255,255,255,0.18);stroke-width:3" d="M102 32 Q114 52 150 52 Q186 52 198 32" />
-        </svg>
-        <Logo ruta="b/isotipo" alto={92} class="abs" style={`left:${u(158)};top:${u(150)};transform:rotate(-12deg)`} />
-        <Logo ruta="b/logo" version="negativo" ancho={96} class="abs" style={`left:${u(154)};top:${u(268)}`} />
-      </div>
-      <figcaption><span class="subtitulo">Polera</span><span class="nota">Algodón índigo, isotipo amarillo en el pecho.</span></figcaption>
-    </figure>
-
-    <figure class="objeto">
-      <div class="escenario" style="background:#e9e6df">
-        <Botella color="var(--b-indigo)" tinta="#fff" acento="var(--b-amarillo)" class="botella b1" />
-        <Botella color="var(--b-psiquiatria)" tinta="var(--b-indigo)" class="botella b2" />
-      </div>
-      <figcaption><span class="subtitulo">Botella</span><span class="nota">Acero, con un patrón de isotipos y en el color de cada especialidad.</span></figcaption>
-    </figure>
-
-    <figure class="objeto">
-      <div class="escenario" style="background:var(--b-neurocirugia)">
-        <svg class="bata" viewBox="0 0 300 340" aria-hidden="true">
-          <path style="fill:#fff" d="M100 18 L58 34 L30 120 L20 300 L70 306 L78 160 L80 326 L220 326 L222 160 L230 306 L280 300 L270 120 L242 34 L200 18 L150 112 Z" />
-          <path style="fill:var(--b-indigo)" d="M112 18 L150 96 L188 18 Z" />
-          <path style="fill:none;stroke:#d9dbe6;stroke-width:3" d="M100 18 L150 112 L200 18 M150 112 L150 326 M78 160 L80 326 M222 160 L220 326" />
-          <rect x="176" y="200" width="40" height="44" rx="4" style="fill:none;stroke:#d9dbe6;stroke-width:3" />
-          {[150, 190, 230, 270].map((y) => <circle cx="160" cy={y} r="4" style="fill:#d9dbe6" />)}
-        </svg>
-        <Logo ruta="b/logo" version="una-tinta" ancho={74} class="abs" style={`left:${u(118)};top:${u(178)};color:var(--b-indigo)`} />
-        <Logo ruta="b/isotipo" alto={18} class="abs" style={`left:${u(236)};top:${u(110)};transform:rotate(-20deg)`} />
-      </div>
-      <figcaption><span class="subtitulo">Bata clínica</span><span class="nota">Logo bordado en el pecho y un pin de la Y en la solapa.</span></figcaption>
-    </figure>
+    {
+      [
+        { foto: 'fotos/merch-polera', titulo: 'Polera', texto: 'Algodón blanco, con el logo en el pecho.', pos: 'center 30%' },
+        { foto: 'fotos/merch-botella', titulo: 'Botella', texto: 'Acero índigo, con el patrón de isotipos en los colores de las especialidades.', pos: 'center 40%' },
+        { foto: 'fotos/merch-uniforme', titulo: 'Uniforme clínico', texto: 'Isotipo bordado en amarillo en la manga.', pos: 'center 45%' },
+      ].map((m) => (
+        <figure class="objeto">
+          <div class="escenario">
+            <Foto ruta={m.foto} alt={m.titulo} class="cubrir" posicion={m.pos} ancho={900} />
+          </div>
+          <figcaption>
+            <span class="subtitulo">{m.titulo}</span>
+            <span class="nota">{m.texto}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
   </div>
 </Lamina>
 
@@ -393,35 +375,6 @@ const tarjetas = [
     height: calc(var(--u) * 470);
     border-radius: calc(var(--u) * 18);
     overflow: hidden;
-  }
-  .escenario svg {
-    position: absolute;
-    filter: drop-shadow(0 calc(var(--u) * 14) calc(var(--u) * 18) rgba(30, 36, 96, 0.25));
-  }
-  .polera {
-    left: calc(var(--u) * 50);
-    top: calc(var(--u) * 70);
-    width: calc(var(--u) * 310);
-  }
-  .escenario :global(.botella) {
-    position: absolute;
-    height: calc(var(--u) * 360);
-    filter: drop-shadow(0 calc(var(--u) * 18) calc(var(--u) * 16) rgba(30, 36, 96, 0.3));
-  }
-  .escenario :global(.b1) {
-    left: calc(var(--u) * 70);
-    top: calc(var(--u) * 40);
-    transform: rotate(-14deg);
-  }
-  .escenario :global(.b2) {
-    left: calc(var(--u) * 205);
-    top: calc(var(--u) * 85);
-    transform: rotate(10deg);
-  }
-  .bata {
-    left: calc(var(--u) * 52);
-    top: calc(var(--u) * 50);
-    width: calc(var(--u) * 310);
   }
   .objeto figcaption {
     display: flex;
