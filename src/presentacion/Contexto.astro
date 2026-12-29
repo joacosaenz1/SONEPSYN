@@ -12,8 +12,6 @@ const usos = [
   { ruta: 'contexto/usos/encabezado', nombre: 'Encabezado', fondo: 'var(--actual-encabezado)' },
   { ruta: 'contexto/usos/pie-de-pagina', nombre: 'Pie de página', fondo: 'var(--actual-tinta)' },
   { ruta: 'contexto/usos/revista', nombre: 'Revista', fondo: '#f1f1ef' },
-  { ruta: 'contexto/usos/academia', nombre: 'Academia', fondo: '#fff' },
-  { ruta: 'contexto/usos/congreso', nombre: 'Congreso', fondo: '#fff' },
   { ruta: 'contexto/usos/grupos-de-trabajo', nombre: 'Grupos de trabajo', fondo: 'var(--actual-grupos)' },
 ];
 
@@ -92,14 +90,14 @@ const hallazgos = [
 </Lamina>
 
 <Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Hoy vive en muchos lugares">
-  <div class="grilla" style={`grid-template-columns:repeat(3,1fr);gap:${u(24)} ${u(24)}`}>
+  <div class="grilla" style={`grid-template-columns:repeat(2,1fr);gap:${u(28)} ${u(28)};width:${u(1100)};margin:0 auto`}>
     {
       usos.map((uso) => (
         <figure class="uso">
-          <div class="centro" style={`background:${uso.fondo};height:${u(210)};padding:${u(20)}`}>
-            <Foto ruta={uso.ruta} alt={uso.nombre} style="width:100%;height:100%;object-fit:contain" />
+          <div class="marco-uso" style={`background:${uso.fondo}`}>
+            <Foto ruta={uso.ruta} alt={uso.nombre} class="imagen-uso" />
           </div>
-          <figcaption class="nota" style={`margin-top:${u(8)}`}>{uso.nombre}</figcaption>
+          <figcaption class="nota" style={`margin-top:${u(10)}`}>{uso.nombre}</figcaption>
         </figure>
       ))
     }
@@ -189,6 +187,20 @@ const hallazgos = [
   }
   .uso {
     margin: 0;
+  }
+  .marco-uso {
+    height: calc(var(--u) * 230);
+    padding: calc(var(--u) * 28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: calc(var(--u) * 6);
+  }
+  .marco-uso :global(.imagen-uso) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
   .hallazgo {
     background: #fff;
