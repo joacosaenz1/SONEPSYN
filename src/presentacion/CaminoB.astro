@@ -20,33 +20,45 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
     <p class="titulo-l" style={`margin-top:${u(16)}`}>Hacer protagonista<br />al nombre</p>
     <p class="texto-l suave" style={`margin-top:${u(20)}`}>Se parte de la palabra que todos usan. Nuestra recomendación.</p>
   </div>
-  <Logo ruta="b/isotipo" alto={460} class="abs" style={`right:${u(90)};top:${u(150)};transform:rotate(-18deg)`} />
+  <Logo ruta="actual/sigla" version="negativo" ancho={1100} titulo="SONEPSYN" class="abs" style={`left:${u(170)};top:${u(150)}`} />
 </Lamina>
 
 <Lamina camino="b" fondo={indigo} tinta="#fff">
-  <p class="texto-l abs" style={`left:${u(120)};top:${u(150)};color:var(--b-psiquiatria)`}>Lo que en verdad hace característico a SONEPSYN</p>
-  <div class="abs grilla" style={`left:${u(120)};top:${u(290)};width:${u(1200)};grid-template-columns:1fr 1fr;gap:${u(80)}`}>
+  <p class="texto-l abs" style={`left:${u(120)};top:${u(130)};color:var(--b-psiquiatria)`}>Lo que en verdad hace característico a SONEPSYN</p>
+  <div class="abs grilla" style={`left:${u(120)};top:${u(250)};width:${u(1200)};grid-template-columns:repeat(3,1fr);gap:${u(64)}`}>
     <div>
       <p class="titulo-xl" style="color:var(--b-amarillo)">1</p>
-      <p class="titulo-l" style={`margin-top:${u(12)}`}>Su nombre</p>
-      <p class="texto-l suave" style={`margin-top:${u(14)}`}>Es lo que todos usan y nadie olvida.</p>
+      <p class="titulo" style={`margin-top:${u(14)}`}>Su nombre</p>
+      <p class="texto suave" style={`margin-top:${u(14)}`}>Es lo que más lo caracteriza. La Y ya le daba personalidad, pero no se estaba aprovechando.</p>
     </div>
     <div>
       <p class="titulo-xl" style="color:var(--b-amarillo)">2</p>
-      <p class="titulo-l" style={`margin-top:${u(12)}`}>La Y</p>
-      <p class="texto-l suave" style={`margin-top:${u(14)}`}>Ya tenía mucho protagonismo: era la única letra amarilla.</p>
+      <p class="titulo" style={`margin-top:${u(14)}`}>El amarillo</p>
+      <p class="texto suave" style={`margin-top:${u(14)}`}>Le da mucha identidad a la marca.</p>
     </div>
+    <div>
+      <p class="titulo-xl" style="color:var(--b-amarillo)">3</p>
+      <p class="titulo" style={`margin-top:${u(14)}`}>Tres especialidades</p>
+      <p class="texto suave" style={`margin-top:${u(14)}`}>En el logo actual están implícitas, pero tienen mucho potencial.</p>
+    </div>
+  </div>
+  <div class="abs fila" style={`left:${u(120)};top:${u(600)};width:${u(1200)};display:grid;grid-template-columns:repeat(3,1fr);gap:${u(64)};align-items:center`}>
+    <Logo ruta="actual/sigla" version="negativo" ancho={300} />
+    <span class="redondo" style={`width:${u(70)};height:${u(70)};background:var(--b-amarillo)`}></span>
+    <span class="fila" style={`gap:${u(14)}`}>
+      {especialidades.map((e) => <span class="redondo" style={`width:${u(70)};height:${u(70)};background:var(--b-${e.id})`} />)}
+    </span>
   </div>
 </Lamina>
 
 <Lamina camino="b" fondo="var(--actual-tinta)" tinta="#fff" titulo="La Y ya era especial">
-  <Foto ruta="contexto/sigla-actual" alt="Sigla del logo actual" class="abs" style={`left:${u(120)};top:${u(321)};width:${u(1200)}`} />
+  <Logo ruta="actual/sigla" version="negativo" ancho={1200} class="abs" style={`left:${u(120)};top:${u(335)}`} />
 </Lamina>
 
 <Lamina camino="b" fondo={indigo} tinta="#fff" titulo="Una tipografía más moderna, una Y que juega">
   <div class="abs" style={`left:${u(120)};top:${u(210)};width:${u(1200)}`}>
     <p class="etiqueta suave">Antes</p>
-    <Foto ruta="contexto/sigla-actual" alt="Sigla actual" style={`width:${u(720)};margin-top:${u(14)}`} />
+    <Logo ruta="actual/sigla" version="negativo" ancho={720} style={`margin-top:${u(24)}`} />
   </div>
   <div class="abs" style={`left:${u(120)};top:${u(470)}`}>
     <p class="etiqueta suave">Ahora</p>

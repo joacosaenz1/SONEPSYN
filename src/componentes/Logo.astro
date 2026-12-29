@@ -51,7 +51,8 @@ const medidas = [ancho && `width:${u(ancho)}`, alto && `height:${u(alto)}`].filt
     --logo-cruce: var(--neg-cruce, var(--a-azul));
     --logo-filete: var(--neg-filete, var(--a-petroleo));
   }
-  .logo[data-camino='b'][data-version='negativo'] {
+  .logo[data-camino='b'][data-version='negativo'],
+  .logo[data-camino='actual'][data-version='negativo'] {
     --logo-texto: #fff;
   }
   .logo[data-version='una-tinta'] {
