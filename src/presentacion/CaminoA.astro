@@ -21,7 +21,8 @@ const nombreDesdeArchivo = (ruta: string) => {
   return base.charAt(0).toUpperCase() + base.slice(1);
 };
 
-const alternativas = [
+const alternativas: { ruta: string; nombre: string; estilo?: string }[] = [
+  { ruta: 'a/principal-isotipo', nombre: 'La elegida', estilo: estiloPaleta('petroleo') },
   { ruta: 'a/isotipo', nombre: 'Cerebro geometrizado' },
   ...opciones.map((op) => ({ ruta: `a/opciones/${op.id}`, nombre: op.nombre })),
   ...listaSVG('logos/a/alternativas/').map((r) => {
@@ -59,7 +60,7 @@ const mosaico = alternativas.slice(0, 9);
       alternativas.map((alt, i) => (
         <div class="opcion">
           <div class="centro" style={`height:${u(altoCelda - 52)}`}>
-            <Logo ruta={alt.ruta} alto={Math.min(110, altoCelda - 80)} />
+            <Logo ruta={alt.ruta} alto={Math.min(110, altoCelda - 80)} style={alt.estilo} />
           </div>
           <p class="etiqueta">
             {i + 1} · {alt.nombre}
