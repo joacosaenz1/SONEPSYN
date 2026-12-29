@@ -80,7 +80,7 @@ const mosaico = alternativas.slice(0, 9);
 </Lamina>
 
 <Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Probamos distintas paletas" id="a-paletas">
-  <div class="grilla" style={`grid-template-columns:repeat(3,1fr);gap:${u(16)};margin-top:${u(-16)}`}>
+  <div class="grilla" style={`grid-template-columns:repeat(${paletasLogoA.length > 6 ? 4 : 3},1fr);gap:${u(16)};margin-top:${u(-16)}`}>
     {
       paletasLogoA.map((p) => (
         <div class:list={['paleta-logo', { elegida: p.elegida }]}>
@@ -93,24 +93,7 @@ const mosaico = alternativas.slice(0, 9);
       ))
     }
   </div>
-  <p class="texto" style={`margin-top:${u(18)}`}>Nos inclinamos por la más moderna: índigo y violeta.</p>
-</Lamina>
-
-<Lamina camino="a" fondo="#fff" tinta={tinta} sangre id="a-final">
-  <p class="etiqueta suave abs" style={`left:${u(72)};top:${u(64)}`}>Camino A · Versión final</p>
-  <div class="abs centro" style={`left:0;top:0;width:${u(960)};height:100%`}>
-    <Logo ruta="a/principal" ancho={600} />
-  </div>
-  <div class="abs centro" style={`left:${u(960)};top:0;width:${u(480)};height:${u(405)};background:var(--a-logo-indigo)`}>
-    <Logo ruta="a/principal" version="negativo" ancho={300} />
-  </div>
-  <div class="abs centro" style={`left:${u(960)};top:${u(405)};width:${u(480)};height:${u(405)};background:var(--b-fondo)`}>
-    <div class="fila" style={`align-items:center;gap:${u(36)}`}>
-      <Logo ruta="a/principal-isotipo" alto={120} />
-      <Logo ruta="a/principal-isotipo" alto={60} />
-      <Logo ruta="a/principal-isotipo" alto={28} />
-    </div>
-  </div>
+  <p class="texto" style={`margin-top:${u(18)}`}>Nos inclinamos por la paleta «{paletasLogoA.find((p) => p.elegida)?.nombre}»: un color por especialidad.</p>
 </Lamina>
 
 <Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff">
