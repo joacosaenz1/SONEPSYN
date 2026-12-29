@@ -1,8 +1,9 @@
 ---
-// Pieza vertical por especialidad: el nombre de la especialidad y media foto en un círculo.
+// Afiche de una actividad (curso, webinar, grupo de trabajo) en el color de su
+// especialidad: logo, especialidad, título y una foto en círculo cortada por otro
+// círculo, que se sale por la esquina inferior.
 import Logo from '../Logo.astro';
-import Foto from '../Foto.astro';
-import { u } from '../../presentacion/u';
+import FotoCorte from '../FotoCorte.astro';
 
 interface Props {
   especialidad: 'neurologia' | 'psiquiatria' | 'neurocirugia';
@@ -10,77 +11,54 @@ interface Props {
   titulo: string;
   detalle: string;
   foto: string;
-  posicion?: string;
-  /** Lado vacío del círculo; la foto ocupa la mitad opuesta. */
-  texto: 'izquierda' | 'arriba' | 'derecha';
+  foco?: { x: number; y: number };
+  zoom?: number;
   tinta?: string;
   class?: string;
   style?: string;
 }
-const { especialidad, nombre, titulo, detalle, foto, posicion = 'center', texto, tinta = 'var(--b-indigo)', class: clase, style = '' } = Astro.props;
+const { especialidad, nombre, titulo, detalle, foto, foco, zoom = 1, tinta = 'var(--b-indigo)', class: clase, style = '' } = Astro.props;
+const color = `var(--b-${especialidad})`;
 ---
-<article class:list={['post', clase]} style={`background:var(--b-${especialidad});color:${tinta};${style}`}>
-  <Logo ruta="b/logo" version="una-tinta" alto={24} />
-  <p class="nombre-esp">{nombre}</p>
-  <div class="circulo">
-    <div class:list={['media', texto]}>
-      <Foto ruta={foto} posicion={posicion} class="cubrir" ancho={700} />
-    </div>
-  </div>
-  <div class="pie">
-    <p class="subtitulo" style={`font-size:${u(30)}`}>{titulo}</p>
-    <p class="nota">{detalle}</p>
-  </div>
+<article class:list={['afiche', clase]} style={`background:${color};color:${tinta};${style}`}>
+  <Logo ruta="b/logo" version="una-tinta" alto={22} />
+  <span class="especialidad">{nombre}</span>
+  <p class="titulo-afiche">{titulo}</p>
+  <p class="detalle">{detalle}</p>
+  <FotoCorte ruta={foto} foco={foco} zoom={zoom} corte={{ x: 8, y: 40, r: 20 }} relleno={color} exterior="var(--b-indigo)" class="foto-afiche" />
 </article>
 
 <style>
-  .post {
+  .afiche {
     position: relative;
-    padding: calc(var(--u) * 30);
-    display: flex;
-    flex-direction: column;
-  }
-  .nombre-esp {
-    margin-top: calc(var(--u) * 48);
-    font-size: calc(var(--u) * 44);
-    font-weight: 600;
-    line-height: 1;
-  }
-  .circulo {
-    position: relative;
-    width: calc(var(--u) * 307);
-    height: calc(var(--u) * 307);
-    margin: calc(var(--u) * 28) auto 0;
-  }
-  .media {
-    position: absolute;
     overflow: hidden;
-  }
-  .media.izquierda {
-    left: 50%;
-    top: 0;
-    width: 50%;
-    height: 100%;
-    border-radius: 0 999px 999px 0;
-  }
-  .media.derecha {
-    left: 0;
-    top: 0;
-    width: 50%;
-    height: 100%;
-    border-radius: 999px 0 0 999px;
-  }
-  .media.arriba {
-    left: 0;
-    top: 50%;
-    width: 100%;
-    height: 50%;
-    border-radius: 0 0 999px 999px;
-  }
-  .pie {
-    margin-top: auto;
+    padding: calc(var(--u) * 28);
     display: flex;
     flex-direction: column;
-    gap: calc(var(--u) * 50);
+    align-items: flex-start;
+  }
+  .especialidad {
+    margin-top: calc(var(--u) * 26);
+    padding: calc(var(--u) * 5) calc(var(--u) * 14);
+    border: calc(var(--u) * 2) solid currentColor;
+    border-radius: 999px;
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
+  }
+  .titulo-afiche {
+    margin-top: calc(var(--u) * 16);
+    font-size: calc(var(--u) * 30);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .detalle {
+    margin-top: calc(var(--u) * 10);
+    font-size: calc(var(--u) * 15);
+  }
+  .afiche :global(.foto-afiche) {
+    position: absolute;
+    left: calc(var(--u) * 90);
+    bottom: calc(var(--u) * -90);
+    width: calc(var(--u) * 360);
   }
 </style>

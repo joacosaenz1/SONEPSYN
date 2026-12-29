@@ -89,7 +89,7 @@ const tarjetas = [
   </div>
 </Lamina>
 
-<Lamina camino="b" fondo={indigo} sangre>
+<Lamina camino="b" fondo={indigo} tinta="#fff" titulo="Afiches de actividades, uno por especialidad">
   <div class="tres-posts">
     <PostEspecialidad
       especialidad="neurologia"
@@ -97,8 +97,8 @@ const tarjetas = [
       titulo="Enfermedades neuromusculares “al desnudo”"
       detalle="Curso e-learning"
       foto="fotos/equipo-medico"
-      posicion="28% 35%"
-      texto="izquierda"
+      foco={{ x: 0.3, y: 0.4 }}
+      zoom={1.4}
       tinta="#fff"
     />
     <PostEspecialidad
@@ -107,8 +107,7 @@ const tarjetas = [
       titulo="Tratamiento de la depresión"
       detalle="Webinar, 13 de enero, 19:00"
       foto="fotos/manos"
-      posicion="center 70%"
-      texto="arriba"
+      foco={{ x: 0.74, y: 0.55 }}
     />
     <PostEspecialidad
       especialidad="neurocirugia"
@@ -116,8 +115,8 @@ const tarjetas = [
       titulo="Monitoreo intraoperatorio"
       detalle="Grupo de trabajo"
       foto="fotos/equipo-medico"
-      posicion="88% 25%"
-      texto="derecha"
+      foco={{ x: 0.86, y: 0.36 }}
+      zoom={1.6}
     />
   </div>
 </Lamina>
@@ -248,9 +247,8 @@ const tarjetas = [
   .tres-posts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: calc(var(--u) * 18);
-    padding: calc(var(--u) * 68) calc(var(--u) * 50);
-    height: 100%;
+    gap: calc(var(--u) * 24);
+    height: calc(var(--u) * 560);
   }
   .post-red {
     position: relative;
