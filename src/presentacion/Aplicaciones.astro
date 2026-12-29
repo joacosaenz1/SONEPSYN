@@ -130,6 +130,34 @@ const tarjetas = [
   <Logo ruta="b/isotipo" alto={900} class="abs" style={`left:${u(700)};top:${u(-120)};transform:rotate(28deg)`} />
 </Lamina>
 
+<Lamina camino="b" fondo="#fff" sangre>
+  <div class="abs" style={`left:0;top:0;width:${u(560)};height:100%;background:var(--b-lila)`}>
+    <div class="cinta"></div>
+    <div class="abs credencial" style={`left:${u(140)};top:${u(250)}`}>
+      <div class="centro" style={`height:${u(240)};background:var(--b-indigo)`}>
+        <Logo ruta="b/isotipo" alto={110} style="transform:rotate(-10deg)" />
+      </div>
+      <div style={`padding:${u(22)}`}>
+        <p class="subtitulo">Nombre Apellido</p>
+        <p class="nota">Congreso 2027</p>
+        <Logo ruta="b/logo" version="una-tinta" ancho={130} style={`margin-top:${u(40)}`} />
+      </div>
+    </div>
+  </div>
+  <div class="abs" style={`left:${u(560)};top:0;width:${u(880)};height:${u(405)};background:var(--b-amarillo);color:var(--b-indigo)`}>
+    <Logo ruta="b/logo" version="una-tinta" ancho={230} class="abs" style={`left:${u(70)};top:${u(290)}`} />
+    <Logo ruta="b/isotipo" alto={420} class="abs" style={`left:${u(520)};top:${u(-90)};--logo-acento:var(--b-indigo);transform:rotate(35deg)`} />
+  </div>
+  <div class="abs" style={`left:${u(560)};top:${u(405)};width:${u(880)};height:${u(405)};background:var(--b-neurologia)`}>
+    <div class="abs tarjeta" style={`left:${u(100)};top:${u(110)};background:var(--b-indigo)`}>
+      <PatronY columnas={5} filas={3} tamano={26} paso={58} colores={['var(--b-amarillo)', 'var(--b-psiquiatria)']} style={`padding:${u(10)}`} />
+    </div>
+    <div class="abs tarjeta centro" style={`left:${u(500)};top:${u(110)};background:#fff`}>
+      <Logo ruta="b/logo" version="color" ancho={220} />
+    </div>
+  </div>
+</Lamina>
+
 <Lamina camino="b" fondo={fondo} titulo="Redes sociales">
   <div class="grilla" style={`grid-template-columns:repeat(4,1fr);gap:${u(12)}`}>
     <div class="post-red" style="background:var(--b-psiquiatria)">
@@ -171,34 +199,6 @@ const tarjetas = [
     </MockupWeb>
     <span class="ver-web etiqueta abs" style={`right:${u(96)};bottom:${u(64)}`}>Ver la página completa →</span>
   </a>
-</Lamina>
-
-<Lamina camino="b" fondo="#fff" sangre>
-  <div class="abs" style={`left:0;top:0;width:${u(560)};height:100%;background:var(--b-lila)`}>
-    <div class="cinta"></div>
-    <div class="abs credencial" style={`left:${u(140)};top:${u(250)}`}>
-      <div class="centro" style={`height:${u(240)};background:var(--b-indigo)`}>
-        <Logo ruta="b/isotipo" alto={110} style="transform:rotate(-10deg)" />
-      </div>
-      <div style={`padding:${u(22)}`}>
-        <p class="subtitulo">Nombre Apellido</p>
-        <p class="nota">Congreso 2027</p>
-        <Logo ruta="b/logo" version="una-tinta" ancho={130} style={`margin-top:${u(40)}`} />
-      </div>
-    </div>
-  </div>
-  <div class="abs" style={`left:${u(560)};top:0;width:${u(880)};height:${u(405)};background:var(--b-amarillo);color:var(--b-indigo)`}>
-    <Logo ruta="b/logo" version="una-tinta" ancho={230} class="abs" style={`left:${u(70)};top:${u(290)}`} />
-    <Logo ruta="b/isotipo" alto={420} class="abs" style={`left:${u(520)};top:${u(-90)};--logo-acento:var(--b-indigo);transform:rotate(35deg)`} />
-  </div>
-  <div class="abs" style={`left:${u(560)};top:${u(405)};width:${u(880)};height:${u(405)};background:var(--b-neurologia)`}>
-    <div class="abs tarjeta" style={`left:${u(100)};top:${u(110)};background:var(--b-indigo)`}>
-      <PatronY columnas={5} filas={3} tamano={26} paso={58} colores={['var(--b-amarillo)', 'var(--b-psiquiatria)']} style={`padding:${u(10)}`} />
-    </div>
-    <div class="abs tarjeta centro" style={`left:${u(500)};top:${u(110)};background:#fff`}>
-      <Logo ruta="b/logo" version="color" ancho={220} />
-    </div>
-  </div>
 </Lamina>
 
 <Lamina camino="b" fondo="#dedcf5" sangre>
