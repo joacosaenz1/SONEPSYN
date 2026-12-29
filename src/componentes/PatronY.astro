@@ -1,0 +1,40 @@
+---
+// Patrón de isotipos Y en los colores del camino B, alternando giros.
+import Logo from './Logo.astro';
+import { u } from '../presentacion/u';
+
+interface Props {
+  columnas: number;
+  filas: number;
+  tamano: number;
+  paso: number;
+  colores?: string[];
+  class?: string;
+  style?: string;
+}
+const {
+  columnas,
+  filas,
+  tamano,
+  paso,
+  colores = ['var(--b-amarillo)', 'var(--b-psiquiatria)', 'var(--b-neurologia)', 'var(--b-neurocirugia)'],
+  class: clase,
+  style = '',
+} = Astro.props;
+const giros = [0, 30, -20, 60, 15];
+---
+<div class:list={['patron', clase]} style={`grid-template-columns:repeat(${columnas}, ${u(paso)});grid-auto-rows:${u(paso)};${style}`}>
+  {
+    Array.from({ length: columnas * filas }, (_, i) => (
+      <span class="centro" style={`transform:rotate(${giros[(i * 3 + Math.floor(i / columnas)) % giros.length]}deg)`}>
+        <Logo ruta="b/isotipo" alto={tamano} style={`--logo-acento:${colores[(i + Math.floor(i / columnas)) % colores.length]}`} />
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .patron {
+    display: grid;
+  }
+</style>

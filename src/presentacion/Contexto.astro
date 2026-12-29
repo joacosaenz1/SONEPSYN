@@ -1,0 +1,224 @@
+---
+import Lamina from '../componentes/Lamina.astro';
+import Foto from '../componentes/Foto.astro';
+import Navegador from '../componentes/Navegador.astro';
+import Paleta from '../componentes/Paleta.astro';
+import { u } from './u';
+
+const claro = 'var(--actual-fondo)';
+const tinta = 'var(--actual-tinta)';
+
+const usos = [
+  { ruta: 'contexto/usos/encabezado', nombre: 'Encabezado', fondo: 'var(--actual-encabezado)' },
+  { ruta: 'contexto/usos/pie-de-pagina', nombre: 'Pie de página', fondo: 'var(--actual-tinta)' },
+  { ruta: 'contexto/usos/revista', nombre: 'Revista', fondo: '#f1f1ef' },
+  { ruta: 'contexto/usos/academia', nombre: 'Academia', fondo: '#fff' },
+  { ruta: 'contexto/usos/congreso', nombre: 'Congreso', fondo: '#fff' },
+  { ruta: 'contexto/usos/grupos-de-trabajo', nombre: 'Grupos de trabajo', fondo: 'var(--actual-grupos)' },
+];
+
+const hallazgos = [
+  {
+    titulo: 'El logo solo existe en PNG',
+    texto: 'La versión más grande mide 360 × 72 px y es siempre negativa, con texto blanco. Para imprimir o usarlo sobre fondos claros hay que redibujarlo.',
+  },
+  {
+    titulo: 'El nombre se escribe de tres formas',
+    texto: '«Sociedad de Neurología, Psiquiatría y Neurocirugía», «… de Chile» y «Sociedad Chilena de …». La sigla aparece como Sonepsyn y como SONEPSYN.',
+  },
+  {
+    titulo: 'Hay combinaciones que no se leen',
+    texto: 'El amarillo sobre blanco tiene un contraste de 1,3 : 1 y el blanco sobre gris azulado, de 2,6 : 1. Un texto normal necesita al menos 4,5 : 1.',
+  },
+  {
+    titulo: 'Cada pieza resuelve sola',
+    texto: 'Revista, academia, congreso y grupos usan versiones distintas del logo y colores propios. No hay reglas que las unan.',
+  },
+];
+---
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} id="inicio">
+  <div class="centro" style={`height:100%`}>
+    <div style="text-align:center">
+      <h1 class="titulo-l">SONEPSYN</h1>
+      <p class="texto-l" style={`margin-top:${u(12)}`}>Propuesta de identidad</p>
+    </div>
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Una sociedad científica desde 1932">
+  <div class="grilla" style={`grid-template-columns:1fr 1fr;gap:${u(72)};margin-top:${u(40)}`}>
+    <div class="columna" style={`gap:${u(28)}`}>
+      <p class="texto-l">
+        La Sociedad de Neurología, Psiquiatría y Neurocirugía de Chile reúne a especialistas de las tres disciplinas que estudian
+        el sistema nervioso.
+      </p>
+      <p class="texto suave">
+        Promueve el desarrollo disciplinar mediante la formación continua, la investigación, la incidencia en políticas públicas y el
+        encuentro entre especialistas.
+      </p>
+    </div>
+    <dl class="datos texto">
+      <dt>Fundación</dt><dd>1932, como filial de la Sociedad Médica de Chile</dd>
+      <dt>Personalidad jurídica</dt><dd>1952</dd>
+      <dt>Publica</dt><dd>Revista Chilena de Neuro-Psiquiatría</dd>
+      <dt>Organiza</dt><dd>Congreso anual, cursos, webinars y grupos de trabajo</dd>
+    </dl>
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="SONEPSYN hoy">
+  <Navegador class="abs" style={`left:${u(158)};top:${u(150)};width:${u(1125)};height:${u(634)}`}>
+    <Foto ruta="contexto/sitio-actual" alt="Portada actual de sonepsyn.cl" class="cubrir" posicion="top" />
+  </Navegador>
+</Lamina>
+
+<Lamina camino="actual" fondo={tinta} tinta="#fff" titulo="Un logo que ya se reconoce">
+  <Foto ruta="contexto/logo-actual-grande" alt="Logo actual de SONEPSYN" class="abs" style={`left:${u(72)};top:${u(188)};width:${u(810)}`} />
+  <div class="abs columna" style={`left:${u(952)};top:${u(225)};gap:${u(64)};width:${u(400)}`}>
+    {
+      [
+        ['El cerebro', 'Dice de inmediato de qué se trata.'],
+        ['El triángulo', 'Da dirección y energía.'],
+        ['La Y amarilla', 'Un detalle propio dentro del nombre.'],
+      ].map(([t, d]) => (
+        <div class="nota-amarilla">
+          <p class="subtitulo">{t}</p>
+          <p class="texto suave">{d}</p>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Hoy vive en muchos lugares">
+  <div class="grilla" style={`grid-template-columns:repeat(3,1fr);gap:${u(24)} ${u(24)}`}>
+    {
+      usos.map((uso) => (
+        <figure class="uso">
+          <div class="centro" style={`background:${uso.fondo};height:${u(210)};padding:${u(20)}`}>
+            <Foto ruta={uso.ruta} alt={uso.nombre} style="width:100%;height:100%;object-fit:contain" />
+          </div>
+          <figcaption class="nota" style={`margin-top:${u(8)}`}>{uso.nombre}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Una paleta amplia, lista para ordenarse">
+  <Paleta camino="actual" columnas={4} alto={250} />
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta}>
+  <h2 class="titulo">Tres especialidades en una sociedad</h2>
+  <Foto ruta="contexto/grupos-de-trabajo-web" alt="Botones de grupos de trabajo del sitio actual" class="abs" style={`left:${u(73)};top:${u(151)};width:${u(795)}`} />
+  <div class="abs columna" style={`left:${u(950)};top:${u(330)};width:${u(400)};gap:${u(18)}`}>
+    <p class="titulo">Un color para cada una ayudaría a encontrarse.</p>
+    <p class="texto suave">En los grupos, los cursos y las noticias.</p>
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Lo que encontramos">
+  <div class="grilla" style={`grid-template-columns:1fr 1fr;gap:${u(28)}`}>
+    {
+      hallazgos.map((h, i) => (
+        <div class="hallazgo">
+          <span class="numero">{String(i + 1).padStart(2, '0')}</span>
+          <p class="subtitulo">{h.titulo}</p>
+          <p class="texto suave">{h.texto}</p>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="La oportunidad">
+  <div class="filas">
+    {
+      [
+        ['Un logo más fácil de usar', 'Que funcione igual en grande, en chico y a una tinta.'],
+        ['Colores con un rol', 'Para que todas las piezas se sientan de la misma familia.'],
+        ['Un lugar para cada especialidad', 'Tres identidades visibles, una sola sociedad.'],
+      ].map(([t, d]) => (
+        <div class="fila-oportunidad">
+          <p class="titulo">{t}</p>
+          <p class="texto suave">{d}</p>
+        </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Dos caminos">
+  <div class="grilla" style={`grid-template-columns:1fr 1fr;gap:${u(24)};width:${u(870)}`}>
+    {
+      [
+        ['A', 'Evolucionar el logo actual', 'Se conserva lo que ya se reconoce.', '#camino-a'],
+        ['B', 'Hacer protagonista al nombre', 'Se parte de la palabra que todos usan.', '#camino-b'],
+      ].map(([letra, t, d, href]) => (
+        <a class="camino" href={href}>
+          <span class="titulo-xl">{letra}</span>
+          <div class="columna">
+            <p class="titulo">{t}</p>
+            <p class="texto suave">{d}</p>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</Lamina>
+
+<style>
+  .datos {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: calc(var(--u) * 18) calc(var(--u) * 32);
+    margin: 0;
+    align-content: start;
+  }
+  .datos dt {
+    font-weight: 600;
+  }
+  .datos dd {
+    margin: 0;
+  }
+  .nota-amarilla {
+    border-left: calc(var(--u) * 4) solid var(--actual-amarillo-logo);
+    padding-left: calc(var(--u) * 16);
+  }
+  .uso {
+    margin: 0;
+  }
+  .hallazgo {
+    background: #fff;
+    padding: calc(var(--u) * 28);
+    border-radius: calc(var(--u) * 6);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 10);
+  }
+  .numero {
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
+    color: var(--actual-encabezado);
+  }
+  .fila-oportunidad {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 460) 1fr;
+    align-items: center;
+    border-top: 1px solid rgba(24, 30, 33, 0.18);
+    padding: calc(var(--u) * 36) 0;
+    width: calc(var(--u) * 870);
+  }
+  .camino {
+    background: #fff;
+    height: calc(var(--u) * 400);
+    padding: calc(var(--u) * 32);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

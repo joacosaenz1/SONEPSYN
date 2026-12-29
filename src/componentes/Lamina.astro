@@ -1,0 +1,57 @@
+---
+// Una lámina de 16:9. Por dentro se diseña sobre una grilla de 1440 × 810 (ver u.ts)
+// y escala con el ancho disponible.
+//
+//   <Lamina camino="b" fondo="var(--b-indigo)" tinta="#fff" titulo="Paleta"> … </Lamina>
+import type { Camino } from '../marca/marca';
+
+interface Props {
+  camino?: Camino;
+  fondo?: string;
+  tinta?: string;
+  titulo?: string;
+  /** Sin margen interior, para composiciones a sangre. */
+  sangre?: boolean;
+  id?: string;
+}
+
+const { camino = 'b', fondo = 'var(--b-fondo)', tinta = 'var(--b-indigo)', titulo, sangre = false, id } = Astro.props;
+---
+<section class="lamina" id={id} data-camino={camino} data-titulo={titulo} style={`--fondo:${fondo};--tinta:${tinta}`}>
+  <div class:list={['lienzo', { sangre }]}>
+    {titulo && <h2 class="titulo titulo-lamina">{titulo}</h2>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .lamina {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--fondo);
+    color: var(--tinta);
+  }
+  .lamina[data-camino='a'] {
+    font-family: var(--fuente-a);
+  }
+  .lamina[data-camino='actual'],
+  .lamina[data-camino='b'] {
+    font-family: var(--fuente-b);
+  }
+  .lienzo {
+    --u: calc(100cqw / 1440);
+    position: absolute;
+    inset: 0;
+    padding: calc(var(--u) * 72);
+    font-size: calc(var(--u) * 20);
+  }
+  .lienzo.sangre {
+    padding: 0;
+  }
+  .titulo-lamina {
+    margin-bottom: calc(var(--u) * 48);
+  }
+</style>

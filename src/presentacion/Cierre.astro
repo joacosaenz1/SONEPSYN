@@ -1,0 +1,58 @@
+---
+import Lamina from '../componentes/Lamina.astro';
+import Logo from '../componentes/Logo.astro';
+import { u } from './u';
+
+const filas = [
+  ['Qué cambia', 'Evoluciona el logo actual', 'El nombre pasa a ser el logo'],
+  ['Qué se mantiene', 'Cerebro, triángulo y colores', 'La Y amarilla y el nombre'],
+  ['Especialidades', 'Un color cada una', 'Un color cada una, y se unen en la Y'],
+  ['Sistema gráfico', 'El isotipo y los colores', 'Color, isotipo y fotos en círculo'],
+  ['Qué se recuerda', 'Un cerebro', 'SONEPSYN'],
+];
+---
+
+<Lamina camino="b" fondo="#fafaf8" id="cierre">
+  <div class="comparacion">
+    <span></span>
+    <div class="centro caja" style="background:#fff"><Logo ruta="a/horizontal" ancho={290} /></div>
+    <div class="centro caja" style="background:var(--b-indigo)"><Logo ruta="b/logo" version="negativo" ancho={265} /></div>
+    {
+      filas.map(([rotulo, a, b]) => (
+        <>
+          <span class="nota celda">{rotulo}</span>
+          <span class="texto celda">{a}</span>
+          <span class="texto celda negrita">{b}</span>
+        </>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo="var(--b-indigo)" tinta="#fff">
+  <div class="abs" style={`left:${u(80)};top:${u(110)}`}>
+    <p class="texto-l" style="color:var(--b-psiquiatria)">Nuestra recomendación</p>
+    <Logo ruta="b/logo" version="negativo" ancho={1000} style={`margin-top:${u(40)}`} />
+    <p class="texto-l" style={`margin-top:${u(50)};font-size:${u(44)};line-height:1.25`}>
+      El cerebro explica lo que hacen.<br />El nombre dice quiénes son.
+    </p>
+  </div>
+</Lamina>
+
+<style>
+  .comparacion {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 240) 1fr 1fr;
+    column-gap: calc(var(--u) * 14);
+    margin-top: calc(var(--u) * -20);
+  }
+  .caja {
+    height: calc(var(--u) * 225);
+    border: 1px solid #e6e6ee;
+    margin-bottom: calc(var(--u) * 20);
+  }
+  .celda {
+    border-top: 1px solid #d9d9e3;
+    padding: calc(var(--u) * 22) 0;
+  }
+</style>

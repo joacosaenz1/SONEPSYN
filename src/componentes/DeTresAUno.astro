@@ -1,0 +1,410 @@
+---
+// Animación «De tres a uno», basada en la que hizo la Marti: tres especialidades se
+// acercan, se conectan y se unen en la Y, que entra en el nombre.
+// Ocupa una lámina completa (1440 × 810). Se reproduce al entrar en pantalla y se
+// puede repetir con el botón. Al imprimir muestra el cuadro final.
+import Logo from './Logo.astro';
+import { especialidades } from '../marca/marca';
+
+// Posiciones en la grilla de la lámina (centros, en unidades de 1440 × 810).
+// Al final, cada punto queda en el extremo de un brazo de la Y.
+const recorridos = [
+  { id: 'neurologia', pasos: [[360, 351], [459, 207], [553, 256], [562, 266]] },
+  { id: 'psiquiatria', pasos: [[720, 351], [720, 360], [720, 500], [720, 530]] },
+  { id: 'neurocirugia', pasos: [[1080, 351], [1008, 414], [886, 292], [877, 266]] },
+];
+// Forma de gota, con la punta hacia el centro de la Y.
+const gotas = ['50% 50% 0 50%', '0 50% 50% 50%', '50% 50% 50% 0'];
+const giros = ['0deg', '45deg', '0deg'];
+
+// Cada punto recorre una curva suave (Catmull-Rom) que pasa por sus posiciones.
+// Arrancan a la deriva desde el primer cuadro, aceleran y frenan sin detenerse del
+// todo: la animación nunca queda quieta.
+const INICIO = 0; // % de la línea de tiempo en que empiezan a moverse
+const FIN = 45; // % en que llegan a su lugar
+const MUESTRAS = 40;
+
+type P = [number, number];
+const catmull = (a: P, b: P, c: P, d: P, t: number): P => {
+  const t2 = t * t;
+  const t3 = t2 * t;
+  const f = (i: 0 | 1) =>
+    0.5 * (2 * b[i] + (-a[i] + c[i]) * t + (2 * a[i] - 5 * b[i] + 4 * c[i] - d[i]) * t2 + (-a[i] + 3 * b[i] - 3 * c[i] + d[i]) * t3);
+  return [f(0), f(1)];
+};
+const suave = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+// Avance a lo largo del camino: deriva lenta al principio, luego acelera. La parte
+// lineal (12 %) asegura que la velocidad nunca llegue a cero.
+const avance = (g: number) => 0.12 * g + 0.88 * suave(g ** 1.6);
+const pos = ([x, y]: P) => `translate(calc(var(--u) * ${x.toFixed(1)}), calc(var(--u) * ${y.toFixed(1)}))`;
+
+function keyframesRecorrido(id: string, pasos: P[]) {
+  const ext = [pasos[0], ...pasos, pasos[pasos.length - 1]];
+  const denso: P[] = [];
+  for (let s = 0; s < pasos.length - 1; s++) {
+    for (let k = 0; k < 30; k++) denso.push(catmull(ext[s], ext[s + 1], ext[s + 2], ext[s + 3], k / 30));
+  }
+  denso.push(pasos[pasos.length - 1]);
+  const largo = [0];
+  for (let i = 1; i < denso.length; i++) largo.push(largo[i - 1] + Math.hypot(denso[i][0] - denso[i - 1][0], denso[i][1] - denso[i - 1][1]));
+  const total = largo[largo.length - 1];
+  const enDistancia = (d: number): P => {
+    const i = Math.max(1, largo.findIndex((l) => l >= d));
+    const f = (d - largo[i - 1]) / (largo[i] - largo[i - 1] || 1);
+    return [denso[i - 1][0] + (denso[i][0] - denso[i - 1][0]) * f, denso[i - 1][1] + (denso[i][1] - denso[i - 1][1]) * f];
+  };
+  const cuadros = [`0%, ${INICIO}% { transform: ${pos(pasos[0])}; }`];
+  for (let k = 1; k < MUESTRAS; k++) {
+    const g = k / MUESTRAS;
+    cuadros.push(`${(INICIO + (FIN - INICIO) * g).toFixed(2)}% { transform: ${pos(enDistancia(avance(g) * total))}; }`);
+  }
+  cuadros.push(`${FIN}%, 100% { transform: ${pos(pasos[pasos.length - 1])}; }`);
+  return `@keyframes recorrido-${id} { ${cuadros.join(' ')} }`;
+}
+const cssRecorridos = recorridos.map((r) => keyframesRecorrido(r.id, r.pasos as P[])).join('\n');
+
+const etapas = ['Tres especialidades', 'Se acercan', 'Se conectan', 'Se unen', 'Un solo color', 'Un solo nombre'];
+---
+<Fragment set:html={`<style>${cssRecorridos}</style>`} />
+<div class="tres-a-uno" data-tres-a-uno>
+  <div class="escena">
+  <div class="escena-deriva">
+  <div class="disco"></div>
+
+  {
+    recorridos.map((r, i) => {
+      const esp = especialidades.find((e) => e.id === r.id)!;
+      const [x0, y0] = r.pasos[0];
+      const vars = [
+        `--x0:${x0}`, `--y0:${y0}`, `animation-name:recorrido-${r.id}`,
+        `--gota:${gotas[i]}`, `--giro:${giros[i]}`, `--color:var(--b-${r.id})`,
+      ].join(';');
+      return (
+        <div class="bola" style={vars}>
+          <i />
+          <span class="rotulo-bola">{esp.nombre}</span>
+        </div>
+      );
+    })
+  }
+
+  <div class="y-animada">
+    <div class="y-giro"><div class="y-respira"><Logo ruta="b/isotipo" alto={410} /></div></div>
+  </div>
+  <div class="logo-final"><Logo ruta="b/logo" version="negativo" ancho={760} /></div>
+  <p class="descriptor">Sociedad de Neurología, Psiquiatría y Neurocirugía de Chile</p>
+  </div>
+  </div>
+
+  <p class="titulo-animacion">De tres a uno</p>
+  <ol class="etapas">
+    {etapas.map((e) => <li>{e}</li>)}
+  </ol>
+  <button class="repetir" type="button" data-repetir>Repetir</button>
+</div>
+
+<script>
+  // Reproduce la animación cada vez que la lámina entra en pantalla.
+  // Vuelve todas las animaciones al segundo 0 y las reproduce.
+  function reproducir(el: HTMLElement) {
+    el.classList.add('en-marcha');
+    for (const a of el.getAnimations({ subtree: true })) {
+      a.currentTime = 0;
+      a.play();
+    }
+  }
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      for (const e of entradas) {
+        const el = e.target as HTMLElement;
+        if (e.isIntersecting && !el.dataset.visto) {
+          el.dataset.visto = '1';
+          reproducir(el);
+        } else if (!e.isIntersecting) {
+          delete el.dataset.visto;
+        }
+      }
+    },
+    { threshold: 0.6 },
+  );
+  // ?t=3.6 congela la animación en ese segundo (para revisar o exportar un cuadro).
+  const congelar = new URLSearchParams(location.search).get('t');
+  document.querySelectorAll<HTMLElement>('[data-tres-a-uno]').forEach((el) => {
+    if (congelar !== null) {
+      el.style.setProperty('--retraso', `-${parseFloat(congelar)}s`);
+      el.classList.add('congelada');
+      return;
+    }
+    observador.observe(el);
+    el.querySelector('[data-repetir]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      (e.currentTarget as HTMLElement).blur();
+      reproducir(el);
+    });
+  });
+</script>
+
+<style>
+  /* Toda la línea de tiempo dura 7,5 s (los % de abajo son sobre eso). */
+  .tres-a-uno {
+    --t: 7.5s;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--b-fondo);
+    color: var(--b-indigo);
+  }
+  .tres-a-uno * {
+    animation-duration: var(--t);
+    animation-fill-mode: both;
+    animation-play-state: paused;
+  }
+  .tres-a-uno.en-marcha * {
+    animation-play-state: running;
+  }
+
+  /* El disco índigo nace en el centro de la Y y cubre toda la lámina. */
+  .disco {
+    position: absolute;
+    left: calc(var(--u) * -280);
+    top: calc(var(--u) * -602);
+    width: calc(var(--u) * 2000);
+    height: calc(var(--u) * 2000);
+    border-radius: 50%;
+    background: var(--b-indigo);
+    transform: scale(0);
+    will-change: transform;
+    animation-name: disco;
+  }
+  @keyframes disco {
+    0%, 45.5% { transform: scale(0); animation-timing-function: cubic-bezier(0.55, 0, 0.2, 1); }
+    57%, 100% { transform: scale(1); }
+  }
+
+  /* Las tres especialidades. */
+  .bola {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(var(--u) * 135);
+    height: calc(var(--u) * 135);
+    margin: calc(var(--u) * -67.5);
+    transform: translate(calc(var(--u) * var(--x0)), calc(var(--u) * var(--y0)));
+    animation-timing-function: linear;
+    will-change: transform;
+  }
+  .bola i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color);
+    animation-name: gota;
+  }
+  @keyframes gota {
+    0%, 43.5% { border-radius: 50%; transform: rotate(var(--giro)); background: var(--color); opacity: 1; animation-timing-function: ease-in-out; }
+    46.3% { border-radius: var(--gota); transform: rotate(var(--giro)) scale(0.94); background: var(--color); opacity: 1; animation-timing-function: ease-in-out; }
+    47.5% { border-radius: var(--gota); transform: rotate(var(--giro)) scale(0.92); background: var(--b-amarillo); opacity: 1; animation-timing-function: ease-in-out; }
+    50% { border-radius: 50%; transform: rotate(var(--giro)) scale(0.95); background: var(--b-amarillo); opacity: 1; animation-timing-function: ease-in; }
+    51.5%, 100% { border-radius: 50%; transform: rotate(var(--giro)) scale(0.95); background: var(--b-amarillo); opacity: 0; }
+  }
+  .rotulo-bola {
+    position: absolute;
+    top: calc(var(--u) * 150);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: calc(var(--u) * 20);
+    font-weight: 500;
+    animation-name: rotulos;
+  }
+  @keyframes rotulos {
+    0%, 20% { opacity: 1; transform: translateX(-50%); animation-timing-function: ease-in; }
+    26%, 100% { opacity: 0; transform: translate(-50%, calc(var(--u) * 8)); }
+  }
+
+  /* La Y aparece, se queda y viaja a su lugar dentro del nombre. */
+  .y-animada {
+    position: absolute;
+    left: calc(var(--u) * 496.6);
+    top: calc(var(--u) * 193);
+    line-height: 0;
+    transform-origin: center;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation-name: y-animada;
+  }
+  @keyframes y-animada {
+    0%, 47.2% { opacity: 0; transform: translate(0, 0) scale(0.55); animation-timing-function: linear; }
+    47.9% { opacity: 1; transform: translate(0, 0) scale(0.6); animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1); }
+    51.5% { opacity: 1; transform: translate(0, 0) scale(1); animation-timing-function: linear; }
+    68% { opacity: 1; transform: translate(0, 0) scale(1.05); animation-timing-function: cubic-bezier(0.4, 0.1, 0.2, 1); }
+    79%, 100% { opacity: 1; transform: translate(calc(var(--u) * 230.3), calc(var(--u) * -25.5)) scale(0.2427); }
+  }
+  /* La Y gira mientras viaja y se arma la palabra: nace alineada con los tres puntos,
+     empieza a girar lento y da una vuelta completa al entrar en el nombre. */
+  .y-giro,
+  .y-respira {
+    line-height: 0;
+    transform-origin: center;
+  }
+  .y-giro {
+    will-change: transform;
+    animation-name: y-giro;
+  }
+  @keyframes y-giro {
+    0%, 49% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+    52% { transform: rotate(2deg); animation-timing-function: linear; }
+    68% { transform: rotate(16deg); animation-timing-function: cubic-bezier(0.3, 0.15, 0.25, 1); }
+    90%, 100% { transform: rotate(360deg); }
+  }
+  /* Ya formado el nombre, la Y sigue respirando y la escena sigue moviéndose. */
+  .tres-a-uno .y-respira {
+    animation: respirar 4s ease-in-out var(--t) infinite both;
+  }
+  @keyframes respirar {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(7deg) scale(1.04); }
+    75% { transform: rotate(-7deg) scale(0.98); }
+  }
+
+  /* Cámara: un acercamiento lento y continuo durante toda la animación, y después una
+     deriva suave sin fin, para que nunca quede quieta. */
+  .escena,
+  .escena-deriva {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 47%;
+    will-change: transform;
+  }
+  .escena {
+    animation-name: camara;
+    animation-timing-function: linear;
+  }
+  @keyframes camara {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+  .tres-a-uno .escena-deriva {
+    animation: deriva 6s ease-in-out var(--t) infinite alternate both;
+  }
+  @keyframes deriva {
+    from { transform: scale(1) translateY(0); }
+    to { transform: scale(1.03) translateY(calc(var(--u) * -6)); }
+  }
+
+  /* El nombre se completa de derecha a izquierda. */
+  .logo-final {
+    position: absolute;
+    left: calc(var(--u) * 340);
+    top: calc(var(--u) * 322.2);
+    line-height: 0;
+    -webkit-mask-image: linear-gradient(to left, #000 42%, transparent 58%);
+    mask-image: linear-gradient(to left, #000 42%, transparent 58%);
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    opacity: 0;
+    /* La Y del logo la pone .y-animada, que se queda en su lugar y sigue moviéndose. */
+    --logo-acento: transparent;
+    animation-name: logo-final;
+  }
+  @keyframes logo-final {
+    0%, 77.5% { -webkit-mask-position: 0% 0; mask-position: 0% 0; opacity: 0.4; animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+    88% { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 0.9; }
+    90%, 100% { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 1; }
+  }
+  .descriptor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--u) * 448);
+    text-align: center;
+    color: #fff;
+    font-size: calc(var(--u) * 20);
+    opacity: 0;
+    animation-name: aparecer-final;
+  }
+  @keyframes aparecer-final {
+    0%, 88% { opacity: 0; transform: translateY(calc(var(--u) * 8)); animation-timing-function: ease-out; }
+    95%, 100% { opacity: 1; transform: none; }
+  }
+
+  /* Título, etapas y botón. Pasan a blanco cuando el disco cubre la lámina. */
+  .titulo-animacion,
+  .etapas,
+  .repetir {
+    animation-name: tinta-clara;
+  }
+  @keyframes tinta-clara {
+    0%, 51.5% { color: var(--b-indigo); }
+    53%, 100% { color: #fff; }
+  }
+  .titulo-animacion {
+    position: absolute;
+    left: calc(var(--u) * 72);
+    top: calc(var(--u) * 64);
+    font-size: calc(var(--u) * 40);
+    font-weight: 600;
+  }
+  .etapas {
+    position: absolute;
+    left: calc(var(--u) * 72);
+    bottom: calc(var(--u) * 56);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: calc(var(--u) * 20);
+  }
+  .etapas li {
+    position: absolute;
+    bottom: 0;
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .etapas li:nth-child(1) { animation-name: etapa-1; opacity: 1; }
+  .etapas li:nth-child(2) { animation-name: etapa-2; }
+  .etapas li:nth-child(3) { animation-name: etapa-3; }
+  .etapas li:nth-child(4) { animation-name: etapa-4; }
+  .etapas li:nth-child(5) { animation-name: etapa-5; }
+  .etapas li:nth-child(6) { animation-name: etapa-6; }
+  @keyframes etapa-1 { 0%, 25% { opacity: 1; } 26.5%, 100% { opacity: 0; } }
+  @keyframes etapa-2 { 0%, 26% { opacity: 0; } 27.5%, 44% { opacity: 1; } 45%, 100% { opacity: 0; } }
+  @keyframes etapa-3 { 0%, 44.5% { opacity: 0; } 45.5%, 47% { opacity: 1; } 48%, 100% { opacity: 0; } }
+  @keyframes etapa-4 { 0%, 47.5% { opacity: 0; } 48.5%, 56.5% { opacity: 1; } 57.5%, 100% { opacity: 0; } }
+  @keyframes etapa-5 { 0%, 57% { opacity: 0; } 58%, 67.5% { opacity: 1; } 68.5%, 100% { opacity: 0; } }
+  @keyframes etapa-6 { 0%, 68% { opacity: 0; } 69.5%, 100% { opacity: 1; } }
+  .repetir {
+    position: absolute;
+    right: calc(var(--u) * 72);
+    top: calc(var(--u) * 66);
+    font: inherit;
+    font-size: calc(var(--u) * 15);
+    font-weight: 600;
+    padding: calc(var(--u) * 8) calc(var(--u) * 20);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  .repetir:hover {
+    opacity: 1;
+  }
+
+  .tres-a-uno.congelada * {
+    animation-delay: var(--retraso) !important;
+    animation-play-state: paused !important;
+  }
+
+  /* Al imprimir o exportar a PDF: cuadro final. */
+  @media print {
+    .tres-a-uno * {
+      animation-delay: calc(var(--t) * -1) !important;
+      animation-play-state: paused !important;
+    }
+    .repetir {
+      display: none;
+    }
+  }
+</style>

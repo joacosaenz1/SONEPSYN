@@ -1,0 +1,50 @@
+---
+// Bloques de color leídos desde tokens.json.
+//   <Paleta camino="b" grupo="especialidad" columnas={3} alto={120} />
+import { colores, textoSobre, type Camino } from '../marca/marca';
+import { u } from '../presentacion/u';
+
+interface Props {
+  camino: Camino;
+  grupo?: string;
+  columnas?: number;
+  alto?: number;
+  /** Muestra el uso (nombre) arriba y el hex abajo, como en el PDF. */
+  tinta?: string;
+  style?: string;
+}
+
+const { camino, grupo, columnas, alto = 150, tinta, style = '' } = Astro.props;
+const lista = colores(camino, grupo);
+const oscuro = camino === 'a' ? '#17455a' : camino === 'actual' ? '#181e21' : '#1e2460';
+---
+<div class="paleta" style={`grid-template-columns:repeat(${columnas ?? lista.length}, 1fr);${style}`}>
+  {
+    lista.map((c) => (
+      <div class="color" style={`height:${u(alto)};background:var(--${camino}-${c.id});color:${tinta ?? textoSobre(c.hex, oscuro)}`}>
+        <span class="nombre">{c.nombre}</span>
+        <span class="hex">{c.hex.toUpperCase()}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .paleta {
+    display: grid;
+  }
+  .color {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(var(--u) * 14);
+  }
+  .nombre {
+    font-size: calc(var(--u) * 17);
+    font-weight: 600;
+  }
+  .hex {
+    font-size: calc(var(--u) * 13);
+    opacity: 0.85;
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+// Inserta un diagrama o una forma de src/marca como SVG en línea.
+import { svg } from '../marca/marca';
+
+interface Props {
+  ruta: string;
+  class?: string;
+  style?: string;
+}
+const { ruta, class: clase, style } = Astro.props;
+---
+<span class:list={['svg', clase]} style={style} set:html={svg(ruta)} />
+
+<style>
+  .svg {
+    display: block;
+    line-height: 0;
+  }
+  .svg :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+</style>

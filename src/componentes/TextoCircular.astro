@@ -1,0 +1,29 @@
+---
+// Texto sobre un arco de círculo, como en las piezas por especialidad.
+//   <TextoCircular texto="NEUROLOGÍA" radio={150} desde={180} hasta={360} />
+interface Props {
+  texto: string;
+  radio: number;
+  /** Ángulos en grados, 0 = derecha, 90 = abajo. */
+  desde: number;
+  hasta: number;
+  tamano?: number;
+  espaciado?: number;
+  class?: string;
+  style?: string;
+}
+const { texto, radio, desde, hasta, tamano = 40, espaciado = 0.18, class: clase, style } = Astro.props;
+const r = radio;
+const m = r + tamano;
+const punto = (a: number) => [m + r * Math.cos((a * Math.PI) / 180), m + r * Math.sin((a * Math.PI) / 180)];
+const [x1, y1] = punto(desde);
+const [x2, y2] = punto(hasta);
+const grande = Math.abs(hasta - desde) > 180 ? 1 : 0;
+const id = `arco-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={clase} style={style} viewBox={`0 0 ${m * 2} ${m * 2}`} aria-label={texto}>
+  <path id={id} d={`M${x1} ${y1} A${r} ${r} 0 ${grande} 1 ${x2} ${y2}`} fill="none" />
+  <text font-size={tamano} font-weight="500" letter-spacing={`${espaciado}em`} fill="currentColor">
+    <textPath href={`#${id}`} startOffset="50%" text-anchor="middle">{texto}</textPath>
+  </text>
+</svg>
