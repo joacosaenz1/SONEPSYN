@@ -11,7 +11,7 @@
 import Lamina from '../componentes/Lamina.astro';
 import Logo from '../componentes/Logo.astro';
 import opciones from '../marca/logos/a/opciones/opciones.json';
-import { listaSVG } from '../marca/marca';
+import { listaSVG, paletasLogoA, estiloPaleta } from '../marca/marca';
 import { u } from './u';
 
 const tinta = 'var(--a-logo-indigo)';
@@ -39,8 +39,8 @@ const mosaico = alternativas.slice(0, 9);
 <Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff" id="camino-a">
   <div class="abs" style={`left:${u(72)};bottom:${u(72)};width:${u(560)}`}>
     <p class="titulo-xl" style="color:var(--a-logo-amarillo)">A</p>
-    <p class="titulo-l" style={`margin-top:${u(16)}`}>Darle la vuelta<br />al logo actual</p>
-    <p class="texto-l suave" style={`margin-top:${u(20)}`}>Exploramos muchas alternativas a partir del cerebro, el triángulo y la Y amarilla.</p>
+    <p class="titulo-l" style={`margin-top:${u(16)}`}>Probamos muchas<br />alternativas</p>
+    <p class="texto-l suave" style={`margin-top:${u(20)}`}>Todas parten de lo que ya se reconoce: el cerebro, el triángulo y la Y amarilla.</p>
   </div>
   <div class="mosaico abs" style={`right:${u(72)};top:${u(110)}`}>
     {
@@ -53,24 +53,7 @@ const mosaico = alternativas.slice(0, 9);
   </div>
 </Lamina>
 
-<Lamina camino="a" fondo="#fff" tinta={tinta} sangre id="a-principal">
-  <p class="etiqueta suave abs" style={`left:${u(72)};top:${u(64)}`}>Camino A · Logo principal</p>
-  <div class="abs centro" style={`left:0;top:0;width:${u(960)};height:100%`}>
-    <Logo ruta="a/principal" ancho={600} />
-  </div>
-  <div class="abs centro" style={`left:${u(960)};top:0;width:${u(480)};height:${u(405)};background:var(--a-logo-indigo)`}>
-    <Logo ruta="a/principal" version="negativo" ancho={300} />
-  </div>
-  <div class="abs centro" style={`left:${u(960)};top:${u(405)};width:${u(480)};height:${u(405)};background:var(--b-fondo)`}>
-    <div class="fila" style={`align-items:center;gap:${u(36)}`}>
-      <Logo ruta="a/principal-isotipo" alto={120} />
-      <Logo ruta="a/principal-isotipo" alto={60} />
-      <Logo ruta="a/principal-isotipo" alto={28} />
-    </div>
-  </div>
-</Lamina>
-
-<Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Probamos muchas alternativas" id="opciones-a">
+<Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Todas las alternativas" id="opciones-a">
   <div class="grilla" style={`grid-template-columns:repeat(${columnas},1fr);gap:${u(14)};margin-top:${u(-16)}`}>
     {
       alternativas.map((alt, i) => (
@@ -87,9 +70,51 @@ const mosaico = alternativas.slice(0, 9);
   </div>
 </Lamina>
 
+<Lamina camino="a" fondo="#fff" tinta={tinta} id="a-elegida">
+  <p class="etiqueta suave">Camino A</p>
+  <h2 class="titulo" style={`margin-top:${u(8)}`}>Nos inclinamos por esta</h2>
+  <div class="abs centro" style={`left:0;top:${u(150)};width:100%;height:${u(600)}`}>
+    <Logo ruta="a/principal" ancho={620} style={estiloPaleta('petroleo')} />
+  </div>
+</Lamina>
+
+<Lamina camino="a" fondo="var(--b-fondo)" tinta={tinta} titulo="Probamos distintas paletas" id="a-paletas">
+  <div class="grilla" style={`grid-template-columns:repeat(3,1fr);gap:${u(16)};margin-top:${u(-16)}`}>
+    {
+      paletasLogoA.map((p) => (
+        <div class:list={['paleta-logo', { elegida: p.elegida }]}>
+          <div class="centro" style={`height:${u(196)}`}>
+            <Logo ruta="a/principal" ancho={250} style={estiloPaleta(p.id)} />
+          </div>
+          <p class="etiqueta">{p.nombre}</p>
+          <p class="nota suave">{p.nota}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="texto" style={`margin-top:${u(18)}`}>Nos inclinamos por la más moderna: índigo y violeta.</p>
+</Lamina>
+
+<Lamina camino="a" fondo="#fff" tinta={tinta} sangre id="a-final">
+  <p class="etiqueta suave abs" style={`left:${u(72)};top:${u(64)}`}>Camino A · Versión final</p>
+  <div class="abs centro" style={`left:0;top:0;width:${u(960)};height:100%`}>
+    <Logo ruta="a/principal" ancho={600} />
+  </div>
+  <div class="abs centro" style={`left:${u(960)};top:0;width:${u(480)};height:${u(405)};background:var(--a-logo-indigo)`}>
+    <Logo ruta="a/principal" version="negativo" ancho={300} />
+  </div>
+  <div class="abs centro" style={`left:${u(960)};top:${u(405)};width:${u(480)};height:${u(405)};background:var(--b-fondo)`}>
+    <div class="fila" style={`align-items:center;gap:${u(36)}`}>
+      <Logo ruta="a/principal-isotipo" alto={120} />
+      <Logo ruta="a/principal-isotipo" alto={60} />
+      <Logo ruta="a/principal-isotipo" alto={28} />
+    </div>
+  </div>
+</Lamina>
+
 <Lamina camino="a" fondo="var(--a-logo-indigo)" tinta="#fff">
   <div class="abs" style={`left:${u(120)};top:${u(300)}`}>
-    <p class="titulo-l">Todas funcionaban.</p>
+    <p class="titulo-l">Algunas funcionaban.</p>
     <p class="titulo-l" style="color:var(--a-logo-amarillo)">Pero ninguna nos convencía.</p>
   </div>
   <div class="fila abs" style={`left:${u(120)};bottom:${u(90)};gap:${u(40)};opacity:.35`}>
@@ -103,6 +128,14 @@ const mosaico = alternativas.slice(0, 9);
     grid-template-columns: repeat(3, calc(var(--u) * 200));
     grid-auto-rows: calc(var(--u) * 190);
     gap: calc(var(--u) * 6);
+  }
+  .paleta-logo {
+    background: #fff;
+    padding: calc(var(--u) * 14) calc(var(--u) * 18) calc(var(--u) * 16);
+    border: calc(var(--u) * 3) solid transparent;
+  }
+  .paleta-logo.elegida {
+    border-color: var(--a-logo-amarillo);
   }
   .opcion {
     background: #fff;

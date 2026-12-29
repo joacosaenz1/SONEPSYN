@@ -85,3 +85,23 @@ export function textoSobre(hex: string, oscuro = '#1e2460') {
   const l = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   return l > 0.35 ? oscuro : '#ffffff';
 }
+
+export interface PaletaLogo {
+  id: string;
+  nombre: string;
+  nota?: string;
+  elegida?: boolean;
+  roles: Record<string, string>;
+}
+
+/** Paletas para el logo principal del camino A (tokens.json → a.paletasLogo). */
+export const paletasLogoA = (tokens.a as { paletasLogo: PaletaLogo[] }).paletasLogo;
+
+/** Estilo que recolorea un logo con una paleta: --logo-<rol>: var(--<token>). */
+export function estiloPaleta(id: string) {
+  const p = paletasLogoA.find((x) => x.id === id);
+  if (!p) throw new Error(`No existe la paleta de logo «${id}».`);
+  return Object.entries(p.roles)
+    .map(([rol, token]) => `--logo-${rol}:${token.startsWith('#') ? token : `var(--${token})`}`)
+    .join(';');
+}
