@@ -50,8 +50,6 @@ const grupos: { nombre: string; esp: Esp[] }[] = [
   { nombre: 'Ética', esp: ['neurologia', 'psiquiatria', 'neurocirugia'] },
 ];
 const colorGrupo = (esp: Esp[]) => (esp.length === 1 ? `var(--b-${esp[0]})` : 'var(--b-amarillo)');
-// Sobre el violeta de Neurología la Y va en blanco; sobre los demás, en índigo.
-const tintaGrupo = (esp: Esp[]) => (esp.length === 1 && esp[0] === 'neurologia' ? '#fff' : 'var(--b-indigo)');
 
 const noticias: { fecha: string; titulo: string; color: string; giro: number }[] = [
   { fecha: '29 de diciembre de 2026', titulo: 'GDT de Salud Mental de la Mujer celebra reconocimiento como mejor Grupo de Trabajo 2026', color: 'var(--b-psiquiatria)', giro: -20 },
@@ -192,12 +190,12 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
           <ul class="leyenda-grupos">
             {especialidades.map((e) => (
               <li>
-                <span class="circulo-gdt" style={`background:var(--b-${e.id})`} />
+                <Logo ruta="b/isotipo" alto={16} style={`--logo-acento:var(--b-${e.id})`} />
                 {e.nombre}
               </li>
             ))}
             <li>
-              <span class="circulo-gdt" style="background:var(--b-amarillo)" />
+              <Logo ruta="b/isotipo" alto={16} style="--logo-acento:var(--b-amarillo)" />
               Más de una especialidad
             </li>
           </ul>
@@ -205,9 +203,7 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
             {grupos.map((g) => (
               <li>
                 <a href="#" title={g.esp.map(nombre).join(', ')}>
-                  <span class="circulo-gdt" style={`background:${colorGrupo(g.esp)}`}>
-                    <Logo ruta="b/isotipo" alto={12} style={`--logo-acento:${tintaGrupo(g.esp)}`} />
-                  </span>
+                  <Logo ruta="b/isotipo" alto={20} style={`--logo-acento:${colorGrupo(g.esp)}`} />
                   {g.nombre}
                 </a>
               </li>
@@ -645,23 +641,11 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     align-items: center;
     gap: 8px;
   }
-  .leyenda-grupos .circulo-gdt {
-    width: 14px;
-    height: 14px;
-  }
-  .circulo-gdt {
-    display: inline-grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    flex: none;
-  }
   .chips a {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 18px 8px 8px;
+    padding: 10px 18px 10px 14px;
     border-radius: 999px;
     background: var(--b-fondo);
     color: var(--b-indigo);
