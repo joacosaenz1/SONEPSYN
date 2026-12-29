@@ -1,0 +1,106 @@
+---
+// Botella metálica con la marca: isotipo en el hombro, logo en vertical y un patrón
+// de isotipos de línea en la parte de abajo. Dibujada en SVG, con sombreado
+// cilíndrico y base de acero.
+//
+//   <Botella color="var(--b-indigo)" tinta="#fff" style="height: 400px" />
+import { svg } from '../../marca/marca';
+
+interface Props {
+  color: string;
+  /** Color del logo y del patrón. */
+  tinta: string;
+  /** Color de la Y del isotipo y del logo. */
+  acento?: string;
+  class?: string;
+  style?: string;
+}
+const { color, tinta, acento = tinta, class: clase, style } = Astro.props;
+const id = Math.random().toString(36).slice(2, 8);
+
+// Separa viewBox y contenido de un SVG de marca para anidarlo.
+const partes = (ruta: string) => {
+  const s = svg(ruta);
+  const viewBox = s.match(/viewBox="([^"]+)"/)![1];
+  const d = [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+  return { viewBox, d };
+};
+const iso = partes('logos/b/isotipo');
+const logo = partes('logos/b/logo');
+
+// Patrón: isotipos de línea en una grilla desfasada, con giros variados.
+const patron: { x: number; y: number; giro: number }[] = [];
+const giros = [0, 40, -25, 70, 15, -50];
+for (let fila = 0; fila < 6; fila++) {
+  for (let col = 0; col < 5; col++) {
+    patron.push({ x: 18 + col * 38 + (fila % 2) * 19, y: 368 + fila * 36, giro: giros[(fila * 5 + col) % giros.length] });
+  }
+}
+const cuerpo = 'M55 112 L145 112 C145 150 175 168 175 208 L175 562 L25 562 L25 208 C25 168 55 150 55 112 Z';
+---
+<svg class={clase} style={style} viewBox="0 0 200 620" aria-label="Botella SONEPSYN" role="img">
+  <defs>
+    <linearGradient id={`cilindro-${id}`} x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0.32" />
+      <stop offset="0.18" stop-color="#000" stop-opacity="0.05" />
+      <stop offset="0.32" stop-color="#fff" stop-opacity="0.28" />
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.04" />
+      <stop offset="0.8" stop-color="#000" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#000" stop-opacity="0.38" />
+    </linearGradient>
+    <linearGradient id={`acero-${id}`} x1="0" x2="1">
+      <stop offset="0" stop-color="#6c7480" />
+      <stop offset="0.3" stop-color="#d9dee5" />
+      <stop offset="0.5" stop-color="#9aa3ae" />
+      <stop offset="0.85" stop-color="#7b838e" />
+      <stop offset="1" stop-color="#5b626c" />
+    </linearGradient>
+    <clipPath id={`cuerpo-${id}`}><path d={cuerpo} /></clipPath>
+    <clipPath id={`banda-${id}`}><rect x="0" y="350" width="200" height="212" /></clipPath>
+  </defs>
+
+  <!-- Tapa con asa -->
+  <path
+    fill-rule="evenodd"
+    style={`fill:${color}`}
+    d="M60 6 Q100 -4 140 6 Q150 9 150 22 L150 118 L50 118 L50 22 Q50 9 60 6 Z M78 30 Q100 22 122 30 Q130 34 128 46 Q126 60 100 62 Q74 60 72 46 Q70 34 78 30 Z"
+  />
+  <rect x="50" y="96" width="100" height="22" fill="#000" opacity="0.18" />
+
+  <!-- Cuerpo -->
+  <path d={cuerpo} style={`fill:${color}`} />
+  <g clip-path={`url(#cuerpo-${id})`}>
+    <g clip-path={`url(#banda-${id})`} opacity="0.75">
+      {
+        patron.map((p) => (
+          <svg x={p.x - 13} y={p.y - 12} width="26" height="24" viewBox={iso.viewBox} overflow="visible">
+            <g transform={`rotate(${p.giro} ${iso.viewBox.split(' ').map(Number)[0] + Number(iso.viewBox.split(' ')[2]) / 2} ${iso.viewBox.split(' ').map(Number)[1] + Number(iso.viewBox.split(' ')[3]) / 2})`}>
+              {iso.d.map((d) => <path d={d} style={`fill:none;stroke:${tinta};stroke-width:7`} />)}
+            </g>
+          </svg>
+        ))
+      }
+    </g>
+    <line x1="0" y1="350" x2="200" y2="350" style={`stroke:${tinta};stroke-width:1.5`} opacity="0.5" />
+
+    <!-- Isotipo en el hombro -->
+    <svg x="86" y="168" width="28" height="26" viewBox={iso.viewBox}>
+      {iso.d.map((d) => <path d={d} style={`fill:${acento}`} />)}
+    </svg>
+
+    <!-- Logo en vertical -->
+    <g transform="translate(108 330) rotate(-90)">
+      <svg x="0" y="-12" width="120" height="16" viewBox={logo.viewBox}>
+        <path d={logo.d[0]} style={`fill:${tinta}`} />
+        <path d={logo.d[1]} style={`fill:${acento}`} />
+      </svg>
+    </g>
+
+    <!-- Volumen -->
+    <rect x="0" y="100" width="200" height="470" fill={`url(#cilindro-${id})`} />
+  </g>
+
+  <!-- Base de acero -->
+  <path d="M25 556 L175 556 L175 598 Q175 616 157 616 L43 616 Q25 616 25 598 Z" fill={`url(#acero-${id})`} />
+  <rect x="25" y="556" width="150" height="4" fill="#000" opacity="0.25" />
+</svg>
