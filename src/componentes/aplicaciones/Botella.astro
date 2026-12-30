@@ -23,7 +23,8 @@ const partes = (ruta: string) => {
   const s = svg(ruta);
   const viewBox = s.match(/viewBox="([^"]+)"/)![1];
   const d = [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
-  return { viewBox, d };
+  const acento = [...s.matchAll(/<path[^>]*style="([^"]*)"/g)].map((m) => m[1].includes('logo-acento'));
+  return { viewBox, d, acento };
 };
 const iso = partes('logos/b/isotipo');
 const logo = partes('logos/b/logo');
@@ -91,8 +92,7 @@ const cuerpo = 'M55 112 L145 112 C145 150 175 168 175 208 L175 562 L25 562 L25 2
     <!-- Logo en vertical -->
     <g transform="translate(108 330) rotate(-90)">
       <svg x="0" y="-12" width="120" height="16" viewBox={logo.viewBox}>
-        <path d={logo.d[0]} style={`fill:${tinta}`} />
-        <path d={logo.d[1]} style={`fill:${acento}`} />
+        {logo.d.map((d, i) => <path d={d} style={`fill:${logo.acento[i] ? acento : tinta}`} />)}
       </svg>
     </g>
 

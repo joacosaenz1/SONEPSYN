@@ -17,11 +17,11 @@ interface Props {
 const { class: clase, style = '', vuelta = 24 } = Astro.props;
 
 // Posiciones en una caja de 100 × 100. Al final, cada punto queda en el extremo de un
-// brazo de la Y (alto 60, centrada).
+// brazo de la Y (alto 60, centrada; medidas de la Y nueva).
 const recorridos: { id: keyof typeof gotas; pasos: Punto[] }[] = [
-  { id: 'neurologia', pasos: [[12, 50], [17, 37], [23.5, 28.8], [25.62, 28.68]] },
-  { id: 'psiquiatria', pasos: [[50, 50], [50, 53], [50, 65.2], [50, 71.32]] },
-  { id: 'neurocirugia', pasos: [[88, 50], [84, 59], [76.5, 34.8], [74.39, 28.68]] },
+  { id: 'neurologia', pasos: [[12, 50], [17, 37], [24, 31], [25.83, 31.22]] },
+  { id: 'psiquiatria', pasos: [[50, 50], [50, 53], [50, 64], [49.94, 68.72]] },
+  { id: 'neurocirugia', pasos: [[88, 50], [84, 59], [76, 36], [74.05, 31.22]] },
 ];
 const css = recorridos.map((r) => keyframesRecorrido(`iso-${r.id}`, r.pasos, { inicio: 0, fin: 55, unidad: '--k' })).join('\n');
 ---
@@ -82,9 +82,9 @@ const css = recorridos.map((r) => keyframesRecorrido(`iso-${r.id}`, r.pasos, { i
     position: absolute;
     left: 0;
     top: 0;
-    width: calc(var(--k) * 17.35);
-    height: calc(var(--k) * 17.35);
-    margin: calc(var(--k) * -8.675);
+    width: calc(var(--k) * 22);
+    height: calc(var(--k) * 22);
+    margin: calc(var(--k) * -11);
     transform: translate(calc(var(--k) * var(--x0)), calc(var(--k) * var(--y0)));
     animation-timing-function: linear;
     will-change: transform;
@@ -105,7 +105,7 @@ const css = recorridos.map((r) => keyframesRecorrido(`iso-${r.id}`, r.pasos, { i
   }
   .y {
     position: absolute;
-    left: calc(var(--k) * 16.94);
+    left: calc(var(--k) * 14.61);
     top: calc(var(--k) * 20);
     line-height: 0;
     opacity: 0;
