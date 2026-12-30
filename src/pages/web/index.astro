@@ -92,7 +92,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
 
       <!-- Especialidades -->
       <section id="especialidades" class="seccion contenedor">
-        <p class="antetitulo">Una sociedad, tres especialidades</p>
         <h2>Cada especialidad, su color</h2>
         <div class="rejilla-3">
           {
@@ -121,7 +120,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
         <div class="contenedor">
           <div class="titulo-con-enlace">
             <div>
-              <p class="antetitulo">Formación continua</p>
               <h2>Próximas actividades</h2>
             </div>
             <a href="#" class="enlace-subrayado">Ver todas</a>
@@ -162,7 +160,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
             />
           </div>
           <div>
-            <p class="antetitulo claro">Nuevo número</p>
             <h2>Revista Chilena de Neuro-Psiquiatría</h2>
             <p class="detalle-revista">Año 80 · Volumen 64 · N.º 3 · Julio a septiembre de 2026</p>
             <p class="texto-revista">
@@ -180,7 +177,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
       <!-- Grupos de trabajo -->
       <section id="grupos" class="seccion contenedor rejilla-grupos">
         <div>
-          <p class="antetitulo">Grupos de trabajo</p>
           <h2>Súmate a un grupo</h2>
           <p class="texto-grande">
             Especialistas que se reúnen en torno a un tema para investigar, formar y compartir experiencia.
@@ -217,7 +213,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
       <section id="socios" class="socios">
         <div class="contenedor rejilla-socios">
           <div>
-            <p class="antetitulo">Socios</p>
             <h2>Hacerse socio</h2>
             <p class="texto-grande">Una sociedad, tres especialidades. Accede a cursos con arancel preferente, a la revista y a los grupos de trabajo.</p>
             <div class="botones">
@@ -248,7 +243,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
       <section id="noticias" class="seccion contenedor">
         <div class="titulo-con-enlace">
           <div>
-            <p class="antetitulo">SONEPSYN en acción</p>
             <h2>Noticias</h2>
           </div>
           <a href="#" class="enlace-subrayado">Ver todas</a>
@@ -272,7 +266,7 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
       <section id="sociedad" class="seccion fondo-suave">
         <div class="contenedor rejilla-accesos">
           <div>
-            <p class="antetitulo">Acceso rápido</p>
+            <h2 style="margin-bottom:18px">Acceso rápido</h2>
             <ul class="accesos">
               {
                 accesos.map((a) => (
@@ -287,7 +281,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
             </ul>
           </div>
           <form class="boletin" onsubmit="return false">
-            <p class="antetitulo">Boletín</p>
             <h2>Recibe nuestras novedades</h2>
             <p>Suscríbete y recibe cada mes la información de nuestras actividades.</p>
             <label class="campo">
@@ -303,7 +296,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
       <section class="banda-patron">
         <div class="contenedor rejilla-banda">
           <div>
-            <p class="antetitulo claro">Desde 1932</p>
             <h2>Más de 90 años reuniendo a tres especialidades</h2>
             <p class="texto-banda">
               Neurología, Psiquiatría y Neurocirugía, unidas por el estudio del sistema nervioso y el cuidado de las personas.
@@ -414,14 +406,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
   }
   h2 {
     font-size: clamp(34px, 4vw, 52px);
-  }
-  .antetitulo {
-    font-weight: 600;
-    color: var(--b-neurologia);
-    margin-bottom: 10px;
-  }
-  .antetitulo.claro {
-    color: var(--b-psiquiatria);
   }
   .texto-grande {
     font-size: 21px;
