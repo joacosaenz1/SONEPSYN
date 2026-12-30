@@ -95,6 +95,15 @@ def geometria(g=GROSOR, circulo=CIRCULO):
     }
 
 
+def centro_optico(geo):
+    """Altura (fracción del alto, desde arriba) del centro del círculo que pasa por los
+    centros de los tres círculos. Sirve para centrar la Y dentro de un círculo o un cuadrado."""
+    (bx, by), (lx, ly) = geo["brazos"][0]["p"], geo["brazos"][1]["p"]
+    c = (lx ** 2 + ly ** 2 - by ** 2) / (2 * (ly - by))
+    x0, y0, x1, y1 = geo["caja"]
+    return (c - y0) / (y1 - y0)
+
+
 def arco(o, r, a, b, horario):
     """Banderas de un arco SVG de a a b sobre el círculo (o, r)."""
     ang = lambda q: math.atan2(q[1] - o[1], q[0] - o[0])
@@ -213,7 +222,9 @@ def main():
     ruta.write_text(texto)
 
     # Favicon: la Y en amarillo sobre índigo.
-    col = Colocacion(geo, arriba=11, cx=32, alto=44)
+    # Centrada por el centro de sus tres círculos (centro_optico), no por su caja.
+    alto = 40
+    col = Colocacion(geo, arriba=32 - centro_optico(geo) * alto, cx=32, alto=alto)
     (RAIZ / "public/favicon.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1e2460"/>'
         f'<path fill="#fec544" d="{trazado(geo, col)}"/></svg>\n'
@@ -223,6 +234,7 @@ def main():
     # caja empezando en (0, 0).
     x0, y0, x1, y1 = geo["caja"]
     alto = y1 - y0
+    print(f"centro óptico al {centro_optico(geo):.3f} del alto: para centrar, bajar {0.5 - centro_optico(geo):.3f} del alto")
     print(f"grosor {GROSOR}, círculo {CIRCULO}: ancho/alto {(x1 - x0) / alto:.4f}, diámetro del círculo {2 * geo['radio'] / alto:.4f} del alto")
     for nombre, b in zip(("psiquiatria", "neurologia", "neurocirugia"), geo["brazos"]):
         print(f"  {nombre}: x {(b['p'][0] - x0) / alto:.4f}  y {(b['p'][1] - y0) / alto:.4f}")

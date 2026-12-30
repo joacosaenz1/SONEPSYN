@@ -12,6 +12,10 @@ import { u } from './u';
 const indigo = 'var(--b-indigo)';
 const fondo = 'var(--b-fondo)';
 const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
+// Dentro de un círculo o un cuadrado, la Y se centra por el centro de sus tres círculos
+// (no por su caja), así los tres quedan a la misma distancia del borde. Ese centro está
+// al 38,4 % del alto, así que se baja un 11,6 % del alto.
+const centroIso = 0.116;
 ---
 
 <Lamina camino="b" fondo={indigo} tinta="#fff" id="camino-b">
@@ -235,7 +239,7 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
   </div>
   <div class="abs centro" style={`left:${u(720)};top:${u(405)};width:${u(360)};height:${u(405)};background:var(--b-fondo)`}>
     <div class="centro redondo" style={`width:${u(188)};height:${u(188)};background:var(--b-indigo)`}>
-      <Logo ruta="b/isotipo" alto={96} />
+      <Logo ruta="b/isotipo" alto={96} style={`transform:translateY(${u(96 * centroIso)})`} />
     </div>
     <span class="nota rotulo">Perfil</span>
   </div>
@@ -244,7 +248,7 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
       {
         [120, 54, 28].map((t) => (
           <div class="centro" style={`width:${u(t)};height:${u(t)};border-radius:${u(t * 0.22)};background:var(--b-indigo)`}>
-            <Logo ruta="b/isotipo" alto={t * 0.55} />
+            <Logo ruta="b/isotipo" alto={t * 0.55} style={`transform:translateY(${u(t * 0.55 * centroIso)})`} />
           </div>
         ))
       }
