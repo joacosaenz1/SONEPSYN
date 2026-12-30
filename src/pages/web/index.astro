@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Encabezado from '../../componentes/web/Encabezado.astro';
 import Pie from '../../componentes/web/Pie.astro';
 import IsotipoVivo from '../../componentes/IsotipoVivo.astro';
+import PatronY from '../../componentes/PatronY.astro';
 import Logo from '../../componentes/Logo.astro';
 import Foto from '../../componentes/Foto.astro';
 import FotoCorte from '../../componentes/FotoCorte.astro';
@@ -296,6 +297,23 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
             <label class="casilla"><input type="checkbox" /> Soy profesional de la salud</label>
             <button type="submit" class="boton boton-amarillo">Suscribirme</button>
           </form>
+        </div>
+      </section>
+      <!-- Desde 1932 -->
+      <section class="banda-patron">
+        <div class="contenedor rejilla-banda">
+          <div>
+            <p class="antetitulo claro">Desde 1932</p>
+            <h2>Más de 90 años reuniendo a tres especialidades</h2>
+            <p class="texto-banda">
+              Neurología, Psiquiatría y Neurocirugía, unidas por el estudio del sistema nervioso y el cuidado de las personas.
+            </p>
+            <div class="botones">
+              <a href="#socios" class="boton boton-amarillo">Hazte socio</a>
+              <a href="#sociedad" class="enlace-subrayado claro">Conoce la Sociedad</a>
+            </div>
+          </div>
+          <PatronY columnas={5} filas={3} tamano={62} paso={112} animado class="patron-banda" />
         </div>
       </section>
     </main>
@@ -716,6 +734,26 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     line-height: 1.2;
   }
 
+  /* Banda con el patrón animado */
+  .banda-patron {
+    background: var(--b-indigo);
+    color: #fff;
+    padding: 100px 0;
+    overflow: hidden;
+  }
+  .rejilla-banda {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+  }
+  .texto-banda {
+    font-size: 20px;
+    margin-top: 18px;
+    max-width: 42ch;
+    opacity: 0.85;
+  }
+
   /* Accesos y boletín */
   .rejilla-accesos {
     display: grid;
@@ -783,6 +821,7 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     .rejilla-revista,
     .rejilla-grupos,
     .rejilla-socios,
+    .rejilla-banda,
     .rejilla-accesos {
       grid-template-columns: 1fr;
     }
