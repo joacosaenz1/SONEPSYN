@@ -14,8 +14,8 @@ const fondo = 'var(--b-fondo)';
 const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
 // Dentro de un círculo o un cuadrado, la Y se centra por el centro de sus tres círculos
 // (no por su caja), así los tres quedan a la misma distancia del borde. Ese centro está
-// al 38,4 % del alto, así que se baja un 11,6 % del alto.
-const centroIso = 0.116;
+// al 39,5 % del alto en la Y actual (SONEPSYN-130), así que se baja un 10,5 % del alto.
+const centroIso = 0.105;
 ---
 
 <Lamina camino="b" fondo={indigo} tinta="#fff" id="camino-b">
