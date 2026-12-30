@@ -4,8 +4,6 @@ import Foto from '../componentes/Foto.astro';
 import Navegador from '../componentes/Navegador.astro';
 import Paleta from '../componentes/Paleta.astro';
 import { u } from './u';
-import Logo from '../componentes/Logo.astro';
-import { estiloPaleta } from '../marca/marca';
 
 const claro = 'var(--actual-fondo)';
 const tinta = 'var(--actual-tinta)';
@@ -69,7 +67,7 @@ const hallazgos = [
   </Navegador>
 </Lamina>
 
-<Lamina camino="actual" fondo={tinta} tinta="#fff" titulo="Un logo que ya se reconoce">
+<Lamina camino="actual" fondo={tinta} tinta="#fff" titulo="Logo actual">
   <Foto ruta="contexto/logo-actual-grande" alt="Logo actual de SONEPSYN" class="abs" style={`left:${u(72)};top:${u(188)};width:${u(810)}`} />
   <div class="abs columna" style={`left:${u(952)};top:${u(225)};gap:${u(64)};width:${u(400)}`}>
     {
@@ -87,7 +85,7 @@ const hallazgos = [
   </div>
 </Lamina>
 
-<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Hoy vive en muchos lugares">
+<Lamina camino="actual" fondo={claro} tinta={tinta} titulo="Variantes actuales">
   <div class="grilla" style={`grid-template-columns:repeat(2,1fr);gap:${u(28)} ${u(28)};width:${u(1100)};margin:0 auto`}>
     {
       usos.map((uso) => (
@@ -130,21 +128,16 @@ const hallazgos = [
 </Lamina>
 
 <Lamina camino="actual" fondo={claro} tinta={tinta} sangre>
+  <!-- La letra de cada camino va en amarillo y en su tipografía, como en su portada. -->
   <a class="mitad mitad-a" href="#camino-a">
-    <span class="letra" style="color:var(--a-celeste)">A</span>
-    <div class="logo-camino"><Logo ruta="a/principal" ancho={250} style={estiloPaleta('celeste')} /></div>
-    <div>
-      <p class="titulo">Evolucionar el logo actual</p>
-      <p class="texto suave" style={`margin-top:${u(10)}`}>Se conserva lo que ya se reconoce.</p>
-    </div>
+    <span class="letra" style="color:var(--a-logo-amarillo-vivo);font-family:var(--fuente-a)">A</span>
+    <p class="titulo">Evolucionar el logo actual</p>
+    <p class="texto suave">Se conserva lo que ya se reconoce.</p>
   </a>
   <a class="mitad mitad-b" href="#camino-b">
-    <span class="letra" style="color:var(--b-amarillo)">B</span>
-    <div class="logo-camino"><Logo ruta="b/logo" version="negativo" ancho={420} /></div>
-    <div>
-      <p class="titulo">Hacer protagonista al nombre</p>
-      <p class="texto suave" style={`margin-top:${u(10)}`}>Se parte de la palabra que todos usan.</p>
-    </div>
+    <span class="letra" style="color:var(--b-amarillo);font-family:var(--fuente-b)">B</span>
+    <p class="titulo">Hacer protagonista al nombre</p>
+    <p class="texto suave">Se parte de la palabra que todos usan.</p>
   </a>
   <span class="etiqueta-caminos etiqueta">Dos caminos</span>
 </Lamina>
@@ -216,47 +209,38 @@ const hallazgos = [
     top: 0;
     width: 50%;
     height: 100%;
-    padding: calc(var(--u) * 110) calc(var(--u) * 72) calc(var(--u) * 72);
+    padding: calc(var(--u) * 72);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    color: inherit;
+    justify-content: flex-end;
+    gap: calc(var(--u) * 12);
+    color: #fff;
     text-decoration: none;
     overflow: hidden;
   }
   .mitad-a {
     left: 0;
     background: #fff;
+    color: var(--a-logo-indigo);
   }
   .mitad-b {
     left: 50%;
     background: var(--b-indigo);
-    color: #fff;
   }
+  /* Las dos letras miden lo mismo y quedan en el mismo lugar de su mitad. */
   .letra {
-    position: absolute;
-    right: calc(var(--u) * 40);
-    top: calc(var(--u) * -60);
-    font-size: calc(var(--u) * 380);
+    font-size: calc(var(--u) * 300);
     font-weight: 600;
-    line-height: 1;
-    opacity: 0.9;
-  }
-  .logo-camino {
-    position: relative;
-    display: flex;
-    align-items: center;
-    flex: 1;
-  }
-  .mitad .titulo {
-    font-size: calc(var(--u) * 40);
-    max-width: calc(var(--u) * 440);
-  }
-  .mitad :global(.logo) {
+    line-height: 0.85;
+    margin-bottom: calc(var(--u) * 28);
     transition: transform 0.4s ease;
   }
-  .mitad:hover :global(.logo) {
-    transform: scale(1.04);
+  .mitad:hover .letra {
+    transform: translateY(calc(var(--u) * -8));
+  }
+  .mitad .titulo {
+    font-size: calc(var(--u) * 44);
+    max-width: calc(var(--u) * 480);
   }
   .etiqueta-caminos {
     position: absolute;
@@ -264,7 +248,7 @@ const hallazgos = [
     top: calc(var(--u) * 64);
     padding: calc(var(--u) * 6) calc(var(--u) * 16);
     border-radius: 999px;
-    background: var(--actual-tinta);
+    background: var(--a-logo-indigo);
     color: #fff;
     font-size: calc(var(--u) * 15);
   }

@@ -56,7 +56,8 @@ tools/                   scripts para extraer los vectores del PDF y generar las
   ```
   El script pasa los textos a trazos (Baloo 2 o Figtree), recorta el dibujo y conecta los colores con los tokens. Todo lo que esté en `logos/a/alternativas/` aparece solo en la lámina «Muchas alternativas». Si quieres que el logo responda a las versiones, agrega `--roles "#HEX=cerebro,…"`.
 - **Las opciones del camino A:** se generan desde `tools/opciones_a.py`. Edita ahí y ejecuta `npm run extraer`.
-- **Volver a extraer desde el PDF:** ejecuta `npm run extraer`. Requiere Python con `pip install pymupdf`. Ojo: sobrescribe los SVG de `src/marca/logos` y `src/marca/diagramas`.
+- **El isotipo del camino B (la Y):** se dibuja desde su construcción con `python3 -I tools/isotipo_b.py`. Arriba del script están `GROSOR`, el ancho del brazo medido en palos de la N (hoy 0,8), y `CIRCULO`, el radio de los círculos de los extremos medido en grosores (hoy 1,1). El script reescribe el isotipo, la Y del logo, las dos láminas de construcción y el favicon, e imprime dónde quedan los círculos para ajustar `IsotipoVivo` y `DeTresAUno`.
+- **Volver a extraer desde el PDF:** ejecuta `npm run extraer`. Requiere Python con `pip install pymupdf`. Ojo: sobrescribe los SVG de `src/marca/logos` y `src/marca/diagramas`, y con eso vuelve la Y gruesa del PDF; después hay que correr `tools/isotipo_b.py`.
 
 ## Uso del componente Logo
 

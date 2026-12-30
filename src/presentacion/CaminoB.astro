@@ -12,6 +12,18 @@ import { u } from './u';
 const indigo = 'var(--b-indigo)';
 const fondo = 'var(--b-fondo)';
 const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
+
+// Isotipo sobre los colores de la paleta: las combinaciones que recomendamos.
+const combinaciones = [
+  { nombre: 'Amarillo sobre índigo', nota: 'La principal', isotipo: 'var(--b-amarillo)', fondo: 'var(--b-indigo)' },
+  { nombre: 'Índigo sobre amarillo', isotipo: 'var(--b-indigo)', fondo: 'var(--b-amarillo)' },
+  { nombre: 'Amarillo sobre celeste', nota: 'Psiquiatría', isotipo: 'var(--b-amarillo)', fondo: 'var(--b-psiquiatria)' },
+  { nombre: 'Amarillo sobre violeta', nota: 'Neurología', isotipo: 'var(--b-amarillo)', fondo: 'var(--b-neurologia)' },
+  { nombre: 'Índigo sobre verde', nota: 'Neurocirugía', isotipo: 'var(--b-indigo)', fondo: 'var(--b-neurocirugia)' },
+  { nombre: 'Violeta sobre lila', isotipo: 'var(--b-neurologia)', fondo: 'var(--b-lila)' },
+  { nombre: 'Blanco sobre índigo', isotipo: '#fff', fondo: 'var(--b-indigo)' },
+  { nombre: 'Índigo sobre blanco', isotipo: 'var(--b-indigo)', fondo: '#fff' },
+];
 ---
 
 <Lamina camino="b" fondo={indigo} tinta="#fff" id="camino-b">
@@ -144,7 +156,7 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
   <div class="abs grilla" style={`left:${u(72)};top:${u(615)};width:${u(1296)};grid-template-columns:repeat(3,1fr);gap:${u(48)}`}>
     {
       [
-        ['Un grosor', 'El brazo mide lo mismo que el palo de la N y de la E.'],
+        ['Un grosor', 'El brazo mide el 80 % del palo de la N y de la E, para que la Y no pese más que las letras.'],
         ['Una altura', 'El isotipo ocupa el alto de las mayúsculas.'],
         ['Una letra más', 'Reemplaza a la Y y se lee dentro del nombre.'],
       ].map(([t, d]) => (
@@ -195,6 +207,24 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
           <span class="texto negrita">{c.nombre}</span>
           <span class="nota">{c.hex.toUpperCase()}</span>
         </div>
+      ))
+    }
+  </div>
+</Lamina>
+
+<Lamina camino="b" fondo={fondo} titulo="Combinaciones de color">
+  <div class="abs combinaciones" style={`left:${u(72)};top:${u(150)};width:${u(1296)}`}>
+    {
+      combinaciones.map((c) => (
+        <figure class="combinacion">
+          <div class="centro muestra-combinacion" style={`background:${c.fondo}`}>
+            <Logo ruta="b/isotipo" alto={128} style={`--logo-acento:${c.isotipo}`} />
+          </div>
+          <figcaption>
+            <span class="texto negrita">{c.nombre}</span>
+            {c.nota && <span class="nota suave">{c.nota}</span>}
+          </figcaption>
+        </figure>
       ))
     }
   </div>
@@ -338,6 +368,24 @@ const [cIndigo, cAmarillo, cLila, cFondo] = colores('b');
     border-radius: 50%;
     border: calc(var(--u) * 3.5) solid;
     flex: none;
+  }
+  .combinaciones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(var(--u) * 28) calc(var(--u) * 24);
+  }
+  .combinacion {
+    margin: 0;
+  }
+  .muestra-combinacion {
+    height: calc(var(--u) * 262);
+    border-radius: calc(var(--u) * 8);
+  }
+  .combinacion figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: calc(var(--u) * 10);
   }
   .paleta-b {
     display: grid;

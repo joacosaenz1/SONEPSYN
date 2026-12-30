@@ -10,9 +10,9 @@ import { gotas, keyframesRecorrido, type Punto } from '../marca/movimiento';
 // Posiciones en la grilla de la lámina (centros, en unidades de 1440 × 810).
 // Al final, cada punto queda en el extremo de un brazo de la Y.
 const recorridos = [
-  { id: 'neurologia', pasos: [[360, 351], [459, 207], [553, 256], [562, 266]] },
-  { id: 'psiquiatria', pasos: [[720, 351], [720, 360], [720, 500], [720, 530]] },
-  { id: 'neurocirugia', pasos: [[1080, 351], [1008, 414], [886, 292], [877, 266]] },
+  { id: 'neurologia', pasos: [[360, 351], [459, 207], [543.8, 248.3], [552.8, 258.3]] },
+  { id: 'psiquiatria', pasos: [[720, 351], [720, 360], [720, 507.7], [720, 537.7]] },
+  { id: 'neurocirugia', pasos: [[1080, 351], [1008, 414], [895.3, 284.3], [886.3, 258.3]] },
 ];
 const gotasLista = recorridos.map((r) => gotas[r.id as keyof typeof gotas]);
 const cssRecorridos = recorridos
@@ -142,9 +142,9 @@ const etapas = ['Tres especialidades', 'Se acercan', 'Se conectan', 'Se unen', '
     position: absolute;
     left: 0;
     top: 0;
-    width: calc(var(--u) * 135);
-    height: calc(var(--u) * 135);
-    margin: calc(var(--u) * -67.5);
+    width: calc(var(--u) * 118.6);
+    height: calc(var(--u) * 118.6);
+    margin: calc(var(--u) * -59.3);
     transform: translate(calc(var(--u) * var(--x0)), calc(var(--u) * var(--y0)));
     animation-timing-function: linear;
     will-change: transform;
@@ -181,7 +181,7 @@ const etapas = ['Tres especialidades', 'Se acercan', 'Se conectan', 'Se unen', '
   /* La Y aparece, se queda y viaja a su lugar dentro del nombre. */
   .y-animada {
     position: absolute;
-    left: calc(var(--u) * 496.6);
+    left: calc(var(--u) * 495.5);
     top: calc(var(--u) * 193);
     line-height: 0;
     transform-origin: center;
