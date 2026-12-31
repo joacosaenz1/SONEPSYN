@@ -78,21 +78,11 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
           </div>
         </div>
         <IsotipoVivo class="portada-isotipo" />
-        <ul class="leyenda">
-          {
-            especialidades.map((e) => (
-              <li>
-                <i style={`background:var(--b-${e.id})`} />
-                {e.nombre}
-              </li>
-            ))
-          }
-        </ul>
       </section>
 
       <!-- Especialidades -->
       <section id="especialidades" class="seccion contenedor">
-        <h2>Cada especialidad, su color</h2>
+        <h2>Las tres especialidades</h2>
         <div class="rejilla-3">
           {
             tarjetasEsp.map((t) => (
@@ -447,26 +437,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
   .portada :global(.portada-isotipo) {
     width: min(100%, 600px);
     justify-self: end;
-  }
-  .leyenda {
-    position: absolute;
-    left: 40px;
-    bottom: 40px;
-    display: flex;
-    gap: 34px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .leyenda li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .leyenda i {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
   }
 
   /* Especialidades */
