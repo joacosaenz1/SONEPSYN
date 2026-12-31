@@ -78,6 +78,10 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
           </div>
         </div>
         <IsotipoVivo class="portada-isotipo" />
+        <p class="portada-pie">
+          <span>Sociedad de Neurología, Psiquiatría y Neurocirugía de Chile</span>
+          <span>Desde 1932</span>
+        </p>
       </section>
 
       <!-- Especialidades -->
@@ -412,10 +416,23 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     position: relative;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
     align-items: center;
     min-height: min(calc(100vh - 76px), 880px);
     padding-top: 40px;
-    padding-bottom: 110px;
+    padding-bottom: 36px;
+  }
+  .portada-pie {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 48px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(30, 36, 96, 0.14);
+    font-size: 16px;
+    letter-spacing: 0.02em;
+    opacity: 0.75;
   }
   .caluga {
     display: inline-block;
@@ -758,6 +775,10 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     .portada :global(.portada-isotipo) {
       justify-self: center;
       width: 80%;
+    }
+    .portada-pie {
+      flex-direction: column;
+      gap: 4px;
     }
   }
 </style>
