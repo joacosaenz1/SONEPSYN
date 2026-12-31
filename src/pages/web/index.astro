@@ -184,18 +184,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
           <a href="#" class="boton boton-indigo">Conoce los grupos</a>
         </div>
         <div>
-          <ul class="leyenda-grupos">
-            {especialidades.map((e) => (
-              <li>
-                <Logo ruta="b/isotipo" alto={16} style={`--logo-acento:var(--b-${e.id})`} />
-                {e.nombre}
-              </li>
-            ))}
-            <li>
-              <Logo ruta="b/isotipo" alto={16} style="--logo-acento:var(--b-amarillo)" />
-              Más de una especialidad
-            </li>
-          </ul>
           <ul class="chips">
             {grupos.map((g) => (
               <li>
@@ -627,21 +615,6 @@ const accesos = ['Certificados', 'Bolsa de trabajo', 'Declaraciones', 'Libros', 
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-  }
-  .leyenda-grupos {
-    list-style: none;
-    margin: 0 0 22px;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .leyenda-grupos li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
   .chips a {
     display: inline-flex;
