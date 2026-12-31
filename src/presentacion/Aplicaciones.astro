@@ -9,6 +9,7 @@ import PatronY from '../componentes/PatronY.astro';
 import Svg from '../componentes/Svg.astro';
 import MockupWeb from '../componentes/aplicaciones/MockupWeb.astro';
 import PostEspecialidad from '../componentes/aplicaciones/PostEspecialidad.astro';
+import MovilInstagram from '../componentes/aplicaciones/MovilInstagram.astro';
 import { especialidades, urlForma } from '../marca/marca';
 import { u } from './u';
 
@@ -190,6 +191,20 @@ const tarjetas = [
     </div>
   </div>
   <p class="texto" style={`margin-top:${u(22)}`}>Un recurso protagonista por pieza.</p>
+</Lamina>
+
+<Lamina camino="b" fondo={fondo} sangre>
+  <div class="abs" style={`left:${u(72)};top:${u(72)};width:${u(400)}`}>
+    <h2 class="titulo">Así se ve en Instagram</h2>
+    <p class="texto-l" style={`margin-top:${u(28)}`}>
+      Cada publicación usa un recurso distinto, pero el perfil se lee como uno solo.
+    </p>
+    <p class="texto" style={`margin-top:${u(20)}`}>
+      Un color por especialidad, la foto cortada por el círculo y la Y como firma en el perfil y en las destacadas.
+    </p>
+  </div>
+  <MovilInstagram class="abs" style={`left:${u(560)};top:${u(36)}`} />
+  <MovilInstagram inicio={3} soloGrilla alto={760} class="abs" style={`left:${u(972)};top:${u(96)}`} />
 </Lamina>
 
 <Lamina camino="b" fondo="#dedcf5" sangre>

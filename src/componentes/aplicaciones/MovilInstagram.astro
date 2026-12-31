@@ -1,0 +1,433 @@
+---
+// Celular con el perfil de SONEPSYN en Instagram: encabezado, destacadas y la
+// grilla de publicaciones. Todas las medidas en unidades de lámina (u).
+//
+//   <MovilInstagram class="abs" style="left:…;top:…" />                 perfil completo
+//   <MovilInstagram inicio={3} soloGrilla class="abs" style="…" />    grilla, ya desplazada
+import Logo from '../Logo.astro';
+import Foto from '../Foto.astro';
+import FotoCorte from '../FotoCorte.astro';
+import Svg from '../Svg.astro';
+import { u } from '../../presentacion/u';
+
+interface Props {
+  /** Publicación con la que empieza la grilla (para simular que se desplazó). */
+  inicio?: number;
+  /** Sin el encabezado del perfil: solo barra superior, pestañas y grilla. */
+  soloGrilla?: boolean;
+  alto?: number;
+  class?: string;
+  style?: string;
+}
+const { inicio = 0, soloGrilla = false, alto = 740, class: clase, style = '' } = Astro.props;
+
+// Misma corrección que el perfil: la Y se centra por el centro de sus tres círculos.
+const centroIso = 0.105;
+
+// Medidas: ancho de pantalla 340, celdas de 3 × 4 con 1 de separación.
+const celda = { w: (340 - 2) / 3, h: ((340 - 2) / 3) * (4 / 3) };
+
+type Pub =
+  | { tipo: 'texto'; fondo: string; tinta: string; titulo: string; version: 'negativo' | 'una-tinta' }
+  | { tipo: 'corte'; fondo: string; tinta: string; titulo: string; foto: string; foco: { x: number; y: number }; zoom: number }
+  | { tipo: 'isotipo'; fondo: string; tinta: string; acento: string; titulo: string; giro: number }
+  | { tipo: 'aro'; titulo: string }
+  | { tipo: 'ventana'; titulo: string }
+  | { tipo: 'patron' }
+  | { tipo: 'foto'; foto: string; posicion: string; titulo: string };
+
+const indigo = 'var(--b-indigo)';
+const publicaciones: Pub[] = [
+  { tipo: 'texto', fondo: 'var(--b-amarillo)', tinta: indigo, titulo: 'Congreso<br>2027', version: 'una-tinta' },
+  { tipo: 'corte', fondo: 'var(--b-psiquiatria)', tinta: indigo, titulo: 'Salud mental<br>hoy', foto: 'fotos/manos', foco: { x: 0.6, y: 0.5 }, zoom: 1 },
+  { tipo: 'isotipo', fondo: 'var(--b-neurologia)', tinta: '#fff', acento: indigo, titulo: 'Tres miradas,<br>un caso', giro: -24 },
+  { tipo: 'aro', titulo: 'Nuevo número<br>de la revista' },
+  { tipo: 'ventana', titulo: 'Súmate a un<br>grupo' },
+  { tipo: 'texto', fondo: 'var(--b-psiquiatria)', tinta: indigo, titulo: 'Día de la<br>salud mental', version: 'una-tinta' },
+  { tipo: 'corte', fondo: 'var(--b-neurologia)', tinta: '#fff', titulo: 'Curso de<br>epilepsia', foto: 'fotos/equipo-medico', foco: { x: 0.24, y: 0.4 }, zoom: 1.7 },
+  { tipo: 'patron' },
+  { tipo: 'isotipo', fondo: 'var(--b-amarillo)', tinta: indigo, acento: indigo, titulo: 'Desde<br>1932', giro: 18 },
+  { tipo: 'texto', fondo: 'var(--b-neurocirugia)', tinta: indigo, titulo: 'Jornada de<br>neurocirugía', version: 'una-tinta' },
+  { tipo: 'isotipo', fondo: 'var(--b-psiquiatria)', tinta: indigo, acento: '#fff', titulo: 'Hazte<br>socio', giro: 32 },
+  { tipo: 'foto', foto: 'fotos/equipo-medico', posicion: '72% 30%', titulo: 'Premios<br>SONEPSYN' },
+  { tipo: 'texto', fondo: indigo, tinta: '#fff', titulo: 'Inscripciones<br>abiertas', version: 'negativo' },
+  { tipo: 'corte', fondo: 'var(--b-neurocirugia)', tinta: indigo, titulo: 'Casos<br>clínicos', foto: 'fotos/equipo-medico', foco: { x: 0.86, y: 0.36 }, zoom: 1.8 },
+  { tipo: 'isotipo', fondo: 'var(--b-neurologia)', tinta: '#fff', acento: 'var(--b-amarillo)', titulo: 'Grupos de<br>trabajo', giro: -40 },
+];
+
+const destacadas = [
+  { nombre: 'Neurología', fondo: 'var(--b-neurologia)', acento: '#fff' },
+  { nombre: 'Psiquiatría', fondo: 'var(--b-psiquiatria)', acento: indigo },
+  { nombre: 'Neurocirugía', fondo: 'var(--b-neurocirugia)', acento: indigo },
+  { nombre: 'Congreso', fondo: 'var(--b-amarillo)', acento: indigo },
+  { nombre: 'Revista', fondo: indigo, acento: 'var(--b-amarillo)' },
+];
+
+// Patrón de isotipos de colores para una de las publicaciones.
+const coloresPatron = ['var(--b-amarillo)', 'var(--b-psiquiatria)', 'var(--b-neurologia)', 'var(--b-neurocirugia)'];
+const patron = Array.from({ length: 12 }, (_, i) => ({
+  x: 14 + (i % 3) * 34 + (Math.floor(i / 3) % 2) * 8,
+  y: 16 + Math.floor(i / 3) * 36,
+  color: coloresPatron[(i * 5 + Math.floor(i / 3)) % 4],
+  giro: [0, 40, -25, 70, 15, -50][i % 6],
+}));
+---
+<div class:list={['movil-ig', clase]} style={`width:${u(360)};height:${u(alto)};${style}`}>
+  <div class="pantalla">
+    <div class="estado">
+      <span>9:41</span>
+      <span class="iconos-estado"><i class="senal" /><i class="bateria" /></span>
+    </div>
+    <div class="barra">
+      <span class="usuario">sonepsyn<svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" /></svg></span>
+      <span class="iconos-barra">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><path d="M12 8v8M8 12h8" /></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </span>
+    </div>
+
+    {
+      !soloGrilla && (
+        <>
+          <div class="perfil">
+            <div class="avatar centro redondo">
+              <Logo ruta="b/isotipo" alto={40} style={`transform:translateY(${u(40 * centroIso)})`} />
+            </div>
+            <div class="cifras">
+              <span><b>1.248</b>publicaciones</span>
+              <span><b>12,6 mil</b>seguidores</span>
+              <span><b>318</b>seguidos</span>
+            </div>
+          </div>
+          <div class="bio">
+            <b>SONEPSYN</b>
+            <span class="gris">Organización médica</span>
+            <span>Sociedad de Neurología, Psiquiatría y Neurocirugía de Chile. Desde 1932.</span>
+            <span class="enlace">sonepsyn.cl</span>
+          </div>
+          <div class="botones-ig">
+            <span class="seguir">Seguir</span>
+            <span>Mensaje</span>
+          </div>
+          <div class="destacadas">
+            {destacadas.map((d) => (
+              <span class="destacada">
+                <span class="aro-destacada">
+                  <span class="centro redondo" style={`background:${d.fondo}`}>
+                    <Logo ruta="b/isotipo" alto={22} style={`--logo-acento:${d.acento};transform:translateY(${u(22 * centroIso)})`} />
+                  </span>
+                </span>
+                {d.nombre}
+              </span>
+            ))}
+          </div>
+        </>
+      )
+    }
+
+    <div class="pestanas">
+      <span class="activa">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /></svg>
+      </span>
+      <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M10 9l5 3-5 3z" /></svg></span>
+      <span><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="12" cy="10" r="3" /><path d="M6.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" /></svg></span>
+    </div>
+
+    <div class="grilla-ig" style={`grid-template-columns:repeat(3,${u(celda.w)});grid-auto-rows:${u(celda.h)}`}>
+      {
+        publicaciones.slice(inicio).map((p) => (
+          <div class="pub" style={'fondo' in p ? `background:${p.fondo};color:${p.tinta}` : ''}>
+            {p.tipo === 'texto' && (
+              <>
+                <p class="titulo-pub grande" set:html={p.titulo} />
+                <Logo ruta="b/logo" version={p.version} ancho={58} class="abs" style={`left:${u(9)};bottom:${u(10)}`} />
+              </>
+            )}
+            {p.tipo === 'corte' && (
+              <>
+                <p class="titulo-pub" set:html={p.titulo} />
+                <FotoCorte
+                  ruta={p.foto}
+                  foco={p.foco}
+                  zoom={p.zoom}
+                  corte={{ x: 12, y: 74, r: 22 }}
+                  relleno={p.fondo}
+                  exterior="var(--b-indigo)"
+                  class="abs"
+                  style={`left:${u(18)};top:${u(50)};width:${u(88)}`}
+                />
+              </>
+            )}
+            {p.tipo === 'isotipo' && (
+              <>
+                <p class="titulo-pub" set:html={p.titulo} />
+                <Logo
+                  ruta="b/isotipo"
+                  alto={66}
+                  class="abs"
+                  style={`left:${u(24)};top:${u(62)};--logo-acento:${p.acento};transform:rotate(${p.giro}deg)`}
+                />
+              </>
+            )}
+            {p.tipo === 'aro' && (
+              <div class="abs" style="inset:0;background:var(--b-indigo);color:#fff">
+                <div class="abs redondo" style={`left:${u(32)};top:${u(-16)};width:${u(100)};height:${u(100)};background:var(--b-amarillo)`} />
+                <div class="abs redondo" style={`left:${u(60)};top:${u(12)};width:${u(44)};height:${u(44)};background:var(--b-indigo)`} />
+                <div class="abs" style={`left:0;bottom:${u(20)}`}><p class="titulo-pub" set:html={p.titulo} /></div>
+                <Logo ruta="b/logo" version="negativo" ancho={44} class="abs" style={`left:${u(9)};bottom:${u(10)}`} />
+              </div>
+            )}
+            {p.tipo === 'ventana' && (
+              <div class="abs centro" style="inset:0;background:var(--b-neurocirugia);color:var(--b-indigo)">
+                <div class="ventana">
+                  <Foto ruta="fotos/equipo-medico" class="abs cubrir" posicion="72% 30%" ancho={500} />
+                  <Svg ruta="formas/b/ventana-sumate" class="abs" style="inset:0;width:100%;height:100%" />
+                  <p class="titulo-pub" set:html={p.titulo} />
+                </div>
+              </div>
+            )}
+            {p.tipo === 'patron' && (
+              <div class="abs" style="inset:0;background:var(--b-indigo)">
+                {patron.map((q) => (
+                  <Logo
+                    ruta="b/isotipo"
+                    alto={17}
+                    class="abs"
+                    style={`left:${u(q.x)};top:${u(q.y)};--logo-acento:${q.color};transform:rotate(${q.giro}deg)`}
+                  />
+                ))}
+              </div>
+            )}
+            {p.tipo === 'foto' && (
+              <>
+                <Foto ruta={p.foto} class="abs cubrir" posicion={p.posicion} ancho={500} />
+                <div class="abs banda-foto">
+                  <p class="titulo-pub" set:html={p.titulo} />
+                </div>
+              </>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .movil-ig {
+    border-radius: calc(var(--u) * 52);
+    background: #16171c;
+    padding: calc(var(--u) * 10);
+    box-shadow:
+      0 calc(var(--u) * 30) calc(var(--u) * 60) rgba(30, 36, 96, 0.18),
+      0 0 0 calc(var(--u) * 1.5) #3a3c45 inset;
+  }
+  .pantalla {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--u) * 42);
+    background: #fff;
+    color: #0c0c0d;
+    font-family:
+      -apple-system,
+      'SF Pro Text',
+      'Helvetica Neue',
+      system-ui,
+      sans-serif;
+    font-size: calc(var(--u) * 11.5);
+    line-height: 1.3;
+  }
+  .estado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: calc(var(--u) * 40);
+    padding: calc(var(--u) * 6) calc(var(--u) * 28) 0;
+    font-weight: 600;
+    font-size: calc(var(--u) * 13);
+  }
+  .iconos-estado {
+    display: flex;
+    gap: calc(var(--u) * 5);
+    align-items: center;
+  }
+  .senal {
+    width: calc(var(--u) * 15);
+    height: calc(var(--u) * 9);
+    background: linear-gradient(90deg, #0c0c0d 22%, transparent 22% 26%, #0c0c0d 26% 48%, transparent 48% 52%, #0c0c0d 52% 74%, transparent 74% 78%, #0c0c0d 78%);
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+  .bateria {
+    width: calc(var(--u) * 22);
+    height: calc(var(--u) * 10);
+    border-radius: calc(var(--u) * 3);
+    background: #0c0c0d;
+  }
+  .barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: calc(var(--u) * 40);
+    padding: 0 calc(var(--u) * 14);
+  }
+  .usuario {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 6);
+    font-weight: 700;
+    font-size: calc(var(--u) * 18);
+  }
+  .usuario svg {
+    width: calc(var(--u) * 9);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .iconos-barra {
+    display: flex;
+    gap: calc(var(--u) * 16);
+  }
+  .iconos-barra svg,
+  .pestanas svg {
+    width: calc(var(--u) * 22);
+    height: calc(var(--u) * 22);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .perfil {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 18);
+    padding: calc(var(--u) * 6) calc(var(--u) * 14) 0;
+  }
+  .avatar {
+    flex: none;
+    width: calc(var(--u) * 82);
+    height: calc(var(--u) * 82);
+    background: var(--b-indigo);
+  }
+  .cifras {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+  }
+  .cifras span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: calc(var(--u) * 11.5);
+  }
+  .cifras b {
+    font-size: calc(var(--u) * 15);
+  }
+  .bio {
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--u) * 10) calc(var(--u) * 14) 0;
+  }
+  .gris {
+    color: #737373;
+  }
+  .enlace {
+    color: #00376b;
+    font-weight: 600;
+  }
+  .botones-ig {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--u) * 6);
+    padding: calc(var(--u) * 12) calc(var(--u) * 14) 0;
+  }
+  .botones-ig span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(var(--u) * 30);
+    border-radius: calc(var(--u) * 8);
+    background: #efefef;
+    font-weight: 600;
+  }
+  .botones-ig .seguir {
+    background: #0095f6;
+    color: #fff;
+  }
+  .destacadas {
+    display: flex;
+    justify-content: space-between;
+    padding: calc(var(--u) * 14) calc(var(--u) * 12) calc(var(--u) * 6);
+    overflow: hidden;
+  }
+  .destacada {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 5);
+    width: calc(var(--u) * 58);
+    font-size: calc(var(--u) * 10.5);
+  }
+  .aro-destacada {
+    display: block;
+    padding: calc(var(--u) * 3);
+    border-radius: 50%;
+    box-shadow: 0 0 0 calc(var(--u) * 1) #dbdbdb;
+  }
+  .aro-destacada > span {
+    width: calc(var(--u) * 50);
+    height: calc(var(--u) * 50);
+  }
+  .pestanas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: calc(var(--u) * 6);
+  }
+  .pestanas span {
+    display: flex;
+    justify-content: center;
+    padding: calc(var(--u) * 9) 0;
+    color: #737373;
+    border-bottom: calc(var(--u) * 1) solid #dbdbdb;
+  }
+  .pestanas .activa {
+    color: #0c0c0d;
+    border-bottom: calc(var(--u) * 1.5) solid #0c0c0d;
+  }
+  .grilla-ig {
+    display: grid;
+    gap: calc(var(--u) * 1);
+    margin-top: calc(var(--u) * 1);
+  }
+  .pub {
+    position: relative;
+    overflow: hidden;
+    font-family: var(--fuente-b);
+  }
+  .titulo-pub {
+    position: relative;
+    margin: 0;
+    padding: calc(var(--u) * 9);
+    font-weight: 600;
+    font-size: calc(var(--u) * 11.5);
+    line-height: 1.05;
+  }
+  .titulo-pub.grande {
+    font-size: calc(var(--u) * 17);
+  }
+  .ventana {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 315 / 394;
+  }
+  .banda-foto {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--b-indigo);
+    color: #fff;
+  }
+</style>
